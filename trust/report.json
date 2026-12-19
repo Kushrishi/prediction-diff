@@ -5,14 +5,7 @@
   "next_check": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
   "runs": {
     "banking77": {
-      "command": [
-        "python",
-        "-m",
-        "prediction_diff.import_predictions",
-        "examples/deployment_comparison/policy.json",
-        "examples/deployment_comparison/predictions.csv",
-        "{out}/report"
-      ]
+      "command": ["python", "-m", "prediction_diff.import_predictions", "examples/deployment_comparison/policy.json", "examples/deployment_comparison/predictions.csv", "{out}/report"]
     }
   },
   "claims": [
@@ -23,38 +16,16 @@
       "answer": "Yes. With 1,969 test cases the largest drop still possible is well under the 1-point limit.",
       "measure": "largest accuracy drop not ruled out, all cases",
       "unit": "points",
-      "value": {
-        "from": "run:banking77/report/report.json#/candidate/slices/3/largest_drop_not_excluded",
-        "shown": 0.72,
-        "digits": 2,
-        "scale": 100
-      },
+      "value": {"from": "run:banking77/report/report.json#/candidate/slices/3/largest_drop_not_excluded", "shown": 0.72, "digits": 2, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "run:banking77/report/report.json#/candidate/slices/3/accuracy_change_interval/0",
-          "shown": -0.72,
-          "digits": 2,
-          "scale": 100
-        },
-        "high": {
-          "from": "run:banking77/report/report.json#/candidate/slices/3/accuracy_change_interval/1",
-          "shown": 0.72,
-          "digits": 2,
-          "scale": 100
-        },
+        "low": {"from": "run:banking77/report/report.json#/candidate/slices/3/accuracy_change_interval/0", "shown": -0.72, "digits": 2, "scale": 100},
+        "high": {"from": "run:banking77/report/report.json#/candidate/slices/3/accuracy_change_interval/1", "shown": 0.72, "digits": 2, "scale": 100},
         "method": "Tango score interval for paired accuracy change, simultaneous over all 78 declared limits"
       },
-      "evidence": {
-        "level": 2,
-        "data": "Banking77 intent classifier before and after 8-bit quantization, 1,969 test messages; used while building the tool",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "One model and one kind of update",
-        "Treats test cases as independent"
-      ],
+      "evidence": {"level": 2, "data": "Banking77 intent classifier before and after 8-bit quantization, 1,969 test messages; used while building the tool", "plan_fixed_first": false},
+      "limits": ["One model and one kind of update", "Treats test cases as independent"],
       "details": "docs/deployment-comparison.md"
     },
     {
@@ -63,21 +34,11 @@
       "status": "not shown",
       "answer": "No. With 7 to 37 cases per intent, every per-intent interval still allows a large drop. A point-estimate check would have passed all of them.",
       "measure": "per-intent limits left inconclusive, out of 77",
-      "value": {
-        "from": "run:banking77/report/report.json#/candidate/limit_evidence/inconclusive",
-        "shown": 77,
-        "count": true
-      },
+      "value": {"from": "run:banking77/report/report.json#/candidate/limit_evidence/inconclusive", "shown": 77, "count": true},
       "range": null,
       "no_range_because": "this is a count of limits, not an estimate",
-      "evidence": {
-        "level": 2,
-        "data": "the same Banking77 comparison",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "Says the test set is too small to tell, not that any intent got worse"
-      ],
+      "evidence": {"level": 2, "data": "the same Banking77 comparison", "plan_fixed_first": false},
+      "limits": ["Says the test set is too small to tell, not that any intent got worse"],
       "details": "docs/deployment-comparison.md"
     },
     {
@@ -86,22 +47,11 @@
       "status": "not shown",
       "answer": "Not for every group. Version 2 was more accurate overall and no group was shown worse, but 9 of 21 group limits could not be settled with 1,493 test lesions, so the update fails a plan that needs all of them shown met.",
       "measure": "group limits left inconclusive, out of 21",
-      "value": {
-        "from": "examples/skin_lesion_update/result.json#/primary/limits_inconclusive",
-        "shown": 9,
-        "count": true
-      },
+      "value": {"from": "examples/skin_lesion_update/result.json#/primary/limits_inconclusive", "shown": 9, "count": true},
       "range": null,
       "no_range_because": "this is a count of limits, not an estimate",
-      "evidence": {
-        "level": 3,
-        "data": "HAM10000 dermoscopy, 1,493 test lesions kept aside by lesion; versions built here, not a real product",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "One public dataset from two centres, mostly light skin, no skin-tone labels",
-        "Some patients have several lesions, so test cases are not fully independent"
-      ],
+      "evidence": {"level": 3, "data": "HAM10000 dermoscopy, 1,493 test lesions kept aside by lesion; versions built here, not a real product", "plan_fixed_first": true},
+      "limits": ["One public dataset from two centres, mostly light skin, no skin-tone labels", "Some patients have several lesions, so test cases are not fully independent"],
       "details": "docs/medical-device-update.md"
     },
     {
@@ -111,37 +61,16 @@
       "answer": "No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.",
       "measure": "largest melanoma accuracy drop not ruled out",
       "unit": "points",
-      "value": {
-        "from": "examples/skin_lesion_update/result.json#/primary/limits/17/largest_drop_not_excluded",
-        "shown": 12.8,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/largest_drop_not_excluded", "shown": 12.8, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/0",
-          "shown": -12.8,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/1",
-          "shown": 12.8,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/0", "shown": -12.8, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/1", "shown": 12.8, "digits": 1, "scale": 100},
         "method": "Tango score interval for paired accuracy change, simultaneous over all 21 declared limits"
       },
-      "evidence": {
-        "level": 3,
-        "data": "the same HAM10000 comparison, 123 test melanomas",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Says the test set is too small to tell, not that melanoma got worse"
-      ],
+      "evidence": {"level": 3, "data": "the same HAM10000 comparison, 123 test melanomas", "plan_fixed_first": true},
+      "limits": ["Says the test set is too small to tell, not that melanoma got worse"],
       "details": "docs/medical-device-update.md"
     },
     {
@@ -151,38 +80,16 @@
       "answer": "Yes. On 966 melanomas from BCN20000 and ISIC 2020, version 2 found 12.5% against version 1's 13.3%, and no drop larger than 3.1 points is left open. Version 2 also did not call more benign lesions melanoma.",
       "measure": "largest melanoma accuracy drop not ruled out",
       "unit": "points",
-      "value": {
-        "from": "examples/skin_lesion_external/result.json#/planned/limits/1/largest_drop_not_excluded",
-        "shown": 3.1,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/skin_lesion_external/result.json#/planned/limits/1/largest_drop_not_excluded", "shown": 3.1, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_external/result.json#/planned/limits/1/accuracy_change_interval/0",
-          "shown": -3.1,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/skin_lesion_external/result.json#/planned/limits/1/accuracy_change_interval/1",
-          "shown": 1.7,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/skin_lesion_external/result.json#/planned/limits/1/accuracy_change_interval/0", "shown": -3.1, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_external/result.json#/planned/limits/1/accuracy_change_interval/1", "shown": 1.7, "digits": 1, "scale": 100},
         "method": "Tango score interval for paired accuracy change, simultaneous over the 2 declared limits"
       },
-      "evidence": {
-        "level": 4,
-        "data": "966 melanomas and 2,252 benign lesions from BCN20000 and ISIC 2020, after a duplicate screen against HAM10000; versions trained only on HAM10000",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "The duplicate screen catches near-identical images, not the same lesion photographed twice",
-        "Both versions find few of these melanomas, so the limit sits on a low base"
-      ],
+      "evidence": {"level": 4, "data": "966 melanomas and 2,252 benign lesions from BCN20000 and ISIC 2020, after a duplicate screen against HAM10000; versions trained only on HAM10000", "plan_fixed_first": true},
+      "limits": ["The duplicate screen catches near-identical images, not the same lesion photographed twice", "Both versions find few of these melanomas, so the limit sits on a low base"],
       "details": "docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
     },
     {
@@ -192,37 +99,16 @@
       "answer": "No. Version 1 called 13.3% of 966 outside melanomas melanoma, against 48.8% on HAM10000 test lesions, and called most of the rest a mole. The update's change plan set no minimum, so it passed anyway.",
       "measure": "share of outside melanomas that version 1 called melanoma",
       "unit": "%",
-      "value": {
-        "from": "examples/skin_lesion_external/result.json#/planned/limits/1/baseline_accuracy",
-        "shown": 13.3,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/skin_lesion_external/result.json#/planned/limits/1/baseline_accuracy", "shown": 13.3, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_external/result.json#/planned/melanoma_found_interval_95/baseline/0",
-          "shown": 11.2,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/skin_lesion_external/result.json#/planned/melanoma_found_interval_95/baseline/1",
-          "shown": 15.6,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/skin_lesion_external/result.json#/planned/melanoma_found_interval_95/baseline/0", "shown": 11.2, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_external/result.json#/planned/melanoma_found_interval_95/baseline/1", "shown": 15.6, "digits": 1, "scale": 100},
         "method": "Clopper-Pearson interval, lesions treated as independent"
       },
-      "evidence": {
-        "level": 4,
-        "data": "the same 966 melanomas from BCN20000 and ISIC 2020",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "A small demonstration model on frozen MobileNetV2 features, not a clinical tool"
-      ],
+      "evidence": {"level": 4, "data": "the same 966 melanomas from BCN20000 and ISIC 2020", "plan_fixed_first": true},
+      "limits": ["A small demonstration model on frozen MobileNetV2 features, not a clinical tool"],
       "details": "docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
     },
     {
@@ -232,38 +118,16 @@
       "answer": "No. On 476 melanomas no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of 2,077 benign lesions melanoma against 4.8%, breaking the plan's 5-point limit.",
       "measure": "benign lesions not called melanoma by version 3",
       "unit": "%",
-      "value": {
-        "from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/rate",
-        "shown": 67.3,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/rate", "shown": 67.3, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/0",
-          "shown": 65.2,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/1",
-          "shown": 69.3,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/0", "shown": 65.2, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/1", "shown": 69.3, "digits": 1, "scale": 100},
         "method": "Clopper-Pearson interval, lesions treated as independent"
       },
-      "evidence": {
-        "level": 4,
-        "data": "ISIC 2019 lesions from neither HAM10000 nor BCN20000 (476 melanomas, 2,077 benign) after a duplicate screen",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "A small demonstration model on frozen MobileNetV2 features, not a clinical tool",
-        "Version 3 changed three things at once"
-      ],
+      "evidence": {"level": 4, "data": "ISIC 2019 lesions from neither HAM10000 nor BCN20000 (476 melanomas, 2,077 benign) after a duplicate screen", "plan_fixed_first": true},
+      "limits": ["A small demonstration model on frozen MobileNetV2 features, not a clinical tool", "Version 3 changed three things at once"],
       "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
     },
     {
@@ -273,37 +137,16 @@
       "answer": "No. Its area under the ROC curve on the new source was 0.680 against version 1's 0.712; it finds more melanomas because it calls melanoma more often.",
       "measure": "area under the ROC curve of version 3's melanoma probability, melanoma against benign test lesions",
       "unit": "",
-      "value": {
-        "from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/value",
-        "shown": 0.68,
-        "digits": 3,
-        "scale": 1
-      },
+      "value": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/value", "shown": 0.680, "digits": 3, "scale": 1},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/0",
-          "shown": 0.655,
-          "digits": 3,
-          "scale": 1
-        },
-        "high": {
-          "from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/1",
-          "shown": 0.705,
-          "digits": 3,
-          "scale": 1
-        },
+        "low": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/0", "shown": 0.655, "digits": 3, "scale": 1},
+        "high": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/1", "shown": 0.705, "digits": 3, "scale": 1},
         "method": "lesion bootstrap, 2,000 draws"
       },
-      "evidence": {
-        "level": 3,
-        "data": "the same 476 melanomas and 2,077 benign lesions",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "Chosen after the plan's result was seen"
-      ],
+      "evidence": {"level": 3, "data": "the same 476 melanomas and 2,077 benign lesions", "plan_fixed_first": false},
+      "limits": ["Chosen after the plan's result was seen"],
       "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
     },
     {
@@ -313,39 +156,16 @@
       "answer": "No. On MILK10k (2025), version 4 (ConvNeXt-Small) had a lower ROC area than version 1, 0.727 against 0.758, so its plan did not pass. On the ISIC 2019 test set, which shares sources with the training data, it was higher, 0.815 against 0.741.",
       "measure": "ROC area of the melanoma probability, version 4 minus version 1, on 356 melanomas and 1,055 benign lesions",
       "unit": "",
-      "value": {
-        "from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/difference",
-        "shown": -0.031,
-        "digits": 3,
-        "scale": 1
-      },
+      "value": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/difference", "shown": -0.031, "digits": 3, "scale": 1},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/0",
-          "shown": -0.068,
-          "digits": 3,
-          "scale": 1
-        },
-        "high": {
-          "from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/1",
-          "shown": 0.005,
-          "digits": 3,
-          "scale": 1
-        },
+        "low": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/0", "shown": -0.068, "digits": 3, "scale": 1},
+        "high": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/1", "shown": 0.005, "digits": 3, "scale": 1},
         "method": "percentile interval from 2,000 paired bootstrap draws, melanoma and benign lesions resampled separately"
       },
-      "evidence": {
-        "level": 4,
-        "data": "MILK10k dermoscopic images (ISIC Archive, 2025), after a duplicate screen that dropped 427 of 1,839",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Frozen ImageNet model with a linear head, not a fine-tuned one",
-        "356 melanomas, fewer than the size estimate assumed",
-        "MILK10k's benign lesions were all biopsied"
-      ],
+      "evidence": {"level": 4, "data": "MILK10k dermoscopic images (ISIC Archive, 2025), after a duplicate screen that dropped 427 of 1,839", "plan_fixed_first": true},
+      "limits": ["Frozen ImageNet model with a linear head, not a fine-tuned one", "356 melanomas, fewer than the size estimate assumed", "MILK10k's benign lesions were all biopsied"],
       "details": "docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model"
     },
     {
@@ -355,39 +175,16 @@
       "answer": "No. Accuracy on HELM's 1,000 MedQA questions went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling the 1-point limit at these rates would take about 157,813 questions; MedQA has about 12,700.",
       "measure": "largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002",
       "unit": "points",
-      "value": {
-        "from": "examples/helm_medqa_updates/result.json#/pairs/2/largest_drop_not_excluded",
-        "shown": 3.7,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/largest_drop_not_excluded", "shown": 3.7, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/helm_medqa_updates/result.json#/pairs/2/accuracy_change_interval/0",
-          "shown": -3.7,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/helm_medqa_updates/result.json#/pairs/2/accuracy_change_interval/1",
-          "shown": 1.3,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/accuracy_change_interval/0", "shown": -3.7, "digits": 1, "scale": 100},
+        "high": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/accuracy_change_interval/1", "shown": 1.3, "digits": 1, "scale": 100},
         "method": "Tango score interval for paired accuracy change"
       },
-      "evidence": {
-        "level": 4,
-        "data": "Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Exam-style questions, not patient data",
-        "Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu",
-        "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
-      ],
+      "evidence": {"level": 4, "data": "Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison", "plan_fixed_first": true},
+      "limits": ["Exam-style questions, not patient data", "Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu", "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"],
       "details": "docs/vendor-updates-medqa.md"
     },
     {
@@ -397,38 +194,16 @@
       "answer": "Yes. Accuracy moved 1.2 points, but 226 of 1,000 answers changed and 88 questions the old snapshot got right were now wrong. In the four other vendor updates checked, 0 to 228 answers changed.",
       "measure": "share of the 1,000 questions that gemini-1.5-flash-001 got right and -002 got wrong (negative flip rate)",
       "unit": "%",
-      "value": {
-        "from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate",
-        "shown": 8.8,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate", "shown": 8.8, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate_interval/0",
-          "shown": 7.1,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate_interval/1",
-          "shown": 10.7,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate_interval/0", "shown": 7.1, "digits": 1, "scale": 100},
+        "high": {"from": "examples/helm_medqa_updates/result.json#/pairs/2/negative_flip_rate_interval/1", "shown": 10.7, "digits": 1, "scale": 100},
         "method": "Clopper-Pearson exact interval, questions treated as independent"
       },
-      "evidence": {
-        "level": 4,
-        "data": "the same HELM Lite MedQA answers",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model",
-        "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
-      ],
+      "evidence": {"level": 4, "data": "the same HELM Lite MedQA answers", "plan_fixed_first": true},
+      "limits": ["Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model", "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"],
       "details": "docs/vendor-updates-medqa.md"
     },
     {
@@ -438,40 +213,16 @@
       "answer": "Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.6% to 74.0%, and 148 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits.",
       "measure": "accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions",
       "unit": "points",
-      "value": {
-        "from": "examples/helm_medical_updates/result.json#/updates/2/accuracy_change",
-        "shown": -8.5,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "examples/helm_medical_updates/result.json#/updates/2/accuracy_change", "shown": -8.5, "digits": 1, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/0",
-          "shown": -11.1,
-          "digits": 1,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/1",
-          "shown": -6.1,
-          "digits": 1,
-          "scale": 100
-        },
+        "low": {"from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/0", "shown": -11.1, "digits": 1, "scale": 100},
+        "high": {"from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/1", "shown": -6.1, "digits": 1, "scale": 100},
         "method": "Tango score interval for paired accuracy change"
       },
-      "evidence": {
-        "level": 4,
-        "data": "HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Exam-style questions, not patient data",
-        "Why college biology dropped so much is not known",
-        "HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public",
-        "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
-      ],
+      "evidence": {"level": 4, "data": "HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects", "plan_fixed_first": true},
+      "limits": ["Exam-style questions, not patient data", "Why college biology dropped so much is not known", "HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public", "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"],
       "details": "docs/vendor-updates-medical.md"
     },
     {
@@ -481,39 +232,16 @@
       "answer": "No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. None of the three was a Gemini model, so for the Gemini updates this is indirect evidence that the changed answers came from the update, not from run-to-run noise.",
       "measure": "share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate)",
       "unit": "%",
-      "value": {
-        "from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate",
-        "shown": 0.0,
-        "digits": 2,
-        "scale": 100
-      },
+      "value": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate", "shown": 0.0, "digits": 2, "scale": 100},
       "range": {
         "kind": "confidence interval",
         "level": 0.95,
-        "low": {
-          "from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/0",
-          "shown": 0.0,
-          "digits": 2,
-          "scale": 100
-        },
-        "high": {
-          "from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/1",
-          "shown": 0.06,
-          "digits": 2,
-          "scale": 100
-        },
+        "low": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/0", "shown": 0.0, "digits": 2, "scale": 100},
+        "high": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/1", "shown": 0.06, "digits": 2, "scale": 100},
         "method": "Clopper-Pearson exact interval, answers treated as independent"
       },
-      "evidence": {
-        "level": 4,
-        "data": "6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "The reruns used other questions and a different deployment from the updates",
-        "Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun",
-        "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
-      ],
+      "evidence": {"level": 4, "data": "6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded", "plan_fixed_first": true},
+      "limits": ["The reruns used other questions and a different deployment from the updates", "Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun", "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"],
       "details": "docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update"
     },
     {
@@ -523,23 +251,11 @@
       "answer": "In 1.4% of runs, inside its 5% budget. A rule that flags any group whose accuracy fell by 5 points raised one in every run.",
       "measure": "share of 1,000 simulated runs with at least one falsely reported group",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/slice-benchmark.json#/scenarios/0/methods/tarone/runs_with_a_false_report",
-        "shown": 1.4,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/slice-benchmark.json#/scenarios/0/methods/tarone/runs_with_a_false_report", "shown": 1.4, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 1,000 runs is not reported",
-      "evidence": {
-        "level": 1,
-        "data": "1,969 real Banking77 messages and baseline predictions, with a simulated candidate model; 197 groups",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "The candidate model is simulated",
-        "Groups come from five metadata columns derived from the text"
-      ],
+      "evidence": {"level": 1, "data": "1,969 real Banking77 messages and baseline predictions, with a simulated candidate model; 197 groups", "plan_fixed_first": false},
+      "limits": ["The candidate model is simulated", "Groups come from five metadata columns derived from the text"],
       "details": "docs/find-regressed-groups.md"
     },
     {
@@ -549,22 +265,11 @@
       "answer": "In 80.8% of runs when 40% of its correct answers were broken, against 51.3% for a Bonferroni search at the same error budget.",
       "measure": "share of 1,000 simulated runs in which the planted 37-case group was found",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/slice-benchmark.json#/scenarios/2/methods/tarone/detection_rate",
-        "shown": 80.8,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/slice-benchmark.json#/scenarios/2/methods/tarone/detection_rate", "shown": 80.8, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 1,000 runs is not reported",
-      "evidence": {
-        "level": 1,
-        "data": "the same simulation with one regression planted in one intent",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
-      ],
+      "evidence": {"level": 1, "data": "the same simulation with one regression planted in one intent", "plan_fixed_first": false},
+      "limits": ["Small regressions are often missed: 10.8% found when 20% of correct answers were broken"],
       "details": "docs/find-regressed-groups.md"
     },
     {
@@ -574,25 +279,11 @@
       "answer": "Often. When one intent lost 60% of its correct answers and the intent was not logged, the similarity search found it in 74.2% of runs; a search over the columns that were logged found it in 3.6%.",
       "measure": "share of 500 simulated runs in which the planted intent was found by prediction-diff discover",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/discover-benchmark.json#/results/2/discover/found",
-        "shown": 74.2,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/discover-benchmark.json#/results/2/discover/found", "shown": 74.2, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 500 runs is not reported",
-      "evidence": {
-        "level": 1,
-        "data": "1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs",
-        "plan_fixed_first": false
-      },
-      "limits": [
-        "The candidate model is simulated",
-        "The built-in text embedding groups by shared words, not meaning",
-        "Found in 45.0% of runs at 40%",
-        "Run with the default number of linear algebra threads; with one thread the same runs give slightly different rates"
-      ],
+      "evidence": {"level": 1, "data": "1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs", "plan_fixed_first": false},
+      "limits": ["The candidate model is simulated", "The built-in text embedding groups by shared words, not meaning", "Found in 45.0% of runs at 40%", "Run with the default number of linear algebra threads; with one thread the same runs give slightly different rates"],
       "details": "docs/find-groups-without-metadata.md"
     },
     {
@@ -602,24 +293,11 @@
       "answer": "First among methods that stay quiet when nothing got worse. With one intent at 60% broken, it found the group in 73.2% of runs, against 30.0% for k-means and 4.8% for Domino when each had to pass a held-out check. Without that check, Domino found it in 89.0% but named a group in every run where nothing changed.",
       "measure": "share of 500 simulated runs in which the planted intent was found, one intent with 60% of correct answers broken",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/group-search-comparison.json#/results/2/discover/found",
-        "shown": 73.2,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/group-search-comparison.json#/results/2/discover/found", "shown": 73.2, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 500 runs (up to about 2 points) is not computed per rate",
-      "evidence": {
-        "level": 1,
-        "data": "the planted-group benchmark on 1,969 real Banking77 messages, simulated candidate; Domino's own mixture model on the same embedding",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "One text dataset and the tool's own TF-IDF embedding; Domino was built for images with cross-modal embeddings",
-        "Ranked without a stopping rule, it is last of three in three of four conditions",
-        "Results shift slightly with the number of linear algebra threads"
-      ],
+      "evidence": {"level": 1, "data": "the planted-group benchmark on 1,969 real Banking77 messages, simulated candidate; Domino's own mixture model on the same embedding", "plan_fixed_first": true},
+      "limits": ["One text dataset and the tool's own TF-IDF embedding; Domino was built for images with cross-modal embeddings", "Ranked without a stopping rule, it is last of three in three of four conditions", "Results shift slightly with the number of linear algebra threads"],
       "details": "docs/group-search-comparison.md"
     },
     {
@@ -629,24 +307,11 @@
       "answer": "Second of four. It let none of 8,000 harmful releases through, but at these group sizes it also let no harmless release through. NeMo Evaluator's gate let at most 0.75% of harmful releases through and 4.5% of harmless ones, so it ranks first. The threshold gate and rift-eval let 27.3% and 96.6% of harmful releases through in their worst condition.",
       "measure": "share of harmful simulated releases let through, worst of four harm conditions (2,000 releases each)",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/update-gate-comparison.json#/rank/worst_wrong_go_rate/prediction_diff",
-        "shown": 0.0,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/update-gate-comparison.json#/rank/worst_wrong_go_rate/prediction_diff", "shown": 0.0, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 2,000 releases (at most about 1.1 points) is not computed per rate",
-      "evidence": {
-        "level": 1,
-        "data": "simulated releases of 3,700 cases in ten groups of 50 to 1,000 with a 2-point limit; NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Simulated, disjoint groups; the 2-point limit was too strict for any interval-based gate to pass groups of 50 to 200 cases",
-        "Each tool used as documented for this task; other settings are possible",
-        "The threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"
-      ],
+      "evidence": {"level": 1, "data": "simulated releases of 3,700 cases in ten groups of 50 to 1,000 with a 2-point limit; NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code", "plan_fixed_first": true},
+      "limits": ["Simulated, disjoint groups; the 2-point limit was too strict for any interval-based gate to pass groups of 50 to 200 cases", "Each tool used as documented for this task; other settings are possible", "The threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"],
       "details": "docs/update-gate-comparison.md"
     },
     {
@@ -656,25 +321,11 @@
       "answer": "First of four, narrowly. It let no harmful release through in six harm conditions and passed 19.6% of harmless releases on average. NeMo Evaluator's gate passed 42.5% of harmless releases but let 5.6% of harmful ones through in one condition, just over the 5% line. With groups too small for their limit, the release gate passed no harmless release.",
       "measure": "share of harmless simulated releases let through, mean of four no-harm conditions (2,000 releases each); no harmful release let through in six harm conditions",
       "unit": "%",
-      "value": {
-        "from": "docs/assets/update-gate-rematch.json#/rank/mean_null_go_rate/prediction_diff",
-        "shown": 19.6,
-        "digits": 1,
-        "scale": 100
-      },
+      "value": {"from": "docs/assets/update-gate-rematch.json#/rank/mean_null_go_rate/prediction_diff", "shown": 19.6, "digits": 1, "scale": 100},
       "range": null,
       "no_range_because": "the simulation error of 2,000 releases (at most about 1.1 points) is not computed per rate",
-      "evidence": {
-        "level": 1,
-        "data": "simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code",
-        "plan_fixed_first": true
-      },
-      "limits": [
-        "Simulated, disjoint groups; sizes, limits and rates are choices",
-        "First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases",
-        "Groups too small for their limit (20 or 50 cases at 10 points) are never cleared",
-        "Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"
-      ],
+      "evidence": {"level": 1, "data": "simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code", "plan_fixed_first": true},
+      "limits": ["Simulated, disjoint groups; sizes, limits and rates are choices", "First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases", "Groups too small for their limit (20 or 50 cases at 10 points) are never cleared", "Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"],
       "details": "docs/update-gate-rematch.md"
     }
   ]
