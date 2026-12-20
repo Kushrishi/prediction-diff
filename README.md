@@ -74,7 +74,7 @@ Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` su
 | `policy` | any limit fails on observed accuracy |
 | `violation` (the default for a bare `--fail-on-regression`) | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
-| `release` | the release is not shown to meet every limit, with each limit judged by its own 95% interval (the chance of shipping a release that breaks a limit stays at 5%) |
+| `release` | the release is not shown to meet every limit, with each limit judged by the lower end of its own 90% interval, a one-sided 5% test (the chance of shipping a release that breaks a limit stays at 5%; [why 90%](docs/release-level-plan.md)) |
 
 ### Find which groups got worse
 

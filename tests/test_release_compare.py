@@ -233,7 +233,7 @@ def test_release_decision_needs_no_correction_for_the_number_of_limits():
     from prediction_diff.release_compare import add_limit_evidence
 
     # Eleven groups of 300 cases with no changed answer and a 2-point limit each.
-    # Each group's own 95% interval rules out a 2-point drop, so the release is shown
+    # Each group's own one-sided bound rules out a 2-point drop, so the release is shown
     # to meet every limit (intersection-union test), although the Bonferroni-
     # simultaneous intervals are too wide to show any single limit met.
     rows = [

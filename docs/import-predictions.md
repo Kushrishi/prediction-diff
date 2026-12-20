@@ -32,7 +32,8 @@ fails on observed accuracy), `--fail-on-regression violation` (any limit is show
 violated by its simultaneous confidence interval; a bare `--fail-on-regression`
 means this), `--fail-on-regression unproven` (any limit is not shown met by its
 simultaneous interval) or `--fail-on-regression release` (the release is not shown
-to meet every limit, each judged by its own 95% interval; shipping only when every
+to meet every limit, each judged by the lower end of its own 90% interval, a
+one-sided 5% test; shipping only when every
 limit is met keeps the chance of shipping a release that breaks one at 5%). The
 older `--fail-on` spelling still works. The report is written first, and the
 command then exits 1 if the gate fails. Repairs do not change the gate.
