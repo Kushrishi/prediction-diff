@@ -33,11 +33,13 @@ LEVELS = {
     2: ("Development data", "real data used while building or tuning the method"),
     3: (
         "Held-out or reused data",
-        "real data kept aside until the method was fixed, or data an earlier test had already examined",
+        "real data kept aside until the method was fixed,"
+        " or data an earlier test had already examined",
     ),
     4: (
         "Independent data",
-        "real data from a different source that no earlier test had examined, kept aside until the method was fixed",
+        "real data from a different source that no earlier test had examined,"
+        " kept aside until the method was fixed",
     ),
     5: ("Outside use", "someone else ran it on their own data"),
 }
