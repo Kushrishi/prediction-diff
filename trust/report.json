@@ -327,6 +327,25 @@
       "evidence": {"level": 1, "data": "simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code", "plan_fixed_first": true},
       "limits": ["Simulated, disjoint groups; sizes, limits and rates are choices", "First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases", "Groups too small for their limit (20 or 50 cases at 10 points) are never cleared", "Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"],
       "details": "docs/update-gate-rematch.md"
+    },
+    {
+      "id": "helm-lite-gate",
+      "question": "On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?",
+      "status": "shown",
+      "answer": "First of four, narrowly. It let 22.1% of harmless release checks through against NeMo's 18.8%, with overlapping intervals; neither passed the two harmful populations. NeMo let more through on GPT-4o; Prediction Diff let more through on both Gemini updates.",
+      "measure": "share of harmless release checks let through, pooled over three updates (598 checks)",
+      "unit": "%",
+      "value": {"from": "docs/assets/helm-lite-gate-test.json#/pooled_harmless_go/prediction_diff_90", "shown": 22.1, "digits": 1, "scale": 100},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "docs/assets/helm-lite-gate-test.json#/pooled_harmless_go_ci95/prediction_diff_90/0", "shown": 19.8, "digits": 1, "scale": 100},
+        "high": {"from": "docs/assets/helm-lite-gate-test.json#/pooled_harmless_go_ci95/prediction_diff_90/1", "shown": 24.5, "digits": 1, "scale": 100},
+        "method": "bootstrap over release checks within each update, pooled"
+      },
+      "evidence": {"level": 4, "data": "HELM Lite stored answers for three vendor updates (GPT-4o, Gemini 1.5 Pro, Gemini 1.5 Flash): OpenBookQA, GSM8K and seven MATH subjects; LegalBench dropped because its prompts changed", "plan_fixed_first": true},
+      "limits": ["Only 2 of 600 populations were harmful, so harmful releases were barely tested", "Narrow: the harmless intervals of the two best gates overlap", "Three updates from two vendors; MATH subjects have 30 to 135 questions"],
+      "details": "docs/helm-lite-gate-plan.md"
     }
   ]
 }
