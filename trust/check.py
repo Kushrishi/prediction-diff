@@ -56,6 +56,8 @@ def status_label(c) -> str:
     if not c["evidence"]["plan_fixed_first"]:
         label += " (criterion set afterwards)"
     return label
+
+
 RANGE_KINDS = {
     "confidence interval": "where the true value probably lies",
     "prediction range": "where a single new reading probably falls",
