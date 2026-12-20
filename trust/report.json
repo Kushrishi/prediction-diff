@@ -145,7 +145,7 @@
         "high": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/1", "shown": 0.705, "digits": 3, "scale": 1},
         "method": "lesion bootstrap, 2,000 draws"
       },
-      "evidence": {"level": 4, "data": "the same 476 melanomas and 2,077 benign lesions", "plan_fixed_first": false},
+      "evidence": {"level": 3, "data": "the same 476 melanomas and 2,077 benign lesions", "plan_fixed_first": false},
       "limits": ["Chosen after the plan's result was seen"],
       "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
     },
