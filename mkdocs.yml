@@ -1,0 +1,77 @@
+site_name: Prediction Diff
+site_description: Compare two releases of a classifier case by case, from saved predictions.
+site_author: Kush Rishi
+repo_url: https://github.com/Kushrishi/prediction-diff
+repo_name: Kushrishi/prediction-diff
+edit_uri: edit/main/docs/guide/
+# The user guide only. The method write-ups and study records stay in docs/ and research/
+# and are linked from research.md.
+docs_dir: docs/guide
+strict: true
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Quick start: quickstart.md
+  - Tutorial: tutorial.md
+  - Command line: cli.md
+  - GitHub Action: action.md
+  - API reference: api.md
+  - Research records: research.md
+  - Changelog: changelog.md
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - content.code.copy
+    - navigation.instant
+    - search.highlight
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            show_signature_annotations: true
+            separate_signature: true
+            heading_level: 3
+            members_order: source
+            show_if_no_docstring: true
+            filters: ["!^_", "!^model_config$"]
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn

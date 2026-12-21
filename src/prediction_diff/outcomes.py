@@ -136,7 +136,8 @@ def summary(outcomes: dict[str, dict[str, str]]) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Convert per-case pass or fail outcomes into Prediction Diff inputs."
+        prog="prediction-diff outcomes",
+        description="Convert per-case pass or fail outcomes into Prediction Diff inputs.",
     )
     parser.add_argument("outcomes", type=Path, help="CSV: case_id,baseline,candidate[,more]")
     parser.add_argument("output", type=Path, help="New folder for policy.json and predictions.csv")

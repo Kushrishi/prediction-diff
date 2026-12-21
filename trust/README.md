@@ -25,6 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Criterion met | Level 1, simulated |
 | [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Criterion met | Level 1, simulated |
 | [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Criterion met | Level 1, simulated |
+| [On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?](#helm-lite-gate) | Criterion met | Level 4, independent data |
 | [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Criterion met | Level 4, independent data |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
@@ -294,6 +295,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code. Plan fixed before the result was seen. |
 | Does not show | Simulated, disjoint groups; sizes, limits and rates are choices. First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases. Groups too small for their limit (20 or 50 cases at 10 points) are never cleared. Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation. |
 | Details | [docs/update-gate-rematch.md](../docs/update-gate-rematch.md) |
+
+<a id="helm-lite-gate"></a>
+
+## On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?
+
+**Criterion met.** First of four, narrowly. It let 22.1% of harmless release checks through against NeMo's 18.8%, with overlapping intervals; neither passed the two harmful populations. NeMo let more through on GPT-4o; Prediction Diff let more through on both Gemini updates.
+
+| | |
+| --- | --- |
+| Number | 22.1 %: share of harmless release checks let through, pooled over three updates (598 checks) |
+| Uncertainty | 95% interval: 19.8 to 24.5 % (bootstrap over release checks within each update, pooled) |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): HELM Lite stored answers for three vendor updates (GPT-4o, Gemini 1.5 Pro, Gemini 1.5 Flash): OpenBookQA, GSM8K and seven MATH subjects; LegalBench dropped because its prompts changed. Plan fixed before the result was seen. |
+| Does not show | Only 2 of 600 populations were harmful, so harmful releases were barely tested. Narrow: the harmless intervals of the two best gates overlap. Three updates from two vendors; MATH subjects have 30 to 135 questions. |
+| Details | [docs/helm-lite-gate-plan.md](../docs/helm-lite-gate-plan.md) |
 
 <a id="open-medical-model-updates"></a>
 

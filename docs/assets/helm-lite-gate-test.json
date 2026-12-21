@@ -1,0 +1,157 @@
+{
+ "plan": "docs/helm-lite-gate-plan.md",
+ "seed": 20261220,
+ "updates": {
+  "gpt-4o-2024-05-13__gpt-4o-2024-08-06": {
+   "groups_used": {
+    "openbookqa": 500,
+    "gsm8k": 1000,
+    "math_algebra": 135,
+    "math_counting_and_probability": 39,
+    "math_geometry": 38,
+    "math_intermediate_algebra": 52,
+    "math_number_theory": 30,
+    "math_prealgebra": 86,
+    "math_precalculus": 57
+   },
+   "groups_dropped": {
+    "legal_abercrombie": "prompts differ",
+    "legal_corporate_lobbying": "prompts differ",
+    "legal_function_of_decision_section": "prompts differ",
+    "legal_international_citizenship_questions": "prompts differ",
+    "legal_proa": "prompts differ"
+   },
+   "harmful_checks": 2,
+   "harmless_checks": 198,
+   "harmless_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0060606060606060615,
+    "nemo_gate": 0.025252525252525252,
+    "rift": 1.0,
+    "threshold": 0.7444444444444445
+   },
+   "harmful_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 1.0,
+    "threshold": 0.30000000000000004
+   }
+  },
+  "gemini-1.5-pro-001__gemini-1.5-pro-002": {
+   "groups_used": {
+    "openbookqa": 500,
+    "math_algebra": 135,
+    "math_counting_and_probability": 39,
+    "math_geometry": 38,
+    "math_intermediate_algebra": 52,
+    "math_number_theory": 30,
+    "math_prealgebra": 86,
+    "math_precalculus": 57
+   },
+   "groups_dropped": {
+    "gsm8k": "run names differ: gsm:model=google_gemini-1.5-pro-001,stop=none / gsm:model=google_gemini-1.5-pro-002",
+    "legal_abercrombie": "prompts differ",
+    "legal_corporate_lobbying": "prompts differ",
+    "legal_function_of_decision_section": "prompts differ",
+    "legal_international_citizenship_questions": "prompts differ",
+    "legal_proa": "prompts differ"
+   },
+   "harmful_checks": 0,
+   "harmless_checks": 200,
+   "harmless_go": {
+    "prediction_diff_95": 0.051,
+    "prediction_diff_90": 0.21400000000000002,
+    "nemo_gate": 0.192,
+    "rift": 1.0,
+    "threshold": 1.0
+   },
+   "harmful_go": {
+    "prediction_diff_95": null,
+    "prediction_diff_90": null,
+    "nemo_gate": null,
+    "rift": null,
+    "threshold": null
+   }
+  },
+  "gemini-1.5-flash-001__gemini-1.5-flash-002": {
+   "groups_used": {
+    "openbookqa": 500,
+    "math_algebra": 135,
+    "math_counting_and_probability": 39,
+    "math_geometry": 38,
+    "math_intermediate_algebra": 52,
+    "math_number_theory": 30,
+    "math_prealgebra": 86,
+    "math_precalculus": 57
+   },
+   "groups_dropped": {
+    "gsm8k": "run names differ: gsm:model=google_gemini-1.5-flash-001,stop=none / gsm:model=google_gemini-1.5-flash-002",
+    "legal_abercrombie": "prompts differ",
+    "legal_corporate_lobbying": "prompts differ",
+    "legal_function_of_decision_section": "prompts differ",
+    "legal_international_citizenship_questions": "prompts differ",
+    "legal_proa": "prompts differ"
+   },
+   "harmful_checks": 0,
+   "harmless_checks": 200,
+   "harmless_go": {
+    "prediction_diff_95": 0.23,
+    "prediction_diff_90": 0.44199999999999995,
+    "nemo_gate": 0.345,
+    "rift": 1.0,
+    "threshold": 0.983
+   },
+   "harmful_go": {
+    "prediction_diff_95": null,
+    "prediction_diff_90": null,
+    "nemo_gate": null,
+    "rift": null,
+    "threshold": null
+   }
+  }
+ },
+ "pooled_harmless_go": {
+  "prediction_diff_95": 0.09397993311036791,
+  "prediction_diff_90": 0.2214046822742475,
+  "nemo_gate": 0.1879598662207358,
+  "rift": 1.0,
+  "threshold": 0.9096989966555183
+ },
+ "pooled_harmless_go_ci95": {
+  "prediction_diff_95": [
+   0.07892976588628763,
+   0.11036789297658862
+  ],
+  "prediction_diff_90": [
+   0.1976588628762542,
+   0.24548494983277594
+  ],
+  "nemo_gate": [
+   0.16688963210702343,
+   0.20969899665551842
+  ],
+  "rift": [
+   1.0,
+   1.0
+  ],
+  "threshold": [
+   0.8949832775919733,
+   0.9237458193979933
+  ]
+ },
+ "pooled_harmful_go": {
+  "prediction_diff_95": 0.0,
+  "prediction_diff_90": 0.0,
+  "nemo_gate": 0.0,
+  "rift": 1.0,
+  "threshold": 0.30000000000000004
+ },
+ "harmful_checks_exist": true,
+ "rank": [
+  "prediction_diff_90",
+  "nemo_gate",
+  "threshold",
+  "rift"
+ ]
+}

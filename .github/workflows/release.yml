@@ -42,6 +42,7 @@ jobs:
           uv venv /tmp/clean --python 3.12
           uv pip install --python /tmp/clean/bin/python dist/*.whl
           /tmp/clean/bin/prediction-diff --version
+          (cd /tmp && /tmp/clean/bin/prediction-diff demo && test -f prediction-diff-demo/report/index.html)
           /tmp/clean/bin/prediction-diff import examples/slice_finder/policy.json \
             examples/slice_finder/predictions.csv /tmp/report
           test -f /tmp/report/index.html

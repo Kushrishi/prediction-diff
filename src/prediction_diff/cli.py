@@ -13,6 +13,7 @@ COMMANDS = {
     "slices": ("prediction_diff.slice_finder", "Find groups named by metadata that got worse"),
     "discover": ("prediction_diff.discover", "Find groups of similar inputs that got worse"),
     "outcomes": ("prediction_diff.outcomes", "Turn pass or fail outcomes into the inputs above"),
+    "demo": ("prediction_diff.demo", "Run the comparison on a bundled example, no files needed"),
 }
 
 

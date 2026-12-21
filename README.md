@@ -33,23 +33,22 @@ A Banking77 intent classifier (77 customer-support intents) was quantized from 3
 - The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
 - None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
 
-That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](docs/update-gate-comparison.md)). A new `release` gate then ranked first, narrowly, in a rematch on fresh scenarios fixed before the run ([rematch](docs/update-gate-rematch.md)).
+That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](docs/update-gate-comparison.md)). Against the same three gates, the `release` decision then ranked first of four, narrowly, on fresh simulated scenarios ([rematch](docs/update-gate-rematch.md)); last of four on HELM medical half-samples, shipping 0.5% of harmless updates against NeMo's 21.5% ([real data](docs/helm-gate-comparison.md)); second of four on 47 held-out MMLU subjects after moving to its stated 5% level, 10.6% against 13.7% ([plan](docs/release-level-plan.md)); and first of four, narrowly, on HELM Lite, 22.1% against 18.8% with overlapping intervals and NeMo ahead on GPT-4o ([result](docs/helm-lite-gate-plan.md)). Only 2 of HELM Lite's 600 checks were harmful, so the real-data tests mostly measure harmless updates.
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
 
 ## Try it
 
-Quick start, from a checkout with Python 3.12 or later:
+One command to install, on Python 3.12 to 3.14, and a demo that needs no files:
 
 ```bash
-git clone https://github.com/Kushrishi/prediction-diff && cd prediction-diff
-python -m pip install .
-prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report
-# prints "Prediction Diff: not blocked", the counts and the path to report/index.html
-prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report --force --fail-on-regression
+python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"
+prediction-diff demo
 ```
 
-To install without cloning: `python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"`. It is not on PyPI yet.
+The demo compares two releases of a digits classifier: a cleaning step before retraining dropped the faint training images. It prints the accuracy change with its interval, how many answers became wrong or were fixed and the declared limit that was violated, and writes the report to `prediction-diff-demo/report/index.html`. Running `prediction-diff slices` on the files it wrote, as it suggests, points at the digit 1 and the faint images. Not on PyPI yet.
+
+The [user guide](docs/guide/index.md) has a tutorial whose commands and output are tested, every command and option, and the GitHub Action's inputs and outputs. `mkdocs serve` shows it as a site.
 
 ### In the browser, nothing to install
 
@@ -166,7 +165,7 @@ A separate study asked whether model-based attribution (Grad-Dot, TracIn) finds 
 | --- | --- |
 | `src/prediction_diff/` | Import, comparison, statistics and report code |
 | `examples/` | Runnable examples (deployment comparison, seed reference, repairs) |
-| `docs/` | User guides, metric definitions and the tool comparison |
+| `docs/` | Method guides, metric definitions and the tool comparison; the user guide is in `docs/guide/` |
 | `tests/` | Unit and report tests |
 | `paper/` | Draft software paper |
 | `research/`, `experiments/`, `configs/`, `scripts/` | The completed attribution study and its earlier experiments |
