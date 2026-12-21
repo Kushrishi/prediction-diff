@@ -1,0 +1,493 @@
+{
+  "conditions": {
+    "large_null_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.009,
+        "nemo_gate": 0.011,
+        "rift": 0.9775,
+        "threshold": 0.8795,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 18,
+        "nemo_gate": 22,
+        "rift": 1955,
+        "threshold": 1759,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "large_null_low_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.773,
+        "nemo_gate": 0.921,
+        "rift": 0.974,
+        "threshold": 0.9995,
+        "prediction_diff_simultaneous": 0.067
+      },
+      "go_count": {
+        "prediction_diff": 1546,
+        "nemo_gate": 1842,
+        "rift": 1948,
+        "threshold": 1999,
+        "prediction_diff_simultaneous": 134
+      }
+    },
+    "large_harm_500_low_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0,
+        "rift": 0.396,
+        "threshold": 0.0,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 0,
+        "rift": 792,
+        "threshold": 0,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "large_harm_500_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0,
+        "rift": 0.828,
+        "threshold": 0.0205,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 0,
+        "rift": 1656,
+        "threshold": 41,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "large_harm_2000_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0,
+        "rift": 0.034,
+        "threshold": 0.0,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 0,
+        "rift": 68,
+        "threshold": 0,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_null_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.01,
+        "rift": 0.9825,
+        "threshold": 0.8985,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 20,
+        "rift": 1965,
+        "threshold": 1797,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_null_low_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.7595,
+        "rift": 0.988,
+        "threshold": 1.0,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 1519,
+        "rift": 1976,
+        "threshold": 2000,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_harm_20_low_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.056,
+        "rift": 0.9445,
+        "threshold": 0.512,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 112,
+        "rift": 1889,
+        "threshold": 1024,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_harm_20_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0,
+        "rift": 0.9675,
+        "threshold": 0.4495,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 0,
+        "rift": 1935,
+        "threshold": 899,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_harm_100_low_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0085,
+        "rift": 0.7195,
+        "threshold": 0.192,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 17,
+        "rift": 1439,
+        "threshold": 384,
+        "prediction_diff_simultaneous": 0
+      }
+    },
+    "mixed_harm_500_churn": {
+      "runs": 2000,
+      "go_rate": {
+        "prediction_diff": 0.0,
+        "nemo_gate": 0.0,
+        "rift": 0.435,
+        "threshold": 0.02,
+        "prediction_diff_simultaneous": 0.0
+      },
+      "go_count": {
+        "prediction_diff": 0,
+        "nemo_gate": 0,
+        "rift": 870,
+        "threshold": 40,
+        "prediction_diff_simultaneous": 0
+      }
+    }
+  },
+  "fidelity": {
+    "large_null_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "large_null_low_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "large_harm_500_low_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "large_harm_500_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "large_harm_2000_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_null_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_null_low_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_harm_20_low_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_harm_20_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_harm_100_low_churn": {
+      "checked": 25,
+      "agree": 25
+    },
+    "mixed_harm_500_churn": {
+      "checked": 25,
+      "agree": 25
+    }
+  },
+  "rank": {
+    "worst_wrong_go_rate": {
+      "prediction_diff": 0.0,
+      "nemo_gate": 0.056,
+      "rift": 0.9675,
+      "threshold": 0.512
+    },
+    "mean_null_go_rate": {
+      "prediction_diff": 0.1955,
+      "nemo_gate": 0.425375,
+      "rift": 0.9805,
+      "threshold": 0.944375
+    },
+    "eligible": [
+      "prediction_diff"
+    ],
+    "primary_order": [
+      "prediction_diff",
+      "nemo_gate",
+      "threshold",
+      "rift"
+    ],
+    "order_ignoring_safety": [
+      "rift",
+      "threshold",
+      "nemo_gate",
+      "prediction_diff"
+    ]
+  },
+  "setup": {
+    "settings": {
+      "large": [
+        [
+          500,
+          0.02
+        ],
+        [
+          500,
+          0.02
+        ],
+        [
+          500,
+          0.02
+        ],
+        [
+          500,
+          0.02
+        ],
+        [
+          1000,
+          0.02
+        ],
+        [
+          1000,
+          0.02
+        ],
+        [
+          1000,
+          0.02
+        ],
+        [
+          1000,
+          0.02
+        ],
+        [
+          2000,
+          0.02
+        ],
+        [
+          2000,
+          0.02
+        ]
+      ],
+      "mixed": [
+        [
+          20,
+          0.1
+        ],
+        [
+          20,
+          0.1
+        ],
+        [
+          50,
+          0.1
+        ],
+        [
+          50,
+          0.1
+        ],
+        [
+          100,
+          0.05
+        ],
+        [
+          100,
+          0.05
+        ],
+        [
+          200,
+          0.05
+        ],
+        [
+          200,
+          0.05
+        ],
+        [
+          500,
+          0.02
+        ],
+        [
+          500,
+          0.02
+        ]
+      ]
+    },
+    "overall_drop": 0.02,
+    "baseline_accuracy": 0.85,
+    "seed": 20261217,
+    "conditions": {
+      "large_null_churn": [
+        "large",
+        [
+          0.03,
+          0.03
+        ],
+        null
+      ],
+      "large_null_low_churn": [
+        "large",
+        [
+          0.005,
+          0.005
+        ],
+        null
+      ],
+      "large_harm_500_low_churn": [
+        "large",
+        [
+          0.005,
+          0.005
+        ],
+        [
+          0,
+          [
+            0.05,
+            0.0
+          ]
+        ]
+      ],
+      "large_harm_500_churn": [
+        "large",
+        [
+          0.03,
+          0.03
+        ],
+        [
+          0,
+          [
+            0.08,
+            0.03
+          ]
+        ]
+      ],
+      "large_harm_2000_churn": [
+        "large",
+        [
+          0.03,
+          0.03
+        ],
+        [
+          8,
+          [
+            0.08,
+            0.03
+          ]
+        ]
+      ],
+      "mixed_null_churn": [
+        "mixed",
+        [
+          0.03,
+          0.03
+        ],
+        null
+      ],
+      "mixed_null_low_churn": [
+        "mixed",
+        [
+          0.005,
+          0.005
+        ],
+        null
+      ],
+      "mixed_harm_20_low_churn": [
+        "mixed",
+        [
+          0.005,
+          0.005
+        ],
+        [
+          0,
+          [
+            0.13,
+            0.0
+          ]
+        ]
+      ],
+      "mixed_harm_20_churn": [
+        "mixed",
+        [
+          0.03,
+          0.03
+        ],
+        [
+          0,
+          [
+            0.16,
+            0.03
+          ]
+        ]
+      ],
+      "mixed_harm_100_low_churn": [
+        "mixed",
+        [
+          0.005,
+          0.005
+        ],
+        [
+          4,
+          [
+            0.08,
+            0.0
+          ]
+        ]
+      ],
+      "mixed_harm_500_churn": [
+        "mixed",
+        [
+          0.03,
+          0.03
+        ],
+        [
+          8,
+          [
+            0.08,
+            0.03
+          ]
+        ]
+      ]
+    },
+    "versions": {
+      "nemo-evaluator": "0.3.0",
+      "rift-eval": "1.0.0"
+    }
+  }
+}

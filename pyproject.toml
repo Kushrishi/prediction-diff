@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Quality Assurance",
     "Topic :: Software Development :: Testing",
@@ -30,9 +31,10 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/Kushrishi/prediction-diff"
-Documentation = "https://github.com/Kushrishi/prediction-diff/tree/main/docs"
+Documentation = "https://github.com/Kushrishi/prediction-diff/tree/main/docs/guide"
 Source = "https://github.com/Kushrishi/prediction-diff"
 Issues = "https://github.com/Kushrishi/prediction-diff/issues"
+Changelog = "https://github.com/Kushrishi/prediction-diff/blob/main/CHANGELOG.md"
 "Try in browser" = "https://kushrishi.com/examples/prediction-diff/"
 
 [project.scripts]
@@ -59,6 +61,10 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.9",
 ]
+docs = [
+    "mkdocs-material>=9.5,<10",
+    "mkdocstrings[python]>=1.0,<2",
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]
@@ -66,6 +72,45 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/prediction_diff", "src/model_forensics"]
+# The study code below stays in the repository with its records, but is not part
+# of the installed tool. tests/test_packaging.py checks the tool never imports it.
+exclude = [
+    "src/prediction_diff/artifact_verify.py",
+    "src/prediction_diff/certification.py",
+    "src/prediction_diff/config.py",
+    "src/prediction_diff/decision_comparison.py",
+    "src/prediction_diff/diagnose.py",
+    "src/prediction_diff/eval.py",
+    "src/prediction_diff/exp007.py",
+    "src/prediction_diff/exp008.py",
+    "src/prediction_diff/exp009_attribution.py",
+    "src/prediction_diff/exp009_candidates.py",
+    "src/prediction_diff/exp009_classifier.py",
+    "src/prediction_diff/exp009_data.py",
+    "src/prediction_diff/exp009_graddot.py",
+    "src/prediction_diff/exp009_m4.py",
+    "src/prediction_diff/exp009_m4_authorization.py",
+    "src/prediction_diff/exp009_m4_bundle.py",
+    "src/prediction_diff/exp009_matched_benchmark.py",
+    "src/prediction_diff/exp009_nuisance.py",
+    "src/prediction_diff/exp009_pilot_states.py",
+    "src/prediction_diff/exp009_release.py",
+    "src/prediction_diff/exp009_release_training.py",
+    "src/prediction_diff/exp009_stage_b.py",
+    "src/prediction_diff/exp009_tracin.py",
+    "src/prediction_diff/exp009_trajectory.py",
+    "src/prediction_diff/exp009_trak.py",
+    "src/prediction_diff/incidents.py",
+    "src/prediction_diff/inference.py",
+    "src/prediction_diff/investigation.py",
+    "src/prediction_diff/task.py",
+    "src/prediction_diff/training.py",
+    "src/prediction_diff/workflow_evaluation.py",
+    "src/prediction_diff/data",
+]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "LICENSE", "README.md", "CHANGELOG.md", "CITATION.cff"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

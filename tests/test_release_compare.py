@@ -227,3 +227,42 @@ def test_report_fills_cases_to_decide_only_for_inconclusive_slices():
     assert rows["all"]["evidence"] == "met" and rows["all"]["cases_to_decide"] is None
     assert rows["small"]["evidence"] == "inconclusive"
     assert rows["small"]["cases_to_decide"] > 5
+
+
+def test_release_decision_needs_no_correction_for_the_number_of_limits():
+    from prediction_diff.release_compare import add_limit_evidence
+
+    # Eleven groups of 300 cases with no changed answer and a 2-point limit each.
+    # Each group's own one-sided bound rules out a 2-point drop, so the release is shown
+    # to meet every limit (intersection-union test), although the Bonferroni-
+    # simultaneous intervals are too wide to show any single limit met.
+    rows = [
+        {
+            "name": f"group_{i}",
+            "count": 300,
+            "regressed_case_ids": [],
+            "improved_case_ids": [],
+            "maximum_accuracy_drop": 0.02,
+        }
+        for i in range(11)
+    ]
+    summary = add_limit_evidence(rows)
+    assert summary["inconclusive"] == [row["name"] for row in rows]
+    assert summary["release_decision"]["shown_met"] is True
+    assert summary["release_decision"]["not_shown_met"] == []
+    low, _ = paired_difference_interval(0, 0, 300, 0.95)
+    assert low > -0.02
+
+
+def test_release_decision_names_limits_not_shown_met():
+    from prediction_diff.release_compare import add_limit_evidence
+
+    rows = [
+        {"name": "small", "count": 50, "regressed_case_ids": [], "improved_case_ids": [],
+         "maximum_accuracy_drop": 0.02},
+        {"name": "large", "count": 2000, "regressed_case_ids": [], "improved_case_ids": [],
+         "maximum_accuracy_drop": 0.02},
+    ]  # fmt: skip
+    decision = add_limit_evidence(rows)["release_decision"]
+    assert decision["shown_met"] is False
+    assert decision["not_shown_met"] == ["small"]

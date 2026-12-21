@@ -1,0 +1,714 @@
+{
+ "protocol": "examples/open_medical_models/PROTOCOL.md",
+ "control": {
+  "repeats": 3,
+  "copied": 0,
+  "questions": 3267,
+  "answers_changed": 55,
+  "answers_changed_rate_interval": [
+   0.012706968648306782,
+   0.02185731847750215
+  ],
+  "negative_flip_rate": 0.004591368227731864,
+  "negative_flip_rate_interval": [
+   0.002571962091610702,
+   0.00756147409169213
+  ],
+  "too_noisy": true
+ },
+ "control_repeats": [
+  {
+   "model": "Meta-Llama-3-8B",
+   "run": "2024-04-19T01-30-21.111444",
+   "questions": 1089,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 29,
+   "answers_changed_interval": [
+    0.017905409051411247,
+    0.03802236837926476
+   ],
+   "newly_wrong": 9,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "model": "Meta-Llama-3-8B",
+   "run": "2024-05-28T19-40-23.721752",
+   "questions": 1089,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 17,
+   "answers_changed_interval": [
+    0.009119388736560374,
+    0.024876836848350875
+   ],
+   "newly_wrong": 4,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "model": "JSL-MedLlama-3-8B-v2.0",
+   "run": "2024-05-25T22-53-42.846462",
+   "questions": 1089,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 9,
+   "answers_changed_interval": [
+    0.003785801472189876,
+    0.015630321971920873
+   ],
+   "newly_wrong": 2,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  }
+ ],
+ "updates": [
+  {
+   "baseline": "mistralai/Mistral-7B-Instruct-v0.1",
+   "candidate": "BioMistral/BioMistral-7B",
+   "kind": "medical training of a general model",
+   "runs": [
+    "2023-10-10T06-38-48.353025",
+    "2024-02-18T15-52-02.890599"
+   ],
+   "questions": 1089,
+   "answers_changed": 381,
+   "answers_changed_interval": [
+    0.32151511944404776,
+    0.37902339169510735
+   ],
+   "newly_wrong": 127,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.017447199265381085,
+   "newly_right": 146,
+   "negative_flip_rate": 0.11662075298438934,
+   "negative_flip_rate_interval": [
+    0.0981542906234083,
+    0.13718649494674884
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.5619834710743802,
+     "candidate_accuracy": 0.5794306703397613,
+     "accuracy_change_interval": [
+      -0.012345877568581194,
+      0.047298610728014986
+     ],
+     "largest_drop_not_excluded": 0.012345877568581194,
+     "evidence": "inconclusive",
+     "cases_to_decide": 1302
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.4222222222222222,
+     "candidate_accuracy": 0.43703703703703706,
+     "accuracy_change_interval": [
+      -0.10390311695923898,
+      0.13387279532818597
+     ],
+     "largest_drop_not_excluded": 0.10390311695923898,
+     "evidence": "inconclusive",
+     "cases_to_decide": 439
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.5849056603773585,
+     "candidate_accuracy": 0.6415094339622641,
+     "accuracy_change_interval": [
+      -0.018056700883929314,
+      0.13336680193336437
+     ],
+     "largest_drop_not_excluded": 0.018056700883929314,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.5902777777777778,
+     "candidate_accuracy": 0.5694444444444444,
+     "accuracy_change_interval": [
+      -0.13157530432698944,
+      0.0891558040133622
+     ],
+     "largest_drop_not_excluded": 0.13157530432698944,
+     "evidence": "inconclusive",
+     "cases_to_decide": 1887
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.5202312138728323,
+     "candidate_accuracy": 0.5895953757225434,
+     "accuracy_change_interval": [
+      -0.03347325304071057,
+      0.17377089508525995
+     ],
+     "largest_drop_not_excluded": 0.03347325304071057,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.67,
+     "candidate_accuracy": 0.67,
+     "accuracy_change_interval": [
+      -0.11819085065346244,
+      0.11819085065346244
+     ],
+     "largest_drop_not_excluded": 0.11819085065346244,
+     "evidence": "inconclusive",
+     "cases_to_decide": 468
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.5808823529411765,
+     "candidate_accuracy": 0.5551470588235294,
+     "accuracy_change_interval": [
+      -0.11920098024841139,
+      0.06782581935326604
+     ],
+     "largest_drop_not_excluded": 0.11920098024841139,
+     "evidence": "inconclusive",
+     "cases_to_decide": 3909
+    }
+   ],
+   "release_decision": {
+    "confidence": 0.95,
+    "method": "intersection-union test: every limit shown met by its own interval",
+    "not_shown_met": [
+     "anatomy",
+     "college biology",
+     "medical genetics",
+     "professional medicine"
+    ],
+    "shown_met": false
+   },
+   "groups_searched": 3124,
+   "groups_testable": 238,
+   "groups_found_worse": 0,
+   "leaderboard_acc_disagreements": 0,
+   "beyond_control": true
+  },
+  {
+   "baseline": "BioMistral/BioMistral-7B",
+   "candidate": "BioMistral/BioMistral-7B-DARE",
+   "kind": "release by the same team",
+   "runs": [
+    "2024-02-18T15-52-02.890599",
+    "2024-02-18T15-00-58.166641"
+   ],
+   "questions": 1089,
+   "answers_changed": 293,
+   "answers_changed_interval": [
+    0.24290945479093673,
+    0.2964529557527201
+   ],
+   "newly_wrong": 92,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.023875114784205693,
+   "newly_right": 118,
+   "negative_flip_rate": 0.0844811753902663,
+   "negative_flip_rate_interval": [
+    0.06864495160002049,
+    0.10260316750040699
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.5794306703397613,
+     "candidate_accuracy": 0.6033057851239669,
+     "accuracy_change_interval": [
+      -0.002222274879384814,
+      0.050150691932439026
+     ],
+     "largest_drop_not_excluded": 0.002222274879384814,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.43703703703703706,
+     "candidate_accuracy": 0.4740740740740741,
+     "accuracy_change_interval": [
+      -0.06975555830927646,
+      0.14602136198769167
+     ],
+     "largest_drop_not_excluded": 0.06975555830927646,
+     "evidence": "inconclusive",
+     "cases_to_decide": 199
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.6415094339622641,
+     "candidate_accuracy": 0.6566037735849056,
+     "accuracy_change_interval": [
+      -0.04929570150489776,
+      0.08066660557329047
+     ],
+     "largest_drop_not_excluded": 0.04929570150489776,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.5694444444444444,
+     "candidate_accuracy": 0.6666666666666666,
+     "accuracy_change_interval": [
+      0.018326995621631592,
+      0.19049173871905245
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.5895953757225434,
+     "candidate_accuracy": 0.5838150289017341,
+     "accuracy_change_interval": [
+      -0.10309549386693304,
+      0.09129015850161148
+     ],
+     "largest_drop_not_excluded": 0.10309549386693304,
+     "evidence": "inconclusive",
+     "cases_to_decide": 765
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.67,
+     "candidate_accuracy": 0.67,
+     "accuracy_change_interval": [
+      -0.11292599294932126,
+      0.11292599294932121
+     ],
+     "largest_drop_not_excluded": 0.11292599294932126,
+     "evidence": "inconclusive",
+     "cases_to_decide": 419
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.5551470588235294,
+     "candidate_accuracy": 0.5698529411764706,
+     "accuracy_change_interval": [
+      -0.07027385196456154,
+      0.09984988782193688
+     ],
+     "largest_drop_not_excluded": 0.07027385196456154,
+     "evidence": "inconclusive",
+     "cases_to_decide": 452
+    }
+   ],
+   "release_decision": {
+    "confidence": 0.95,
+    "method": "intersection-union test: every limit shown met by its own interval",
+    "not_shown_met": [
+     "college medicine",
+     "medical genetics"
+    ],
+    "shown_met": false
+   },
+   "groups_searched": 3124,
+   "groups_testable": 153,
+   "groups_found_worse": 0,
+   "leaderboard_acc_disagreements": 0,
+   "beyond_control": true
+  },
+  {
+   "baseline": "BioMistral/BioMistral-7B",
+   "candidate": "BioMistral/BioMistral-7B-TIES",
+   "kind": "release by the same team",
+   "runs": [
+    "2024-02-18T15-52-02.890599",
+    "2024-02-18T15-11-02.781867"
+   ],
+   "questions": 1089,
+   "answers_changed": 98,
+   "answers_changed_interval": [
+    0.07366131930660824,
+    0.10857359416969176
+   ],
+   "newly_wrong": 27,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.014692378328741965,
+   "newly_right": 43,
+   "negative_flip_rate": 0.024793388429752067,
+   "negative_flip_rate_interval": [
+    0.016401124696607372,
+    0.03586919587502639
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.5794306703397613,
+     "candidate_accuracy": 0.5941230486685032,
+     "accuracy_change_interval": [
+      -0.00037529819753166825,
+      0.030373291330125743
+     ],
+     "largest_drop_not_excluded": 0.00037529819753166825,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.43703703703703706,
+     "candidate_accuracy": 0.4740740740740741,
+     "accuracy_change_interval": [
+      -0.03580148265095612,
+      0.11927192185312588
+     ],
+     "largest_drop_not_excluded": 0.03580148265095612,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.6415094339622641,
+     "candidate_accuracy": 0.6528301886792452,
+     "accuracy_change_interval": [
+      -0.0326422556322801,
+      0.05802555805574881
+     ],
+     "largest_drop_not_excluded": 0.0326422556322801,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.5694444444444444,
+     "candidate_accuracy": 0.6041666666666666,
+     "accuracy_change_interval": [
+      -0.021510876746148898,
+      0.10484862441991633
+     ],
+     "largest_drop_not_excluded": 0.021510876746148898,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.5895953757225434,
+     "candidate_accuracy": 0.5895953757225434,
+     "accuracy_change_interval": [
+      -0.060375154426844255,
+      0.060375154426844255
+     ],
+     "largest_drop_not_excluded": 0.060375154426844255,
+     "evidence": "inconclusive",
+     "cases_to_decide": 235
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.67,
+     "candidate_accuracy": 0.68,
+     "accuracy_change_interval": [
+      -0.055725309186856614,
+      0.08264177342539436
+     ],
+     "largest_drop_not_excluded": 0.055725309186856614,
+     "evidence": "inconclusive",
+     "cases_to_decide": 113
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.5551470588235294,
+     "candidate_accuracy": 0.5625,
+     "accuracy_change_interval": [
+      -0.0464164144212007,
+      0.06212614239752133
+     ],
+     "largest_drop_not_excluded": 0.0464164144212007,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "release_decision": {
+    "confidence": 0.95,
+    "method": "intersection-union test: every limit shown met by its own interval",
+    "not_shown_met": [],
+    "shown_met": true
+   },
+   "groups_searched": 3124,
+   "groups_testable": 11,
+   "groups_found_worse": 0,
+   "leaderboard_acc_disagreements": 0,
+   "beyond_control": true
+  },
+  {
+   "baseline": "meta-llama/Meta-Llama-3-8B",
+   "candidate": "aaditya/Llama3-OpenBioLLM-8B",
+   "kind": "medical training of a general model",
+   "runs": [
+    "2024-04-19T01-26-07.544774",
+    "2024-04-29T05-04-48.709057"
+   ],
+   "questions": 1089,
+   "answers_changed": 220,
+   "answers_changed_interval": [
+    0.17854519952613357,
+    0.2271169959031873
+   ],
+   "newly_wrong": 65,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.04132231404958678,
+   "newly_right": 110,
+   "negative_flip_rate": 0.05968778696051423,
+   "negative_flip_rate_interval": [
+    0.04636430512205569,
+    0.07544782193823538
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.721763085399449,
+     "candidate_accuracy": 0.7630853994490359,
+     "accuracy_change_interval": [
+      0.017702190514070626,
+      0.06540281374308449
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.6888888888888889,
+     "candidate_accuracy": 0.6962962962962963,
+     "accuracy_change_interval": [
+      -0.09398133781204268,
+      0.10942805120512866
+     ],
+     "largest_drop_not_excluded": 0.09398133781204268,
+     "evidence": "inconclusive",
+     "cases_to_decide": 389
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.7547169811320755,
+     "candidate_accuracy": 0.7849056603773585,
+     "accuracy_change_interval": [
+      -0.03339802247664968,
+      0.096166611377764
+     ],
+     "largest_drop_not_excluded": 0.03339802247664968,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.7777777777777778,
+     "candidate_accuracy": 0.7986111111111112,
+     "accuracy_change_interval": [
+      -0.07024011282469003,
+      0.11422970584792969
+     ],
+     "largest_drop_not_excluded": 0.07024011282469003,
+     "evidence": "inconclusive",
+     "cases_to_decide": 223
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.630057803468208,
+     "candidate_accuracy": 0.7052023121387283,
+     "accuracy_change_interval": [
+      -0.013546413253558959,
+      0.16860156961360456
+     ],
+     "largest_drop_not_excluded": 0.013546413253558959,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.77,
+     "candidate_accuracy": 0.8,
+     "accuracy_change_interval": [
+      -0.07097126819767866,
+      0.13687634519373854
+     ],
+     "largest_drop_not_excluded": 0.07097126819767866,
+     "evidence": "inconclusive",
+     "cases_to_decide": 151
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.7169117647058824,
+     "candidate_accuracy": 0.7794117647058824,
+     "accuracy_change_interval": [
+      -0.005720181628076594,
+      0.13398898371221535
+     ],
+     "largest_drop_not_excluded": 0.005720181628076594,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "release_decision": {
+    "confidence": 0.95,
+    "method": "intersection-union test: every limit shown met by its own interval",
+    "not_shown_met": [
+     "anatomy"
+    ],
+    "shown_met": false
+   },
+   "groups_searched": 3124,
+   "groups_testable": 71,
+   "groups_found_worse": 0,
+   "leaderboard_acc_disagreements": 0,
+   "beyond_control": true
+  },
+  {
+   "baseline": "meta-llama/Meta-Llama-3-8B",
+   "candidate": "johnsnowlabs/JSL-MedLlama-3-8B-v2.0",
+   "kind": "medical training of a general model",
+   "runs": [
+    "2024-04-19T01-26-07.544774",
+    "2024-05-25T10-20-35.334340"
+   ],
+   "questions": 1089,
+   "answers_changed": 163,
+   "answers_changed_interval": [
+    0.12899955114590989,
+    0.1722701317113719
+   ],
+   "newly_wrong": 36,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.050505050505050504,
+   "newly_right": 91,
+   "negative_flip_rate": 0.03305785123966942,
+   "negative_flip_rate_interval": [
+    0.023258568934598545,
+    0.04547412085421332
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.721763085399449,
+     "candidate_accuracy": 0.7722681359044995,
+     "accuracy_change_interval": [
+      0.030734713504257202,
+      0.07125975137210125
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.6888888888888889,
+     "candidate_accuracy": 0.725925925925926,
+     "accuracy_change_interval": [
+      -0.05050036165955238,
+      0.1300472766531779
+     ],
+     "largest_drop_not_excluded": 0.05050036165955238,
+     "evidence": "inconclusive",
+     "cases_to_decide": 137
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.7547169811320755,
+     "candidate_accuracy": 0.7962264150943397,
+     "accuracy_change_interval": [
+      -0.0093849465713224,
+      0.09856416656281106
+     ],
+     "largest_drop_not_excluded": 0.0093849465713224,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.7777777777777778,
+     "candidate_accuracy": 0.8055555555555556,
+     "accuracy_change_interval": [
+      -0.06094310710915722,
+      0.11987774122154637
+     ],
+     "largest_drop_not_excluded": 0.06094310710915722,
+     "evidence": "inconclusive",
+     "cases_to_decide": 181
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.630057803468208,
+     "candidate_accuracy": 0.6936416184971098,
+     "accuracy_change_interval": [
+      -0.007324459238144631,
+      0.14377454161631698
+     ],
+     "largest_drop_not_excluded": 0.007324459238144631,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.77,
+     "candidate_accuracy": 0.85,
+     "accuracy_change_interval": [
+      0.009719471364549374,
+      0.1817389019868378
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.7169117647058824,
+     "candidate_accuracy": 0.7757352941176471,
+     "accuracy_change_interval": [
+      0.0006842789437128338,
+      0.12242851974688546
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "release_decision": {
+    "confidence": 0.95,
+    "method": "intersection-union test: every limit shown met by its own interval",
+    "not_shown_met": [],
+    "shown_met": true
+   },
+   "groups_searched": 3124,
+   "groups_testable": 26,
+   "groups_found_worse": 0,
+   "leaderboard_acc_disagreements": 0,
+   "beyond_control": true
+  }
+ ]
+}

@@ -1,0 +1,4511 @@
+{
+ "cases": [
+  {
+   "case_id": "digits-97",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1337",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-644",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-905",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1233",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-489",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-140",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-816",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-633",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1433",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1616",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-554",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1684",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-240",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-45",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-543",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-51",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-970",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-148",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1677",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-102",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1185",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-991",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1731",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-108",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1295",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1270",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-711",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-393",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1457",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1781",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-964",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1387",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-528",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1231",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-786",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1333",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-165",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-958",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1477",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1189",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1465",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-2",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-917",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-502",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-526",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-596",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-941",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1156",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1438",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-591",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-254",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1177",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-585",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-299",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-185",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-638",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-38",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-594",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1736",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-413",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-522",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1390",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-28",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-570",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1416",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1251",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-595",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-509",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-933",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1545",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-458",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-495",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-597",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-321",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1411",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-391",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-848",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1176",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-929",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-612",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1780",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-654",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1507",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1171",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1544",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1672",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1125",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1437",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1760",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-75",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-584",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-318",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-511",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-486",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-869",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-608",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1001",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-701",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-21",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1206",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1342",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1049",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-237",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1729",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-323",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-770",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1209",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1370",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-863",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-658",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-265",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1202",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-331",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1078",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1574",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-995",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-149",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1634",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-218",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-766",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1088",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1063",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-843",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1519",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-906",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-169",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-273",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1079",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1630",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-209",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-742",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-568",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1763",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-5",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-39",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-544",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-465",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1746",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1127",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-844",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-325",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-671",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1486",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1747",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1774",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1145",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1382",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-579",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1051",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1510",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1670",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1793",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-796",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1461",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1067",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-709",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-414",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1579",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-684",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1489",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1188",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1020",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-653",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1539",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1711",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1529",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-302",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-164",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-116",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-230",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-359",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1770",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-114",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1324",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1372",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-492",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1089",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-586",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1163",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-760",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-70",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-62",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-710",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1494",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-706",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-207",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-478",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-328",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-857",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-805",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-901",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-922",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1347",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1513",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1278",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1391",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-488",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-33",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1480",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1017",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1262",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-217",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-693",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1336",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-660",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1547",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1443",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1296",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1669",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1565",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-639",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1536",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1186",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-220",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1460",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-167",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1256",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-306",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-625",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-998",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-821",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-112",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-893",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-614",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-200",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-166",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1279",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1320",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-587",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-555",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-394",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-358",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-993",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1745",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-4",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1585",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-311",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-759",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1751",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-636",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1748",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1084",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-234",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1242",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1126",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1566",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-834",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1573",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1258",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1414",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-74",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-736",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-712",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-384",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1023",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-862",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1134",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1213",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-806",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-211",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-368",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-604",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-861",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-310",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1535",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1275",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-907",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1692",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-867",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1107",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-315",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1377",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-972",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1582",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-763",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-381",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-232",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-915",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-31",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-683",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1307",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1201",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-23",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-461",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-32",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1378",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-966",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1516",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-580",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1036",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-605",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1053",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-916",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1101",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1062",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-989",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1158",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-327",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-560",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1560",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-835",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1155",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-191",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-705",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1641",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1679",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-40",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1441",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1152",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-618",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-275",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-564",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-162",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1615",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-600",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-407",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1794",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-464",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-103",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-504",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1008",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-756",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-797",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-16",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-719",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-468",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1081",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-250",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1642",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-263",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-825",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1656",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1130",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1112",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-186",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-68",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1222",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1648",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-130",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1035",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1415",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-338",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-364",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-669",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1500",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1762",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-463",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1240",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-751",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-48",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-563",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1174",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1076",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-380",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-471",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1450",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1191",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1538",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1562",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1783",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-840",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1203",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1122",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1792",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1004",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1304",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-279",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1300",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1014",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-390",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-854",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-530",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-519",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-838",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1752",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-373",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-252",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-926",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-11",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-520",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-216",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-482",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-898",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-997",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-342",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-303",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1323",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1271",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1531",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1216",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-204",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-77",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1394",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-575",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-632",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-24",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-253",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-524",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-800",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-137",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-927",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-151",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1039",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-470",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-581",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-715",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1114",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1666",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1635",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-667",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-95",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-768",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1626",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-15",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-184",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1599",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1098",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1699",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1319",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1322",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-934",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1424",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-312",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1740",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-679",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1720",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1593",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1292",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-196",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1200",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1796",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-718",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1247",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-952",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-680",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1620",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-877",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-262",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1639",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-173",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-517",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-499",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1517",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-110",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-441",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1784",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-244",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1695",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-536",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1013",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-329",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1129",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1687",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1503",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1210",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-772",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-123",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1284",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-518",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1442",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1602",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1408",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1631",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1624",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-152",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-919",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-629",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1246",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1392",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-716",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-170",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-457",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1384",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-284",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-532",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-69",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-670",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1354",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1379",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1214",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-688",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-122",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-59",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-484",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-142",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-810",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1346",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1131",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-921",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-175",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1528",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1072",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-326",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-348",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1022",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-626",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1767",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1659",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1227",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-9",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1665",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1682",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-402",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-487",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-53",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-6",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-527",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1141",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1362",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1788",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1077",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1301",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-965",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-308",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-889",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-535",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1317",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1047",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-190",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1358",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-875",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1000",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1713",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1742",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-909",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-500",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-541",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-485",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-510",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-226",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1683",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-743",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-83",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-691",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1657",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-855",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-811",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1589",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-550",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-399",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1553",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-589",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1032",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-445",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1074",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-330",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1340",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-334",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-403",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1791",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1768",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-634",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1491",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1427",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-818",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-379",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1123",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-337",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-538",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1758",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1318",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-925",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1080",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-729",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-17",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-879",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-678",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-41",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-479",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1660",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1373",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-154",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-10",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-565",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-352",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1688",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-192",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1727",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1676",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1212",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1315",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-203",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-121",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1180",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-419",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-562",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-677",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-176",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-73",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1005",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-212",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1790",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1439",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-790",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1143",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-977",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-982",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1484",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-891",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1257",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-842",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1661",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1389",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-161",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1662",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-624",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1694",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1321",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-355",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-873",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-781",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-66",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-593",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1388",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-93",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-115",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-86",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-72",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-707",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-851",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-120",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1409",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-539",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-129",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1094",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1506",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-606",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-3",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1493",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1306",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1087",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1399",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1105",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1701",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1708",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-631",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1241",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1678",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-206",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-467",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1383",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-447",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1169",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-755",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1412",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1328",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-171",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1628",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-583",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1273",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1586",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-356",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-983",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1419",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1530",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1003",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-533",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-513",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1046",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1502",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-361",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-599",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1103",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-201",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-559",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-501",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1276",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1312",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-85",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1009",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1264",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-60",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1509",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1446",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1546",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1239",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-754",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1365",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-289",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1523",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-969",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-270",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1249",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1459",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1488",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1627",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-360",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-35",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1250",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-795",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1274",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-55",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-882",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1290",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-187",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1764",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1512",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-44",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1190",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1576",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1326",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1618",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-349",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-697",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1610",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1313",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1703",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1732",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1447",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-99",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1052",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-717",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-246",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-386",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-344",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-979",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1524",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1690",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-819",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1777",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-158",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-557",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1773",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1137",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-643",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1102",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1092",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1334",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1592",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-641",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-899",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-239",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1187",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-617",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-758",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1429",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-290",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-223",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1675",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1002",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1211",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1327",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1124",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-459",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-180",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1739",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-450",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1621",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-748",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-737",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-887",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-30",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-481",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1499",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1704",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1252",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1649",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1085",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-874",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-735",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1421",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-695",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-870",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-690",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-343",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1426",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-787",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-202",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1663",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1329",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1445",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1162",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1700",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-911",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-852",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1364",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-365",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1055",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-937",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1357",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1619",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-540",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1218",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-824",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1065",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-1090",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-955",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-444",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-765",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-620",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-649",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-996",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-561",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-25",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1587",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1345",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1514",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1288",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-507",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1651",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1070",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1267",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-865",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1455",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1725",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1668",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-125",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-724",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-422",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-259",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-493",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1100",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-221",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-976",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-94",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-944",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1207",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1073",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-145",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-1522",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-214",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-775",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1501",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-297",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-1674",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-357",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-651",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-698",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-956",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-930",
+   "expected": "5"
+  },
+  {
+   "case_id": "digits-780",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-648",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1454",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-685",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-43",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-54",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1038",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-282",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-139",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1724",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-370",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-845",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1554",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-817",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-734",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-354",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-807",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-363",
+   "expected": "1"
+  },
+  {
+   "case_id": "digits-1744",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-269",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-757",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-598",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-320",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-168",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-858",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1395",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1093",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1449",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-542",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-696",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1754",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-251",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-429",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1654",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1743",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-29",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-713",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1418",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1707",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1135",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-1474",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-569",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-1533",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-340",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-412",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-741",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-301",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-567",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-1139",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-516",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-571",
+   "expected": "0"
+  },
+  {
+   "case_id": "digits-621",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-1376",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1755",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-345",
+   "expected": "3"
+  },
+  {
+   "case_id": "digits-1561",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1244",
+   "expected": "4"
+  },
+  {
+   "case_id": "digits-722",
+   "expected": "8"
+  },
+  {
+   "case_id": "digits-871",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-287",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-924",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-236",
+   "expected": "7"
+  },
+  {
+   "case_id": "digits-362",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1159",
+   "expected": "2"
+  },
+  {
+   "case_id": "digits-395",
+   "expected": "9"
+  },
+  {
+   "case_id": "digits-453",
+   "expected": "6"
+  },
+  {
+   "case_id": "digits-1673",
+   "expected": "6"
+  }
+ ],
+ "slices": [
+  {
+   "name": "all",
+   "case_ids": [
+    "digits-97",
+    "digits-1337",
+    "digits-644",
+    "digits-905",
+    "digits-1233",
+    "digits-489",
+    "digits-140",
+    "digits-816",
+    "digits-633",
+    "digits-1433",
+    "digits-1616",
+    "digits-554",
+    "digits-1684",
+    "digits-240",
+    "digits-45",
+    "digits-543",
+    "digits-51",
+    "digits-970",
+    "digits-148",
+    "digits-1677",
+    "digits-102",
+    "digits-1185",
+    "digits-991",
+    "digits-1731",
+    "digits-108",
+    "digits-1295",
+    "digits-1270",
+    "digits-711",
+    "digits-393",
+    "digits-1457",
+    "digits-1781",
+    "digits-964",
+    "digits-1387",
+    "digits-528",
+    "digits-1231",
+    "digits-786",
+    "digits-1333",
+    "digits-165",
+    "digits-958",
+    "digits-1477",
+    "digits-1189",
+    "digits-1465",
+    "digits-2",
+    "digits-917",
+    "digits-502",
+    "digits-526",
+    "digits-596",
+    "digits-941",
+    "digits-1156",
+    "digits-1438",
+    "digits-591",
+    "digits-254",
+    "digits-1177",
+    "digits-585",
+    "digits-299",
+    "digits-185",
+    "digits-638",
+    "digits-38",
+    "digits-594",
+    "digits-1736",
+    "digits-413",
+    "digits-522",
+    "digits-1390",
+    "digits-28",
+    "digits-570",
+    "digits-1416",
+    "digits-1251",
+    "digits-595",
+    "digits-509",
+    "digits-933",
+    "digits-1545",
+    "digits-458",
+    "digits-495",
+    "digits-597",
+    "digits-321",
+    "digits-1411",
+    "digits-391",
+    "digits-848",
+    "digits-1176",
+    "digits-929",
+    "digits-612",
+    "digits-1780",
+    "digits-654",
+    "digits-1507",
+    "digits-1171",
+    "digits-1544",
+    "digits-1672",
+    "digits-1125",
+    "digits-1437",
+    "digits-1760",
+    "digits-75",
+    "digits-584",
+    "digits-318",
+    "digits-511",
+    "digits-486",
+    "digits-869",
+    "digits-608",
+    "digits-1001",
+    "digits-701",
+    "digits-21",
+    "digits-1206",
+    "digits-1342",
+    "digits-1049",
+    "digits-237",
+    "digits-1729",
+    "digits-323",
+    "digits-770",
+    "digits-1209",
+    "digits-1370",
+    "digits-863",
+    "digits-658",
+    "digits-265",
+    "digits-1202",
+    "digits-331",
+    "digits-1078",
+    "digits-1574",
+    "digits-995",
+    "digits-149",
+    "digits-1634",
+    "digits-218",
+    "digits-766",
+    "digits-1088",
+    "digits-1063",
+    "digits-843",
+    "digits-1519",
+    "digits-906",
+    "digits-169",
+    "digits-273",
+    "digits-1079",
+    "digits-1630",
+    "digits-209",
+    "digits-742",
+    "digits-568",
+    "digits-1763",
+    "digits-5",
+    "digits-39",
+    "digits-544",
+    "digits-465",
+    "digits-1746",
+    "digits-1127",
+    "digits-844",
+    "digits-325",
+    "digits-671",
+    "digits-1486",
+    "digits-1747",
+    "digits-1774",
+    "digits-1145",
+    "digits-1382",
+    "digits-579",
+    "digits-1051",
+    "digits-1510",
+    "digits-1670",
+    "digits-1793",
+    "digits-796",
+    "digits-1461",
+    "digits-1067",
+    "digits-709",
+    "digits-414",
+    "digits-1579",
+    "digits-684",
+    "digits-1489",
+    "digits-1188",
+    "digits-1020",
+    "digits-653",
+    "digits-1539",
+    "digits-1711",
+    "digits-1529",
+    "digits-302",
+    "digits-164",
+    "digits-116",
+    "digits-230",
+    "digits-359",
+    "digits-1770",
+    "digits-114",
+    "digits-1324",
+    "digits-1372",
+    "digits-492",
+    "digits-1089",
+    "digits-586",
+    "digits-1163",
+    "digits-760",
+    "digits-70",
+    "digits-62",
+    "digits-710",
+    "digits-1494",
+    "digits-706",
+    "digits-207",
+    "digits-478",
+    "digits-328",
+    "digits-857",
+    "digits-805",
+    "digits-901",
+    "digits-922",
+    "digits-1347",
+    "digits-1513",
+    "digits-1278",
+    "digits-1391",
+    "digits-488",
+    "digits-33",
+    "digits-1480",
+    "digits-1017",
+    "digits-1262",
+    "digits-217",
+    "digits-693",
+    "digits-1336",
+    "digits-660",
+    "digits-1547",
+    "digits-1443",
+    "digits-1296",
+    "digits-1669",
+    "digits-1565",
+    "digits-639",
+    "digits-1536",
+    "digits-1186",
+    "digits-220",
+    "digits-1460",
+    "digits-167",
+    "digits-1256",
+    "digits-306",
+    "digits-625",
+    "digits-998",
+    "digits-821",
+    "digits-112",
+    "digits-893",
+    "digits-614",
+    "digits-200",
+    "digits-166",
+    "digits-1279",
+    "digits-1320",
+    "digits-587",
+    "digits-555",
+    "digits-394",
+    "digits-358",
+    "digits-993",
+    "digits-1745",
+    "digits-4",
+    "digits-1585",
+    "digits-311",
+    "digits-759",
+    "digits-1751",
+    "digits-636",
+    "digits-1748",
+    "digits-1084",
+    "digits-234",
+    "digits-1242",
+    "digits-1126",
+    "digits-1566",
+    "digits-834",
+    "digits-1573",
+    "digits-1258",
+    "digits-1414",
+    "digits-74",
+    "digits-736",
+    "digits-712",
+    "digits-384",
+    "digits-1023",
+    "digits-862",
+    "digits-1134",
+    "digits-1213",
+    "digits-806",
+    "digits-211",
+    "digits-368",
+    "digits-604",
+    "digits-861",
+    "digits-310",
+    "digits-1535",
+    "digits-1275",
+    "digits-907",
+    "digits-1692",
+    "digits-867",
+    "digits-1107",
+    "digits-315",
+    "digits-1377",
+    "digits-972",
+    "digits-1582",
+    "digits-763",
+    "digits-381",
+    "digits-232",
+    "digits-915",
+    "digits-31",
+    "digits-683",
+    "digits-1307",
+    "digits-1201",
+    "digits-23",
+    "digits-461",
+    "digits-32",
+    "digits-1378",
+    "digits-966",
+    "digits-1516",
+    "digits-580",
+    "digits-1036",
+    "digits-605",
+    "digits-1053",
+    "digits-916",
+    "digits-1101",
+    "digits-1062",
+    "digits-989",
+    "digits-1158",
+    "digits-327",
+    "digits-560",
+    "digits-1560",
+    "digits-835",
+    "digits-1155",
+    "digits-1",
+    "digits-191",
+    "digits-705",
+    "digits-1641",
+    "digits-1679",
+    "digits-40",
+    "digits-1441",
+    "digits-1152",
+    "digits-618",
+    "digits-275",
+    "digits-564",
+    "digits-162",
+    "digits-1615",
+    "digits-600",
+    "digits-407",
+    "digits-1794",
+    "digits-464",
+    "digits-103",
+    "digits-504",
+    "digits-1008",
+    "digits-756",
+    "digits-797",
+    "digits-16",
+    "digits-719",
+    "digits-468",
+    "digits-1081",
+    "digits-250",
+    "digits-1642",
+    "digits-263",
+    "digits-825",
+    "digits-1656",
+    "digits-1130",
+    "digits-1112",
+    "digits-186",
+    "digits-68",
+    "digits-1222",
+    "digits-1648",
+    "digits-130",
+    "digits-1035",
+    "digits-1415",
+    "digits-338",
+    "digits-364",
+    "digits-669",
+    "digits-1500",
+    "digits-1762",
+    "digits-463",
+    "digits-1240",
+    "digits-751",
+    "digits-48",
+    "digits-563",
+    "digits-1174",
+    "digits-1076",
+    "digits-380",
+    "digits-471",
+    "digits-1450",
+    "digits-1191",
+    "digits-1538",
+    "digits-1562",
+    "digits-1783",
+    "digits-840",
+    "digits-1203",
+    "digits-1122",
+    "digits-1792",
+    "digits-1004",
+    "digits-1304",
+    "digits-279",
+    "digits-1300",
+    "digits-1014",
+    "digits-390",
+    "digits-854",
+    "digits-530",
+    "digits-519",
+    "digits-838",
+    "digits-1752",
+    "digits-373",
+    "digits-252",
+    "digits-926",
+    "digits-11",
+    "digits-520",
+    "digits-216",
+    "digits-482",
+    "digits-898",
+    "digits-997",
+    "digits-342",
+    "digits-303",
+    "digits-1323",
+    "digits-1271",
+    "digits-1531",
+    "digits-1216",
+    "digits-204",
+    "digits-77",
+    "digits-1394",
+    "digits-575",
+    "digits-632",
+    "digits-24",
+    "digits-253",
+    "digits-524",
+    "digits-800",
+    "digits-137",
+    "digits-927",
+    "digits-151",
+    "digits-1039",
+    "digits-470",
+    "digits-581",
+    "digits-715",
+    "digits-1114",
+    "digits-1666",
+    "digits-1635",
+    "digits-667",
+    "digits-95",
+    "digits-768",
+    "digits-1626",
+    "digits-15",
+    "digits-184",
+    "digits-1599",
+    "digits-1098",
+    "digits-1699",
+    "digits-1319",
+    "digits-1322",
+    "digits-934",
+    "digits-1424",
+    "digits-312",
+    "digits-1740",
+    "digits-679",
+    "digits-1720",
+    "digits-1593",
+    "digits-1292",
+    "digits-196",
+    "digits-1200",
+    "digits-1796",
+    "digits-718",
+    "digits-1247",
+    "digits-952",
+    "digits-680",
+    "digits-1620",
+    "digits-877",
+    "digits-262",
+    "digits-1639",
+    "digits-173",
+    "digits-517",
+    "digits-499",
+    "digits-1517",
+    "digits-110",
+    "digits-441",
+    "digits-1784",
+    "digits-244",
+    "digits-1695",
+    "digits-536",
+    "digits-1013",
+    "digits-329",
+    "digits-1129",
+    "digits-1687",
+    "digits-1503",
+    "digits-1210",
+    "digits-772",
+    "digits-123",
+    "digits-1284",
+    "digits-518",
+    "digits-1442",
+    "digits-1602",
+    "digits-1408",
+    "digits-1631",
+    "digits-1624",
+    "digits-152",
+    "digits-919",
+    "digits-629",
+    "digits-1246",
+    "digits-1392",
+    "digits-716",
+    "digits-170",
+    "digits-457",
+    "digits-1384",
+    "digits-284",
+    "digits-532",
+    "digits-69",
+    "digits-670",
+    "digits-1354",
+    "digits-1379",
+    "digits-1214",
+    "digits-688",
+    "digits-122",
+    "digits-59",
+    "digits-484",
+    "digits-142",
+    "digits-810",
+    "digits-1346",
+    "digits-1131",
+    "digits-921",
+    "digits-175",
+    "digits-1528",
+    "digits-1072",
+    "digits-326",
+    "digits-348",
+    "digits-1022",
+    "digits-626",
+    "digits-1767",
+    "digits-1659",
+    "digits-1227",
+    "digits-9",
+    "digits-1665",
+    "digits-1682",
+    "digits-402",
+    "digits-487",
+    "digits-53",
+    "digits-6",
+    "digits-527",
+    "digits-1141",
+    "digits-1362",
+    "digits-1788",
+    "digits-1077",
+    "digits-1301",
+    "digits-965",
+    "digits-308",
+    "digits-889",
+    "digits-535",
+    "digits-1317",
+    "digits-1047",
+    "digits-190",
+    "digits-1358",
+    "digits-875",
+    "digits-1000",
+    "digits-1713",
+    "digits-1742",
+    "digits-909",
+    "digits-500",
+    "digits-541",
+    "digits-485",
+    "digits-510",
+    "digits-226",
+    "digits-1683",
+    "digits-743",
+    "digits-83",
+    "digits-691",
+    "digits-1657",
+    "digits-855",
+    "digits-811",
+    "digits-1589",
+    "digits-550",
+    "digits-399",
+    "digits-1553",
+    "digits-589",
+    "digits-1032",
+    "digits-445",
+    "digits-1074",
+    "digits-330",
+    "digits-1340",
+    "digits-334",
+    "digits-403",
+    "digits-1791",
+    "digits-1768",
+    "digits-634",
+    "digits-1491",
+    "digits-1427",
+    "digits-818",
+    "digits-379",
+    "digits-1123",
+    "digits-337",
+    "digits-538",
+    "digits-1758",
+    "digits-1318",
+    "digits-925",
+    "digits-1080",
+    "digits-729",
+    "digits-17",
+    "digits-879",
+    "digits-678",
+    "digits-41",
+    "digits-479",
+    "digits-1660",
+    "digits-1373",
+    "digits-154",
+    "digits-10",
+    "digits-565",
+    "digits-352",
+    "digits-1688",
+    "digits-192",
+    "digits-1727",
+    "digits-1676",
+    "digits-1212",
+    "digits-1315",
+    "digits-203",
+    "digits-121",
+    "digits-1180",
+    "digits-419",
+    "digits-562",
+    "digits-677",
+    "digits-176",
+    "digits-73",
+    "digits-1005",
+    "digits-212",
+    "digits-1790",
+    "digits-1439",
+    "digits-790",
+    "digits-1143",
+    "digits-977",
+    "digits-982",
+    "digits-1484",
+    "digits-891",
+    "digits-1257",
+    "digits-842",
+    "digits-1661",
+    "digits-1389",
+    "digits-161",
+    "digits-1662",
+    "digits-624",
+    "digits-1694",
+    "digits-1321",
+    "digits-355",
+    "digits-873",
+    "digits-781",
+    "digits-66",
+    "digits-593",
+    "digits-1388",
+    "digits-93",
+    "digits-115",
+    "digits-86",
+    "digits-72",
+    "digits-707",
+    "digits-851",
+    "digits-120",
+    "digits-1409",
+    "digits-539",
+    "digits-129",
+    "digits-1094",
+    "digits-1506",
+    "digits-606",
+    "digits-3",
+    "digits-1493",
+    "digits-1306",
+    "digits-1087",
+    "digits-1399",
+    "digits-1105",
+    "digits-1701",
+    "digits-1708",
+    "digits-631",
+    "digits-1241",
+    "digits-1678",
+    "digits-206",
+    "digits-467",
+    "digits-1383",
+    "digits-447",
+    "digits-1169",
+    "digits-755",
+    "digits-1412",
+    "digits-1328",
+    "digits-171",
+    "digits-1628",
+    "digits-583",
+    "digits-1273",
+    "digits-1586",
+    "digits-356",
+    "digits-983",
+    "digits-1419",
+    "digits-1530",
+    "digits-1003",
+    "digits-533",
+    "digits-513",
+    "digits-1046",
+    "digits-1502",
+    "digits-361",
+    "digits-599",
+    "digits-1103",
+    "digits-201",
+    "digits-559",
+    "digits-501",
+    "digits-1276",
+    "digits-1312",
+    "digits-85",
+    "digits-1009",
+    "digits-1264",
+    "digits-60",
+    "digits-1509",
+    "digits-1446",
+    "digits-1546",
+    "digits-1239",
+    "digits-754",
+    "digits-1365",
+    "digits-289",
+    "digits-1523",
+    "digits-969",
+    "digits-270",
+    "digits-1249",
+    "digits-1459",
+    "digits-1488",
+    "digits-1627",
+    "digits-360",
+    "digits-35",
+    "digits-1250",
+    "digits-795",
+    "digits-1274",
+    "digits-55",
+    "digits-882",
+    "digits-1290",
+    "digits-187",
+    "digits-1764",
+    "digits-1512",
+    "digits-44",
+    "digits-1190",
+    "digits-1576",
+    "digits-1326",
+    "digits-1618",
+    "digits-349",
+    "digits-697",
+    "digits-1610",
+    "digits-1313",
+    "digits-1703",
+    "digits-1732",
+    "digits-1447",
+    "digits-99",
+    "digits-1052",
+    "digits-717",
+    "digits-246",
+    "digits-386",
+    "digits-344",
+    "digits-979",
+    "digits-1524",
+    "digits-1690",
+    "digits-819",
+    "digits-1777",
+    "digits-158",
+    "digits-557",
+    "digits-1773",
+    "digits-1137",
+    "digits-643",
+    "digits-1102",
+    "digits-1092",
+    "digits-1334",
+    "digits-1592",
+    "digits-641",
+    "digits-899",
+    "digits-239",
+    "digits-1187",
+    "digits-617",
+    "digits-758",
+    "digits-1429",
+    "digits-290",
+    "digits-223",
+    "digits-1675",
+    "digits-1002",
+    "digits-1211",
+    "digits-1327",
+    "digits-1124",
+    "digits-459",
+    "digits-180",
+    "digits-1739",
+    "digits-450",
+    "digits-1621",
+    "digits-748",
+    "digits-737",
+    "digits-887",
+    "digits-30",
+    "digits-481",
+    "digits-1499",
+    "digits-1704",
+    "digits-1252",
+    "digits-1649",
+    "digits-1085",
+    "digits-874",
+    "digits-735",
+    "digits-1421",
+    "digits-695",
+    "digits-870",
+    "digits-690",
+    "digits-343",
+    "digits-1426",
+    "digits-787",
+    "digits-202",
+    "digits-1663",
+    "digits-1329",
+    "digits-1445",
+    "digits-1162",
+    "digits-1700",
+    "digits-911",
+    "digits-852",
+    "digits-1364",
+    "digits-365",
+    "digits-1055",
+    "digits-937",
+    "digits-1357",
+    "digits-1619",
+    "digits-540",
+    "digits-1218",
+    "digits-824",
+    "digits-1065",
+    "digits-1090",
+    "digits-955",
+    "digits-444",
+    "digits-765",
+    "digits-620",
+    "digits-649",
+    "digits-996",
+    "digits-561",
+    "digits-25",
+    "digits-1587",
+    "digits-1345",
+    "digits-1514",
+    "digits-1288",
+    "digits-507",
+    "digits-1651",
+    "digits-1070",
+    "digits-1267",
+    "digits-865",
+    "digits-1455",
+    "digits-1725",
+    "digits-1668",
+    "digits-125",
+    "digits-724",
+    "digits-422",
+    "digits-259",
+    "digits-493",
+    "digits-1100",
+    "digits-221",
+    "digits-976",
+    "digits-94",
+    "digits-944",
+    "digits-1207",
+    "digits-1073",
+    "digits-145",
+    "digits-1522",
+    "digits-214",
+    "digits-775",
+    "digits-1501",
+    "digits-297",
+    "digits-1674",
+    "digits-357",
+    "digits-651",
+    "digits-698",
+    "digits-956",
+    "digits-930",
+    "digits-780",
+    "digits-648",
+    "digits-1454",
+    "digits-685",
+    "digits-43",
+    "digits-54",
+    "digits-1038",
+    "digits-282",
+    "digits-139",
+    "digits-1724",
+    "digits-370",
+    "digits-845",
+    "digits-1554",
+    "digits-817",
+    "digits-734",
+    "digits-354",
+    "digits-807",
+    "digits-363",
+    "digits-1744",
+    "digits-269",
+    "digits-757",
+    "digits-598",
+    "digits-320",
+    "digits-168",
+    "digits-858",
+    "digits-1395",
+    "digits-1093",
+    "digits-1449",
+    "digits-542",
+    "digits-696",
+    "digits-1754",
+    "digits-251",
+    "digits-429",
+    "digits-1654",
+    "digits-1743",
+    "digits-29",
+    "digits-713",
+    "digits-1418",
+    "digits-1707",
+    "digits-1135",
+    "digits-1474",
+    "digits-569",
+    "digits-1533",
+    "digits-340",
+    "digits-412",
+    "digits-741",
+    "digits-301",
+    "digits-567",
+    "digits-1139",
+    "digits-516",
+    "digits-571",
+    "digits-621",
+    "digits-1376",
+    "digits-1755",
+    "digits-345",
+    "digits-1561",
+    "digits-1244",
+    "digits-722",
+    "digits-871",
+    "digits-287",
+    "digits-924",
+    "digits-236",
+    "digits-362",
+    "digits-1159",
+    "digits-395",
+    "digits-453",
+    "digits-1673"
+   ],
+   "maximum_accuracy_drop": 0.02
+  }
+ ],
+ "declared_changes": {
+  "baseline": "Logistic regression on all 898 training images",
+  "candidate": "Same model; training images with total ink < 330 dropped (603 of 898)"
+ }
+}

@@ -171,6 +171,7 @@ GATES = {
     "policy": "exit 1 if the candidate fails any declared limit on observed values",
     "violation": "exit 1 if any declared limit is shown violated by its simultaneous CI",
     "unproven": "exit 1 unless every declared limit is shown met by its simultaneous CI",
+    "release": "exit 1 unless the release meets every limit (one-sided 95% bound per limit)",
 }
 
 
@@ -185,6 +186,8 @@ def gate_failed(candidate: dict, gate: str) -> bool:
         return bool(evidence["not_met"])
     if gate == "unproven":
         return bool(evidence["not_met"] or evidence["inconclusive"])
+    if gate == "release":
+        return not evidence["release_decision"]["shown_met"]
     raise ValueError(f"unknown gate: {gate}")
 
 
@@ -304,6 +307,19 @@ def terminal_summary(report: dict, gate: str, output: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+def json_result(report: dict, gate: str, output: Path) -> dict:
+    """The result that ``--json`` prints: counts, rates, limit results and the gate."""
+    candidate = report.get("candidate", report.get("regressed"))
+    return {
+        "report": str(output / "index.html"),
+        "paired_outcomes": candidate["paired_outcomes"],
+        "limit_evidence": candidate["limit_evidence"],
+        **({"reference": report["reference"]} if "reference" in report else {}),
+        "assessment": report["assessment"],
+        "gate": {"fail_on": gate, "failed": gate_failed(candidate, gate)},
+    }
+
+
 def _optional_gate(argv: Sequence[str]) -> list[str]:
     """Let a bare --fail-on-regression mean the violation gate without eating a path."""
     args = list(argv)
@@ -318,6 +334,7 @@ def _optional_gate(argv: Sequence[str]) -> list[str]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
+        prog="prediction-diff import",
         description="Compare a candidate release with the baseline on saved predictions "
         "and write a self-contained HTML report.",
         epilog="Exit status: 0 on success, 1 when the requested gate fails, 2 for input "
@@ -341,7 +358,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         default="never",
         metavar="GATE",
         help="Exit 1 when the gate fails: violation (the default when no GATE is given), "
-        "policy, unproven or never",
+        "policy, unproven, release or never",
     )
     # The old name, kept so existing scripts and workflows keep working.
     parser.add_argument("--fail-on", dest="fail_on", choices=list(GATES), help=argparse.SUPPRESS)
@@ -372,22 +389,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return report_error("import", error)
     candidate = report.get("candidate", report.get("regressed"))
     if args.json:
-        print(
-            json.dumps(
-                {
-                    "report": str(args.output / "index.html"),
-                    "paired_outcomes": candidate["paired_outcomes"],
-                    "limit_evidence": candidate["limit_evidence"],
-                    **({"reference": report["reference"]} if "reference" in report else {}),
-                    "assessment": report["assessment"],
-                    "gate": {
-                        "fail_on": args.fail_on,
-                        "failed": gate_failed(candidate, args.fail_on),
-                    },
-                },
-                indent=2,
-            )
-        )
+        print(json.dumps(json_result(report, args.fail_on, args.output), indent=2))
     else:
         print(terminal_summary(report, args.fail_on, args.output), end="")
     if args.markdown:

@@ -1,0 +1,27 @@
+/* Same accent as kushrishi.com */
+:root > * {
+  --md-primary-fg-color: #1f5c4f;
+  --md-primary-fg-color--light: #2d7a6a;
+  --md-primary-fg-color--dark: #16443a;
+  --md-accent-fg-color: #c0702a;
+}
+
+/* Accessibility (WCAG 2.1 AA): links in running text are underlined so they do not rely
+   on colour alone, and code comments and the footer text get enough contrast. */
+.md-typeset a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.md-typeset .headerlink {
+  text-decoration: none;
+}
+:root > * {
+  --md-code-hl-comment-color: #5c5c5c;
+  --md-footer-fg-color--lighter: #a3a3a3;
+}
+[data-md-color-scheme="slate"] {
+  --md-code-hl-comment-color: #a8a8b0;
+  --md-typeset-a-color: #8fd0bf;
+  --md-code-hl-number-color: #ef8579;
+  --md-code-hl-constant-color: #a597ea;
+}

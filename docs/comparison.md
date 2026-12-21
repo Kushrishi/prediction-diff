@@ -57,7 +57,12 @@ an interactive tool for slicing and comparing many models.
   of harmless releases through where Prediction Diff let none through at those
   group sizes. NeMo's interval has zero width when no answer changed, which is
   why it can pass small groups
-  ([comparison](update-gate-comparison.md)).
+  ([comparison](update-gate-comparison.md)). A rematch on fresh scenarios, fixed
+  before the run, tested the new `--fail-on-regression release` gate. It ranked
+  first by a narrow margin: it let no harmful release through, while NeMo let 5.6%
+  through in one condition, but NeMo passed 42.5% of harmless releases against
+  19.6%, and Prediction Diff still never clears a group too small for its limit
+  ([rematch](update-gate-rematch.md)).
 - LLM tools sample each item several times. FlipCheck and the reliable change index
   of Cacioli (2026, [arXiv:2604.27405](https://arxiv.org/abs/2604.27405)) estimate
   each item's own run-to-run randomness. Prediction Diff sees one label per case per

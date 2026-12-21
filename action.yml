@@ -20,8 +20,8 @@ inputs:
     default: ""
   fail-on:
     description: >-
-      Gate for the exit status, passed to --fail-on-regression: never, policy, violation
-      or unproven (see the README).
+      Gate for the exit status, passed to --fail-on-regression: never, policy, violation,
+      unproven or release (see the README).
     required: false
     default: violation
   fail-on-regressed-group:

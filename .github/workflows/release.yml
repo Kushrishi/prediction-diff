@@ -1,0 +1,75 @@
+name: Release
+
+# Runs only when started by hand. "check" builds and tests the package without publishing.
+# "pypi" also uploads it, through PyPI trusted publishing; that needs a one-time setup on
+# pypi.org (project prediction-diff, workflow release.yml, environment pypi) and a tag
+# that matches the version in pyproject.toml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "check = build and test only; pypi = also publish"
+        required: true
+        default: check
+        type: choice
+        options: [check, pypi]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build wheel and source archive
+        run: uv build --out-dir dist
+
+      - name: Check package metadata
+        run: uvx twine check --strict dist/*
+
+      - name: Install the wheel in a clean environment and run the example
+        run: |
+          uv venv /tmp/clean --python 3.12
+          uv pip install --python /tmp/clean/bin/python dist/*.whl
+          /tmp/clean/bin/prediction-diff --version
+          (cd /tmp && /tmp/clean/bin/prediction-diff demo && test -f prediction-diff-demo/report/index.html)
+          /tmp/clean/bin/prediction-diff import examples/slice_finder/policy.json \
+            examples/slice_finder/predictions.csv /tmp/report
+          test -f /tmp/report/index.html
+
+      - name: Version matches the tag
+        if: inputs.target == 'pypi'
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          test "${GITHUB_REF}" = "refs/tags/v${version}" || {
+            echo "Run this from tag v${version}, not ${GITHUB_REF}"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    if: inputs.target == 'pypi'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

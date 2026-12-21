@@ -1,5 +1,20 @@
 # Contributing
 
+## Report a problem or ask a question
+
+Open an [issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose). Use
+"Something broke" for an error or a result that looks wrong, and "I tried it on my own
+data" to say how it went on data the project has not seen. Questions are welcome as a
+blank issue. Report a security problem privately, as described in [SECURITY.md](SECURITY.md).
+Never attach predictions or data you are not allowed to share.
+
+## Support and who decides
+
+Kush Rishi maintains the project and decides which changes are merged.
+Issues normally get a first answer within a week. Only the latest `main` is supported
+until the first release; after that, the latest release is. Changes are recorded in
+[CHANGELOG.md](CHANGELOG.md).
+
 ## Software changes
 
 Use Python 3.12 and run `uv sync --extra dev`, `uv run ruff check .`,

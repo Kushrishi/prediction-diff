@@ -91,7 +91,8 @@ def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypat
 
 
 @pytest.mark.parametrize(
-    ("gate", "status"), [("never", 0), ("policy", 1), ("violation", 0), ("unproven", 1)]
+    ("gate", "status"),
+    [("never", 0), ("policy", 1), ("violation", 0), ("unproven", 1), ("release", 1)],
 )
 def test_fail_on_gate_sets_exit_status_after_writing_report(
     tmp_path, monkeypatch, capsys, gate, status
