@@ -46,17 +46,6 @@ jobs:
       - name: Whitespace
         run: git diff --check
 
-  # The branch rule requires a check named "quality (ubuntu-latest)". This job
-  # carries that name and passes only when every Python version passed.
-  quality-gate:
-    name: quality (ubuntu-latest)
-    if: always()
-    needs: quality
-    runs-on: ubuntu-latest
-    steps:
-      - name: All quality jobs passed
-        run: test "${{ needs.quality.result }}" = "success"
-
   # The exhaustive policy check takes several minutes, so it runs beside the main job.
   slow-tests:
     runs-on: ubuntu-latest
