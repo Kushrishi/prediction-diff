@@ -6,6 +6,27 @@ No version has been published to PyPI yet; install from the repository (see the 
 
 ## Unreleased
 
+### Added
+
+- `prediction-diff demo` runs the normal comparison on a bundled example (a copy of
+  `examples/slice_finder` with its provenance and licence notes), so a plain install can be
+  tried without any files. It writes the inputs and the report into `prediction-diff-demo/`
+  and takes `--json` and `--force`. It changes nothing in the comparison.
+- A user guide in `docs/guide/` (install, quick start, tutorial, command line, GitHub
+  Action, API reference, research records), built with MkDocs. The tests run the
+  tutorial's commands and check that the page shows what they print, and that the command
+  line and action pages list every option, input and output.
+- A release check on every pull request: build the wheel and source archive, check their
+  metadata, install the wheel in a clean environment on Linux and Windows with Python 3.12
+  and 3.14, and run the demo from outside the source tree. The guide is built there too.
+- `python -m prediction_diff` runs the command.
+- Support for Python 3.14.
+
+### Fixed
+
+- Each command's `--help` and usage errors name it `prediction-diff COMMAND` also when it
+  is started with `python -m` on Python 3.14, which otherwise names the module.
+
 ### Changed
 
 - The installed package now holds only the comparison tool. The study code from the

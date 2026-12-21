@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Quality Assurance",
     "Topic :: Software Development :: Testing",
@@ -30,9 +31,10 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/Kushrishi/prediction-diff"
-Documentation = "https://github.com/Kushrishi/prediction-diff/tree/main/docs"
+Documentation = "https://github.com/Kushrishi/prediction-diff/tree/main/docs/guide"
 Source = "https://github.com/Kushrishi/prediction-diff"
 Issues = "https://github.com/Kushrishi/prediction-diff/issues"
+Changelog = "https://github.com/Kushrishi/prediction-diff/blob/main/CHANGELOG.md"
 "Try in browser" = "https://kushrishi.com/examples/prediction-diff/"
 
 [project.scripts]
@@ -58,6 +60,10 @@ dev = [
     "numpy>=1.26",
     "pytest>=8.3",
     "ruff>=0.9",
+]
+docs = [
+    "mkdocs-material>=9.5,<10",
+    "mkdocstrings[python]>=1.0,<2",
 ]
 
 [build-system]

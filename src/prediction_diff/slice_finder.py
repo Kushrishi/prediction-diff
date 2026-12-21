@@ -298,6 +298,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     from prediction_diff.input_errors import report as report_error
 
     parser = argparse.ArgumentParser(
+        prog="prediction-diff slices",
         description="Find groups of cases, named by metadata, where the candidate release "
         "lost accuracy.",
         epilog="Exit status: 0 on success, 1 with --fail-on-regression when a group is "

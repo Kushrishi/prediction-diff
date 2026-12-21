@@ -16,6 +16,10 @@ artifacts/
 /investigation/
 /initial-review/
 /reopened.html
+/prediction-diff-demo/
+/gate-report/
+# The user guide built by mkdocs build.
+/site/
 /banking77-train.csv
 /clinc150-training-only.json
 checkpoints/

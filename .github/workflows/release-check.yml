@@ -1,0 +1,128 @@
+name: Release check
+
+# A release dry run on every pull request: build the package, check its metadata, install
+# the wheel in a clean environment and run it from outside the source tree, and build the
+# user guide. Nothing is published; publishing stays in release.yml, started by hand.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build wheel and source archive
+        run: uv build --out-dir dist
+
+      - name: Check package metadata
+        run: uvx twine check --strict dist/*
+
+      - name: Wheel holds the command, the demo data and the type marker, not the study code
+        run: |
+          python -m zipfile -l dist/*.whl > contents.txt
+          for path in prediction_diff/cli.py prediction_diff/demo.py prediction_diff/py.typed \
+            prediction_diff/demo_data/policy.json prediction_diff/demo_data/predictions.csv \
+            prediction_diff/demo_data/metadata.csv prediction_diff/demo_data/README.md \
+            entry_points.txt; do
+            grep -q "$path" contents.txt || { echo "missing from the wheel: $path"; exit 1; }
+          done
+          if grep -q "prediction_diff/exp009" contents.txt; then
+            echo "study code leaked into the wheel"; exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # Hosted macOS runners often never pick a job up, so macOS runs only on the weekly
+        # schedule and when started by hand.
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
+        python-version: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      # No checkout: the wheel must work without the source tree.
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+      - name: Install the wheel in a clean environment
+        shell: bash
+        run: |
+          python -m venv clean
+          if [ -x clean/bin/python ]; then BIN=clean/bin; else BIN=clean/Scripts; fi
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/python" -m pip install --upgrade pip
+          "$BIN/python" -m pip install dist/*.whl
+
+      - name: Run the demo and the commands it suggests
+        shell: bash
+        run: |
+          "$BIN/prediction-diff" --version
+          "$BIN/prediction-diff" demo
+          test -f prediction-diff-demo/report/index.html
+          "$BIN/python" -m prediction_diff demo --force --json > demo.json
+          "$BIN/python" -c "import json; r = json.load(open('demo.json')); assert r['paired_outcomes']['case_count'] == 899, r"
+          "$BIN/prediction-diff" slices prediction-diff-demo/inputs/policy.json \
+            prediction-diff-demo/inputs/predictions.csv prediction-diff-demo/inputs/metadata.csv
+          # The gate must fail on this example, and an existing folder must not be replaced.
+          set +e
+          "$BIN/prediction-diff" import prediction-diff-demo/inputs/policy.json \
+            prediction-diff-demo/inputs/predictions.csv gate-report --fail-on-regression
+          gate=$?
+          "$BIN/prediction-diff" demo
+          exists=$?
+          set -e
+          test "$gate" -eq 1
+          test "$exists" -eq 2
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Build the user guide (warnings fail the build)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          uv sync --extra docs
+          uv run mkdocs build --strict

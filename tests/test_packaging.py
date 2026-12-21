@@ -54,8 +54,10 @@ def test_every_source_module_is_either_shipped_or_excluded_on_purpose() -> None:
     # A new study module must be added to the exclude list; a new tool module to this set.
     assert shipped == {
         "prediction_diff.__init__",
+        "prediction_diff.__main__",
         "prediction_diff.case_previews",
         "prediction_diff.cli",
+        "prediction_diff.demo",
         "prediction_diff.discover",
         "prediction_diff.flip_metrics",
         "prediction_diff.import_predictions",
@@ -71,3 +73,13 @@ def test_every_source_module_is_either_shipped_or_excluded_on_purpose() -> None:
         "prediction_diff.specificity",
         "prediction_diff.trust_output",
     }
+
+
+def test_demo_data_is_shipped() -> None:
+    from prediction_diff import demo
+
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    excluded = config["tool"]["hatch"]["build"]["targets"]["wheel"]["exclude"]
+    assert not any(entry.startswith("src/prediction_diff/demo_data") for entry in excluded)
+    for name in demo.DATA_FILES:
+        assert (ROOT / "src" / "prediction_diff" / "demo_data" / name).is_file(), name

@@ -1,0 +1,8 @@
+{
+ "dataset": "scikit-learn load_digits (UCI optical digits, 1,797 images)",
+ "split": "train_test_split(test_size=0.5, stratify=target, random_state=42)",
+ "ink_filter": 330,
+ "scikit_learn": "1.10.0",
+ "numpy": "2.5.5",
+ "note": "Model fits can differ slightly across library versions and hardware."
+}

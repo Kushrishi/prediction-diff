@@ -39,17 +39,16 @@ Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecom
 
 ## Try it
 
-Quick start, from a checkout with Python 3.12 or later:
+One command to install, on Python 3.12 to 3.14, and a demo that needs no files:
 
 ```bash
-git clone https://github.com/Kushrishi/prediction-diff && cd prediction-diff
-python -m pip install .
-prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report
-# prints "Prediction Diff: not blocked", the counts and the path to report/index.html
-prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report --force --fail-on-regression
+python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"
+prediction-diff demo
 ```
 
-To install without cloning: `python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"`. It is not on PyPI yet.
+The demo compares two releases of a digits classifier: a cleaning step before retraining dropped the faint training images. It prints the accuracy change with its interval, how many answers became wrong or were fixed and the declared limit that was violated, and writes the report to `prediction-diff-demo/report/index.html`. Running `prediction-diff slices` on the files it wrote, as it suggests, points at the digit 1 and the faint images. Not on PyPI yet.
+
+The [user guide](docs/guide/index.md) has a tutorial whose commands and output are tested, every command and option, and the GitHub Action's inputs and outputs. `mkdocs serve` shows it as a site.
 
 ### In the browser, nothing to install
 
@@ -166,7 +165,7 @@ A separate study asked whether model-based attribution (Grad-Dot, TracIn) finds 
 | --- | --- |
 | `src/prediction_diff/` | Import, comparison, statistics and report code |
 | `examples/` | Runnable examples (deployment comparison, seed reference, repairs) |
-| `docs/` | User guides, metric definitions and the tool comparison |
+| `docs/` | Method guides, metric definitions and the tool comparison; the user guide is in `docs/guide/` |
 | `tests/` | Unit and report tests |
 | `paper/` | Draft software paper |
 | `research/`, `experiments/`, `configs/`, `scripts/` | The completed attribution study and its earlier experiments |
