@@ -130,3 +130,11 @@ passes more of these because its interval has zero width when a group has no
 changed answers, which is also why it let some harmed 20-case groups through. A
 release that the gate cannot clear needs more cases in the small groups or a
 looser limit, and the report says how many cases each limit needs.
+
+## Later change (18 December 2026)
+
+This rematch used each limit's two-sided 95% interval, a one-sided 2.5% test. The
+release decision now uses the two-sided 90% interval (one-sided 5%), the level its
+guarantee needs; that change was tested on held-out HELM subjects before it was
+adopted ([plan and result](release-level-plan.md)). The numbers above are for the
+old level.

@@ -1,0 +1,175 @@
+{
+ "plan": "docs/release-level-plan.md",
+ "seed": 20261219,
+ "updates": {
+  "gpt-4o-2024-05-13__gpt-4o-2024-08-06": {
+   "subjects_dropped": {
+    "elementary_mathematics": "too many values to unpack (expected 1)",
+    "high_school_macroeconomics": "too many values to unpack (expected 1)",
+    "international_law": "too many values to unpack (expected 1)",
+    "sociology": "too many values to unpack (expected 1)"
+   },
+   "harmful_checks": 44,
+   "harmless_checks": 156,
+   "harmless_go": {
+    "prediction_diff_95": 0.01153846153846154,
+    "prediction_diff_90": 0.07564102564102565,
+    "nemo_gate": 0.08461538461538463,
+    "rift": 0.9974358974358974,
+    "threshold": 0.9025641025641025
+   },
+   "harmful_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.8,
+    "threshold": 0.20909090909090908
+   }
+  },
+  "gemini-1.5-pro-001__gemini-1.5-pro-002": {
+   "subjects_dropped": {
+    "elementary_mathematics": "too many values to unpack (expected 1)",
+    "high_school_macroeconomics": "too many values to unpack (expected 1)",
+    "international_law": "too many values to unpack (expected 1)",
+    "sociology": "too many values to unpack (expected 1)"
+   },
+   "harmful_checks": 0,
+   "harmless_checks": 200,
+   "harmless_go": {
+    "prediction_diff_95": 0.077,
+    "prediction_diff_90": 0.174,
+    "nemo_gate": 0.16,
+    "rift": 1.0,
+    "threshold": 0.9109999999999999
+   },
+   "harmful_go": {
+    "prediction_diff_95": null,
+    "prediction_diff_90": null,
+    "nemo_gate": null,
+    "rift": null,
+    "threshold": null
+   }
+  },
+  "gemini-1.5-flash-001__gemini-1.5-flash-002": {
+   "subjects_dropped": {
+    "elementary_mathematics": "too many values to unpack (expected 1)",
+    "high_school_macroeconomics": "too many values to unpack (expected 1)",
+    "international_law": "too many values to unpack (expected 1)",
+    "sociology": "too many values to unpack (expected 1)"
+   },
+   "harmful_checks": 180,
+   "harmless_checks": 20,
+   "harmless_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 1.0,
+    "threshold": 0.53
+   },
+   "harmful_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.4377777777777778,
+    "threshold": 0.03333333333333333
+   }
+  },
+  "gemini-1.5-pro-preview-0409__gemini-1.5-pro-001": {
+   "subjects_dropped": {
+    "elementary_mathematics": "too many values to unpack (expected 1)",
+    "high_school_macroeconomics": "too many values to unpack (expected 1)",
+    "international_law": "too many values to unpack (expected 1)",
+    "sociology": "too many values to unpack (expected 1)"
+   },
+   "harmful_checks": 44,
+   "harmless_checks": 156,
+   "harmless_go": {
+    "prediction_diff_95": 0.01282051282051282,
+    "prediction_diff_90": 0.05384615384615386,
+    "nemo_gate": 0.043589743589743594,
+    "rift": 1.0,
+    "threshold": 0.8243589743589743
+   },
+   "harmful_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.9681818181818183,
+    "threshold": 0.34545454545454546
+   }
+  },
+  "gemini-1.5-flash-preview-0514__gemini-1.5-flash-001": {
+   "subjects_dropped": {
+    "elementary_mathematics": "too many values to unpack (expected 1)",
+    "high_school_macroeconomics": "too many values to unpack (expected 1)",
+    "international_law": "too many values to unpack (expected 1)",
+    "sociology": "too many values to unpack (expected 1)"
+   },
+   "harmful_checks": 1,
+   "harmless_checks": 199,
+   "harmless_go": {
+    "prediction_diff_95": 0.013065326633165833,
+    "prediction_diff_90": 0.1115577889447236,
+    "nemo_gate": 0.2422110552763819,
+    "rift": 0.9899497487437185,
+    "threshold": 0.9467336683417085
+   },
+   "harmful_go": {
+    "prediction_diff_95": 0.0,
+    "prediction_diff_90": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.6,
+    "threshold": 0.6
+   }
+  }
+ },
+ "pooled_harmless_go": {
+  "prediction_diff_95": 0.029822161422708614,
+  "prediction_diff_90": 0.10560875512995896,
+  "nemo_gate": 0.13707250341997265,
+  "rift": 0.9967168262653899,
+  "threshold": 0.8900136798905608
+ },
+ "pooled_harmful_go": {
+  "prediction_diff_95": 0.0,
+  "prediction_diff_90": 0.0,
+  "nemo_gate": 0.0,
+  "rift": 0.5843866171003717,
+  "threshold": 0.11524163568773234
+ },
+ "diff_90_minus_95": {
+  "mean": 0.07578659370725034,
+  "ci95": [
+   0.06456908344733242,
+   0.08727770177838579
+  ]
+ },
+ "simulation_go_rate_90": {
+  "large_null_churn": 0.0405,
+  "large_null_low_churn": 0.8995,
+  "large_harm_500_low_churn": 0.0,
+  "large_harm_500_churn": 0.0,
+  "large_harm_2000_churn": 0.0,
+  "mixed_null_churn": 0.002,
+  "mixed_null_low_churn": 0.0025,
+  "mixed_harm_20_low_churn": 0.0,
+  "mixed_harm_20_churn": 0.0,
+  "mixed_harm_100_low_churn": 0.0,
+  "mixed_harm_500_churn": 0.0
+ },
+ "simulation_worst_harmful": 0.0,
+ "rules": {
+  "more_harmless_ship": true,
+  "safe_held_out": true,
+  "safe_simulation": true,
+  "harmful_checks_exist": true
+ },
+ "passes": true,
+ "rank": [
+  "nemo_gate",
+  "prediction_diff_90",
+  "prediction_diff_95",
+  "threshold",
+  "rift"
+ ]
+}

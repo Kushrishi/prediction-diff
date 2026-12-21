@@ -121,3 +121,17 @@ jobs:
           test "$GROUPS" -gt 0
           test -f pass-report/index.html
           test -f fail-report/regressed-groups.json
+
+  # The branch rule on main requires a check named "quality (ubuntu-latest)".
+  # The matrix above reports one check per Python version, so this job gives
+  # the rule its single name and passes only when every quality run passed.
+  quality-gate:
+    name: quality (ubuntu-latest)
+    needs: quality
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every quality run passed
+        env:
+          RESULT: ${{ needs.quality.result }}
+        run: test "$RESULT" = success

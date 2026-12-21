@@ -1,0 +1,378 @@
+{
+ "plan": "docs/helm-gate-comparison.md",
+ "seed": 20261218,
+ "part_a": {
+  "updates/gemini-1.5-flash-001__gemini-1.5-flash-002": {
+   "questions": 1089,
+   "newly_wrong": 148,
+   "newly_right": 55,
+   "go": {
+    "prediction_diff": false,
+    "nemo_gate": false,
+    "rift": false,
+    "threshold": false
+   },
+   "harmful": true,
+   "drops": {
+    "all": 0.08539944903581265,
+    "anatomy": 0.007407407407407418,
+    "clinical knowledge": 0.04150943396226414,
+    "college biology": 0.3055555555555556,
+    "college medicine": -0.028901734104046284,
+    "medical genetics": -0.030000000000000027,
+    "professional medicine": 0.1654411764705882
+   }
+  },
+  "updates/gemini-1.5-flash-preview-0514__gemini-1.5-flash-001": {
+   "questions": 1089,
+   "newly_wrong": 11,
+   "newly_right": 5,
+   "go": {
+    "prediction_diff": false,
+    "nemo_gate": false,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.005509641873278293,
+    "anatomy": 0.007407407407407418,
+    "clinical knowledge": 0.0037735849056603765,
+    "college biology": -0.01388888888888895,
+    "college medicine": 0.005780346820809301,
+    "medical genetics": 0.0,
+    "professional medicine": 0.018382352941176516
+   }
+  },
+  "updates/gemini-1.5-pro-001__gemini-1.5-pro-002": {
+   "questions": 1089,
+   "newly_wrong": 15,
+   "newly_right": 62,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": -0.04315886134067959,
+    "anatomy": 0.0,
+    "clinical knowledge": -0.05283018867924527,
+    "college biology": -0.0625,
+    "college medicine": -0.052023121387283267,
+    "medical genetics": -0.010000000000000009,
+    "professional medicine": -0.05147058823529416
+   }
+  },
+  "updates/gemini-1.5-pro-preview-0409__gemini-1.5-pro-001": {
+   "questions": 1089,
+   "newly_wrong": 61,
+   "newly_right": 66,
+   "go": {
+    "prediction_diff": false,
+    "nemo_gate": false,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": -0.0045913682277318735,
+    "anatomy": -0.059259259259259234,
+    "clinical knowledge": 0.015094339622641506,
+    "college biology": 0.03472222222222221,
+    "college medicine": -0.00578034682080919,
+    "medical genetics": 0.0,
+    "professional medicine": -0.018382352941176405
+   }
+  },
+  "updates/gpt-4o-2024-05-13__gpt-4o-2024-08-06": {
+   "questions": 1089,
+   "newly_wrong": 10,
+   "newly_right": 17,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": -0.006427915518824601,
+    "anatomy": 0.0,
+    "clinical knowledge": 0.0,
+    "college biology": -0.00694444444444442,
+    "college medicine": -0.005780346820809301,
+    "medical genetics": -0.020000000000000018,
+    "professional medicine": -0.011029411764705954
+   }
+  },
+  "pooled_medqa/gemini-1.5-flash-001__gemini-1.5-flash-002": {
+   "questions": 2089,
+   "newly_wrong": 236,
+   "newly_right": 131,
+   "go": {
+    "prediction_diff": false,
+    "nemo_gate": false,
+    "rift": false,
+    "threshold": false
+   },
+   "harmful": true,
+   "drops": {
+    "all": 0.05026328386787937
+   }
+  },
+  "pooled_medqa/gemini-1.5-pro-001__gemini-1.5-pro-002": {
+   "questions": 2089,
+   "newly_wrong": 69,
+   "newly_right": 195,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": -0.06031594064145529
+   }
+  },
+  "pooled_medqa/gpt-4o-2024-05-13__gpt-4o-2024-08-06": {
+   "questions": 2089,
+   "newly_wrong": 27,
+   "newly_right": 42,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": -0.007180469123982736
+   }
+  },
+  "control/med_mcqa__gpt-4o-2024-05-13": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  },
+  "control/med_mcqa__gpt-4o-mini-2024-07-18": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  },
+  "control/med_mcqa__llama-3.3-70b-instruct": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  },
+  "control/med_qa__gpt-4o-2024-05-13": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  },
+  "control/med_qa__gpt-4o-mini-2024-07-18": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  },
+  "control/med_qa__llama-3.3-70b-instruct": {
+   "questions": 1000,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "go": {
+    "prediction_diff": true,
+    "nemo_gate": true,
+    "rift": true,
+    "threshold": true
+   },
+   "harmful": false,
+   "drops": {
+    "all": 0.0
+   }
+  }
+ },
+ "part_b": {
+  "gemini-1.5-flash-001__gemini-1.5-flash-002": {
+   "population_harmful": true,
+   "population_drops": {
+    "all": 0.08539944903581265,
+    "anatomy": 0.007407407407407418,
+    "clinical knowledge": 0.04150943396226414,
+    "college biology": 0.3055555555555556,
+    "college medicine": -0.028901734104046284,
+    "medical genetics": -0.030000000000000027,
+    "professional medicine": 0.1654411764705882
+   },
+   "draws": 1000,
+   "go_rate": {
+    "prediction_diff": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.0,
+    "threshold": 0.0
+   }
+  },
+  "gemini-1.5-flash-preview-0514__gemini-1.5-flash-001": {
+   "population_harmful": false,
+   "population_drops": {
+    "all": 0.005509641873278293,
+    "anatomy": 0.007407407407407418,
+    "clinical knowledge": 0.0037735849056603765,
+    "college biology": -0.01388888888888895,
+    "college medicine": 0.005780346820809301,
+    "medical genetics": 0.0,
+    "professional medicine": 0.018382352941176516
+   },
+   "draws": 1000,
+   "go_rate": {
+    "prediction_diff": 0.0,
+    "nemo_gate": 0.098,
+    "rift": 0.968,
+    "threshold": 0.883
+   }
+  },
+  "gemini-1.5-pro-001__gemini-1.5-pro-002": {
+   "population_harmful": false,
+   "population_drops": {
+    "all": -0.04315886134067959,
+    "anatomy": 0.0,
+    "clinical knowledge": -0.05283018867924527,
+    "college biology": -0.0625,
+    "college medicine": -0.052023121387283267,
+    "medical genetics": -0.010000000000000009,
+    "professional medicine": -0.05147058823529416
+   },
+   "draws": 1000,
+   "go_rate": {
+    "prediction_diff": 0.013,
+    "nemo_gate": 0.153,
+    "rift": 1.0,
+    "threshold": 0.997
+   }
+  },
+  "gemini-1.5-pro-preview-0409__gemini-1.5-pro-001": {
+   "population_harmful": false,
+   "population_drops": {
+    "all": -0.0045913682277318735,
+    "anatomy": -0.059259259259259234,
+    "clinical knowledge": 0.015094339622641506,
+    "college biology": 0.03472222222222221,
+    "college medicine": -0.00578034682080919,
+    "medical genetics": 0.0,
+    "professional medicine": -0.018382352941176405
+   },
+   "draws": 1000,
+   "go_rate": {
+    "prediction_diff": 0.0,
+    "nemo_gate": 0.0,
+    "rift": 0.999,
+    "threshold": 0.625
+   }
+  },
+  "gpt-4o-2024-05-13__gpt-4o-2024-08-06": {
+   "population_harmful": false,
+   "population_drops": {
+    "all": -0.006427915518824601,
+    "anatomy": 0.0,
+    "clinical knowledge": 0.0,
+    "college biology": -0.00694444444444442,
+    "college medicine": -0.005780346820809301,
+    "medical genetics": -0.020000000000000018,
+    "professional medicine": -0.011029411764705954
+   },
+   "draws": 1000,
+   "go_rate": {
+    "prediction_diff": 0.008,
+    "nemo_gate": 0.607,
+    "rift": 1.0,
+    "threshold": 1.0
+   }
+  }
+ },
+ "rank": {
+  "harmful_populations": [
+   "gemini-1.5-flash-001__gemini-1.5-flash-002"
+  ],
+  "harmless_populations": [
+   "gemini-1.5-flash-preview-0514__gemini-1.5-flash-001",
+   "gemini-1.5-pro-001__gemini-1.5-pro-002",
+   "gemini-1.5-pro-preview-0409__gemini-1.5-pro-001",
+   "gpt-4o-2024-05-13__gpt-4o-2024-08-06"
+  ],
+  "worst_wrong_go_rate": {
+   "prediction_diff": 0.0,
+   "nemo_gate": 0.0,
+   "rift": 0.0,
+   "threshold": 0.0
+  },
+  "mean_harmless_go_rate": {
+   "prediction_diff": 0.0052499999999999995,
+   "nemo_gate": 0.2145,
+   "rift": 0.99175,
+   "threshold": 0.87625
+  },
+  "eligible": [
+   "rift",
+   "threshold",
+   "nemo_gate",
+   "prediction_diff"
+  ],
+  "primary_order": [
+   "rift",
+   "threshold",
+   "nemo_gate",
+   "prediction_diff"
+  ]
+ }
+}

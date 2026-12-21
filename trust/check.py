@@ -32,16 +32,32 @@ LEVELS = {
     1: ("Simulated", "the right answer was made by a program"),
     2: ("Development data", "real data used while building or tuning the method"),
     3: (
-        "Held-out data",
-        "real data from the same source, kept aside until the method was fixed",
+        "Held-out or reused data",
+        "real data kept aside until the method was fixed,"
+        " or data an earlier test had already examined",
     ),
     4: (
         "Independent data",
-        "real data from a different source, kept aside until the method was fixed",
+        "real data from a different source that no earlier test had examined,"
+        " kept aside until the method was fixed",
     ),
     5: ("Outside use", "someone else ran it on their own data"),
 }
-STATUSES = {"shown": "Shown", "not shown": "Not shown", "unclear": "Unclear"}
+STATUSES = {
+    "shown": "Criterion met",
+    "not shown": "Criterion not met",
+    "unclear": "Inconclusive",
+}
+
+
+def status_label(c) -> str:
+    """Status as shown to readers; a criterion set after the result is marked."""
+    label = STATUSES[c["status"]]
+    if not c["evidence"]["plan_fixed_first"]:
+        label += " (criterion set afterwards)"
+    return label
+
+
 RANGE_KINDS = {
     "confidence interval": "where the true value probably lies",
     "prediction range": "where a single new reading probably falls",
@@ -271,7 +287,7 @@ def render(rep: dict) -> str:
         lvl = c["evidence"]["level"]
         link = f"[{c['question']}](#{c['id']})"
         level = f"Level {lvl}, {LEVELS[lvl][0].lower()}"
-        lines.append(f"| {link} | {STATUSES[c['status']]} | {level} |")
+        lines.append(f"| {link} | {status_label(c)} | {level} |")
     lines += ["", f"**Next check:** {rep['next_check']}", ""]
     for c in rep["claims"]:
         unit = c.get("unit", "")
@@ -283,7 +299,7 @@ def render(rep: dict) -> str:
             "",
             f"## {c['question']}",
             "",
-            f"**{STATUSES[c['status']]}.** {c['answer']}",
+            f"**{status_label(c)}.** {c['answer']}",
             "",
         ]
         lines += ["| | |", "| --- | --- |"]

@@ -132,7 +132,13 @@ def cases_to_decide(row: dict, level: float, cap: int = PLANNING_CAP) -> int | N
     return high
 
 
-def _release_decision(rows: list[dict], confidence: float = CONFIDENCE_LEVEL) -> dict:
+# Two-sided level whose lower end tests each limit at 5%, one-sided: the level the
+# intersection-union guarantee needs. Chosen in docs/release-level-plan.md, which
+# tested it on held-out HELM subjects before adopting it.
+RELEASE_CONFIDENCE = 0.90
+
+
+def _release_decision(rows: list[dict], confidence: float = RELEASE_CONFIDENCE) -> dict:
     """Whether the release as a whole is shown to meet every declared limit.
 
     "Ship only if every limit is met" is an intersection-union test: the release is
@@ -200,7 +206,7 @@ def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -
             cases_to_decide(row, level) if evidence["evidence"] == "inconclusive" else None
         )
         row.update(evidence)
-    release = _release_decision(rows, familywise)
+    release = _release_decision(rows, RELEASE_CONFIDENCE)
     return {
         "release_decision": release,
         "method": "Tango score (drop) and Clopper-Pearson (floor), Bonferroni-simultaneous",

@@ -112,8 +112,8 @@ score interval [@Tango1998], one of the intervals recommended for paired proport
 overlap, so the intervals are made simultaneous with a Bonferroni split across all
 declared limits, which needs no independence between slices. A limit is shown met when its
 interval excludes a violation, shown violated when it excludes compliance, and
-inconclusive otherwise. The release decision passes a candidate only when each limit's own
-95% interval shows it met; because every limit must pass, the chance of passing a release
+inconclusive otherwise. The release decision passes a candidate only when each limit's
+one-sided 95% bound shows it met; because every limit must pass, the chance of passing a release
 that breaks any limit stays at 5% without a correction [@Berger1982]. The Tango
 implementation is checked against Tango's published examples, against a brute-force
 maximization of the restricted likelihood, and by a seeded coverage simulation. The all-

@@ -171,7 +171,7 @@ GATES = {
     "policy": "exit 1 if the candidate fails any declared limit on observed values",
     "violation": "exit 1 if any declared limit is shown violated by its simultaneous CI",
     "unproven": "exit 1 unless every declared limit is shown met by its simultaneous CI",
-    "release": "exit 1 unless the release is shown to meet every limit (each limit's own 95% CI)",
+    "release": "exit 1 unless the release meets every limit (one-sided 95% bound per limit)",
 }
 
 
