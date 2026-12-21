@@ -26,6 +26,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Criterion met | Level 1, simulated |
 | [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Criterion met | Level 1, simulated |
 | [On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?](#helm-lite-gate) | Criterion met | Level 4, independent data |
+| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Criterion met | Level 4, independent data |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -308,6 +309,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): HELM Lite stored answers for three vendor updates (GPT-4o, Gemini 1.5 Pro, Gemini 1.5 Flash): OpenBookQA, GSM8K and seven MATH subjects; LegalBench dropped because its prompts changed. Plan fixed before the result was seen. |
 | Does not show | Only 2 of 600 populations were harmful, so harmful releases were barely tested. Narrow: the harmless intervals of the two best gates overlap. Three updates from two vendors; MATH subjects have 30 to 135 questions. |
 | Details | [docs/helm-lite-gate-plan.md](../docs/helm-lite-gate-plan.md) |
+
+<a id="open-medical-model-updates"></a>
+
+## When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?
+
+**Criterion met.** Between 27 and 127 in five updates (negative flip rate 2.5% to 11.7%), while average accuracy rose by 1.5 to 5.0 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan.
+
+| | |
+| --- | --- |
+| Number | 11.7 %: negative flip rate of BioMistral-7B against Mistral-7B-Instruct-v0.1, the largest of five updates |
+| Uncertainty | 95% interval: 9.8 to 13.7 % (exact (Clopper-Pearson) interval) |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Open LLM Leaderboard (v1) per-question records for 8 models on 6 medical MMLU subjects; 5 updates and 3 repeats. Plan fixed before the result was seen. |
+| Does not show | Exam questions answered by the most likely letter, not patient data. The control repeats changed number format, so plain rerun noise is not measured. Old and new runs of some pairs differ in number format too. |
+| Details | [docs/open-medical-models.md](../docs/open-medical-models.md) |
 
 ## Evidence levels
 
