@@ -22,11 +22,11 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Criterion met (criterion set afterwards) | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Criterion met (criterion set afterwards) | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Criterion met (criterion set afterwards) | Level 1, simulated |
-| [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Criterion met | Level 1, simulated |
-| [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Criterion met | Level 1, simulated |
+| [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Reported, no pass mark | Level 1, simulated |
+| [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Reported, no pass mark | Level 1, simulated |
 | [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Criterion met | Level 1, simulated |
-| [On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?](#helm-lite-gate) | Criterion met | Level 4, independent data |
-| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Criterion met | Level 4, independent data |
+| [On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?](#helm-lite-gate) | Reported, no pass mark | Level 4, independent data |
+| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Inconclusive | Level 4, independent data |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -258,7 +258,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the similarity search rank against Domino, the best-known published slice finder, on the same data?
 
-**Criterion met.** First among methods that stay quiet when nothing got worse. With one intent at 60% broken, it found the group in 73.2% of runs, against 30.0% for k-means and 4.8% for Domino when each had to pass a held-out check. Without that check, Domino found it in 89.0% but named a group in every run where nothing changed.
+**Reported, no pass mark.** First among methods that stay quiet when nothing got worse. With one intent at 60% broken, it found the group in 73.2% of runs, against 30.0% for k-means and 4.8% for Domino when each had to pass a held-out check. Without that check, Domino found it in 89.0% but named a group in every run where nothing changed.
 
 | | |
 | --- | --- |
@@ -272,7 +272,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?
 
-**Criterion met.** Second of four. It let none of 8,000 harmful releases through, but at these group sizes it also let no harmless release through. NeMo Evaluator's gate let at most 0.75% of harmful releases through and 4.5% of harmless ones, so it ranks first. The threshold gate and rift-eval let 27.3% and 96.6% of harmful releases through in their worst condition.
+**Reported, no pass mark.** Second of four. It let none of 8,000 harmful releases through, but at these group sizes it also let no harmless release through. NeMo Evaluator's gate let at most 0.75% of harmful releases through and 4.5% of harmless ones, so it ranks first. The threshold gate and rift-eval let 27.3% and 96.6% of harmful releases through in their worst condition.
 
 | | |
 | --- | --- |
@@ -300,7 +300,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?
 
-**Criterion met.** First of four, narrowly. It let 22.1% of harmless release checks through against NeMo's 18.8%, with overlapping intervals; neither passed the two harmful populations. NeMo let more through on GPT-4o; Prediction Diff let more through on both Gemini updates.
+**Reported, no pass mark.** First of four, narrowly. It let 22.1% of harmless release checks through against NeMo's 18.8%, with overlapping intervals; neither passed the two harmful populations. NeMo let more through on GPT-4o; Prediction Diff let more through on both Gemini updates.
 
 | | |
 | --- | --- |
@@ -314,7 +314,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?
 
-**Criterion met.** Between 27 and 127 in five updates (negative flip rate 2.5% to 11.7%), while average accuracy rose by 1.5 to 5.0 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan.
+**Inconclusive.** Between 27 and 127 in five updates (negative flip rate 2.5% to 11.7%), while average accuracy rose by 1.5 to 5.0 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan.
 
 | | |
 | --- | --- |
