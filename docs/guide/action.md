@@ -11,18 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Kushrishi/prediction-diff@main
+      - uses: Kushrishi/prediction-diff@32b969a79d2f23f728c12627cbe20d9849ad6300  # a fixed commit, not a branch
         id: diff
         with:
           policy: eval/policy.json
           predictions: eval/predictions.csv
           metadata: eval/metadata.csv   # optional
-          fail-on: violation
+          fail-on: unproven   # fails unless every limit is shown met
       - if: always()
         run: echo "Gate ${{ steps.diff.outputs.gate }}, ${{ steps.diff.outputs.regressed-groups }} groups got worse"
 ```
 
-For a fixed version, use a commit SHA in place of `main`.
+The example pins a commit, so a later change to this repository cannot change your gate; move to a newer commit on purpose. `unproven` fails closed: a limit that the test set cannot settle fails the job, as does one shown violated. `violation` fails only on limits shown violated.
 
 ## Inputs
 
