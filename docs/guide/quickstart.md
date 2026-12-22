@@ -42,12 +42,12 @@ prediction-diff import policy.json predictions.csv report --fail-on-regression
 In GitHub Actions the repository is also an action, which adds the summary to the job page and uploads the report:
 
 ```yaml
-- uses: Kushrishi/prediction-diff@main
+- uses: Kushrishi/prediction-diff@32b969a79d2f23f728c12627cbe20d9849ad6300  # a fixed commit, not a branch
   with:
     policy: eval/policy.json
     predictions: eval/predictions.csv
     metadata: eval/metadata.csv   # optional: also search for groups that got worse
-    fail-on: violation
+    fail-on: unproven   # fails unless every limit is shown met
 ```
 
 [GitHub Action](action.md) lists every input and output; [Command line](cli.md) lists the gates.

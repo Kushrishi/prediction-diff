@@ -105,12 +105,12 @@ prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/po
 The repository is also an action. It writes the result to the job summary, uploads the HTML report as a workflow artifact (`upload-report: false` turns this off), and fails the job when the gate fails:
 
 ```yaml
-- uses: Kushrishi/prediction-diff@main
+- uses: Kushrishi/prediction-diff@32b969a79d2f23f728c12627cbe20d9849ad6300  # a fixed commit, not a branch
   with:
     policy: eval/policy.json
     predictions: eval/predictions.csv
     metadata: eval/metadata.csv   # optional
-    fail-on: violation
+    fail-on: unproven   # fails unless every limit is shown met
 ```
 
 ### Compare against retraining noise
