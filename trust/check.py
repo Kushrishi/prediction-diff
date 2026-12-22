@@ -47,13 +47,18 @@ STATUSES = {
     "shown": "Criterion met",
     "not shown": "Criterion not met",
     "unclear": "Inconclusive",
+    "reported": "Reported, no pass mark",
 }
 
 
 def status_label(c) -> str:
-    """Status as shown to readers; a criterion set after the result is marked."""
+    """Status as shown to readers; a criterion set after the result is marked.
+
+    "reported" is for a measured amount or a rank that had no pass mark, so it
+    is neither met nor missed.
+    """
     label = STATUSES[c["status"]]
-    if not c["evidence"]["plan_fixed_first"]:
+    if c["status"] != "reported" and not c["evidence"]["plan_fixed_first"]:
         label += " (criterion set afterwards)"
     return label
 
