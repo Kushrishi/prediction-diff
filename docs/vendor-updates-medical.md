@@ -1,5 +1,10 @@
 # Vendor model updates on medical MMLU questions, against a no-update control
 
+> Correction (24 December 2026): 78 of the 1,089 questions are repeats, listed under two
+> subjects, so there are 1,011 different ones. Every verdict below holds. The Gemini 1.5
+> Flash drop is 9.7 points (95% interval 7.1 to 12.4), not 8.5. Use the figures in the
+> [correction](mmlu-repeats-correction.md); the text below is kept as published.
+
 Result of [examples/helm_medical_updates/PROTOCOL.md](../examples/helm_medical_updates/PROTOCOL.md),
 which was fixed on 15 December 2026 before any of these answers were downloaded.
 Script: [`examples/helm_medical_updates.py`](../examples/helm_medical_updates.py).

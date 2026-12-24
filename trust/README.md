@@ -17,7 +17,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does a stronger image model separate melanoma from benign lesions better on a source no version has seen?](#skin-lesion-v4-separation) | Criterion not met | Level 4, independent data |
 | [When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?](#vendor-update-flash) | Criterion not met | Level 4, independent data |
 | [In the same update, did answers change much more than accuracy did?](#vendor-update-flips) | Criterion met | Level 4, independent data |
-| [On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?](#vendor-update-flash-mmlu) | Criterion met | Level 4, independent data |
+| [On 1,011 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?](#vendor-update-flash-mmlu) | Criterion met | Level 4, independent data |
 | [When a model was sent the same medical questions again with no update, did any answers change?](#no-update-control) | Criterion met | Level 4, independent data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Criterion met (criterion set afterwards) | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Criterion met (criterion set afterwards) | Level 1, simulated |
@@ -26,7 +26,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Reported, no pass mark | Level 1, simulated |
 | [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Criterion met | Level 1, simulated |
 | [On real model updates in tasks outside medicine (HELM Lite), fixed before the run, how does the release decision at its shipped level rank against NeMo Evaluator's gate, rift-eval and a threshold gate?](#helm-lite-gate) | Reported, no pass mark | Level 4, independent data |
-| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Inconclusive | Level 4, independent data |
+| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,011 medical MMLU questions become wrong?](#open-medical-model-updates) | Inconclusive | Level 4, independent data |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -167,7 +167,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 3.7 points: largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002 |
 | Uncertainty | 95% interval: −3.7 to 1.3 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
+| Does not show | Exam-style questions, not patient data. Still open on MedQA. On 1,011 other medical questions a second plan found a drop: see vendor-update-flash-mmlu. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flips"></a>
@@ -186,23 +186,23 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 <a id="vendor-update-flash-mmlu"></a>
 
-## On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?
+## On 1,011 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?
 
-**Criterion met.** Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.6% to 74.0%, and 148 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits.
+**Criterion met.** Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.9% to 73.2%, and 145 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits. Corrected on 24 December 2026: 78 of the 1,089 questions first reported were repeats, and the drop was first given as 8.5 points.
 
 | | |
 | --- | --- |
-| Number | −8.5 points: accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions |
-| Uncertainty | 95% interval: −11.1 to −6.1 points (Tango score interval for paired accuracy change) |
-| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
+| Number | −9.7 points: accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions |
+| Uncertainty | 95% interval: −12.4 to −7.1 points (Tango score interval for paired accuracy change) |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): HELM's public answers of two Gemini 1.5 Flash snapshots to 1,011 different MMLU questions in six medical subjects. Plan fixed before the result was seen. |
+| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. Repeated questions were removed after the result was known, keeping the first copy; with the other copy the drop is 8.9 points. HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medical.md](../docs/vendor-updates-medical.md) |
 
 <a id="no-update-control"></a>
 
 ## When a model was sent the same medical questions again with no update, did any answers change?
 
-**Criterion met.** No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. None of the three was a Gemini model, so for the Gemini updates this is indirect evidence that the changed answers came from the update, not from run-to-run noise.
+**Criterion met.** No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned right answers wrong on 0.8% to 14.3% of the questions. None of the three was a Gemini model, so for the Gemini updates this is indirect evidence that the changed answers came from the update, not from run-to-run noise.
 
 | | |
 | --- | --- |
@@ -312,14 +312,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 <a id="open-medical-model-updates"></a>
 
-## When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?
+## When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,011 medical MMLU questions become wrong?
 
-**Inconclusive.** Between 27 and 127 in five updates (negative flip rate 2.5% to 11.7%), while average accuracy rose by 1.5 to 5.0 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan.
+**Inconclusive.** Between 24 and 119 in five updates (negative flip rate 2.4% to 11.8%), while average accuracy rose by 1.5 to 4.8 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan. Corrected on 24 December 2026, when 78 of the 1,089 questions first reported were found to be repeats.
 
 | | |
 | --- | --- |
-| Number | 11.7 %: negative flip rate of BioMistral-7B against Mistral-7B-Instruct-v0.1, the largest of five updates |
-| Uncertainty | 95% interval: 9.8 to 13.7 % (exact (Clopper-Pearson) interval) |
+| Number | 11.8 %: negative flip rate of BioMistral-7B against Mistral-7B-Instruct-v0.1, the largest of five updates |
+| Uncertainty | 95% interval: 9.8 to 13.9 % (exact (Clopper-Pearson) interval) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Open LLM Leaderboard (v1) per-question records for 8 models on 6 medical MMLU subjects; 5 updates and 3 repeats. Plan fixed before the result was seen. |
 | Does not show | Exam questions answered by the most likely letter, not patient data. The control repeats changed number format, so plain rerun noise is not measured. Old and new runs of some pairs differ in number format too. |
 | Details | [docs/open-medical-models.md](../docs/open-medical-models.md) |

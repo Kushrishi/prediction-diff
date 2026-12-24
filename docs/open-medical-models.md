@@ -1,5 +1,11 @@
 # Updates of open medical models on medical MMLU questions
 
+> Correction (24 December 2026): 78 of the 1,089 questions are repeats, listed under two
+> subjects, so there are 1,011 different ones. Every verdict and release decision below
+> holds, and the counts change slightly. The sentence giving 3.3% to 11.7% "of the questions
+> the general model answered correctly" is wrong: those are shares of all questions. Use
+> the figures in the [correction](mmlu-repeats-correction.md); the text below is kept as published.
+
 Plan: [examples/open_medical_models/PROTOCOL.md](../examples/open_medical_models/PROTOCOL.md),
 pushed on 18 December 2026 (commit ebea89b) before any answer was read. Script:
 [examples/open_medical_models.py](../examples/open_medical_models.py). Numbers:
