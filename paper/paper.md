@@ -155,7 +155,7 @@ The tool has been applied, under plans fixed before each test, to public data it
 built on. On Stanford CRFM's released HELM answers [@Liang2023], it compared five vendor
 updates of large language models on medical exam questions: one update (Gemini 1.5 Flash,
 001 to 002) changed 226 of 1,000 MedQA answers while its accuracy moved by 1.2 points, and
-lost 8.5 points (95% interval 6.1 to 11.1) on 1,089 medical MMLU questions, while six
+lost 9.7 points (95% interval 7.1 to 12.4) on 1,011 medical MMLU questions, while six
 reruns of models that were not updated changed none of 6,000 answers. On skin-lesion
 images from hospitals other than the training one, it passed an update whose plan limited
 only the change between versions although both versions found about 1 in 8 melanomas,

@@ -1,5 +1,10 @@
 # Release gates on real model updates: HELM medical questions
 
+> Correction (24 December 2026): 78 of the 1,089 questions are repeats, listed under two
+> subjects. With each counted once, every decision on real pairs and the order of the
+> gates are the same, and Prediction Diff is still last of four. Corrected rates are in the
+> [correction](mmlu-repeats-correction.md); the text below is kept as published.
+
 ## Plan
 
 Fixed on 18 December 2026 and pushed before the comparison was run. Script:

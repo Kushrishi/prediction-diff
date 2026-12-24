@@ -65,7 +65,8 @@ combined with or ranked against another.
 ## Follow-up
 
 A second study, fixed before its answers were downloaded, checked the same Flash
-update on 1,089 medical MMLU questions and found an 8.5-point drop (95% interval
-−11.1 to −6.1). It also found that reruns with no update changed none of 6,000
+update on 1,011 medical MMLU questions and found a 9.7-point drop (95% interval
+−12.4 to −7.1; published as 8.5 points on 1,089 questions before
+[78 repeats were removed](mmlu-repeats-correction.md)). It also found that reruns with no update changed none of 6,000
 answers. See [vendor-updates-medical.md](vendor-updates-medical.md).
 

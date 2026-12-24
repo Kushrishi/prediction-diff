@@ -1,5 +1,10 @@
 # Plan: a release decision at its stated level, tested on held-out HELM questions
 
+> Correction (24 December 2026): five of the held-out subjects hold 26 questions listed
+> twice. With each counted once, the change still passes all three rules and the order is
+> the same: 10.5% of harmless checks ship against 13.9% for NeMo Evaluator's gate. See the
+> [correction](mmlu-repeats-correction.md); the text below is kept as published.
+
 ## Plan
 
 Fixed on 18 December 2026, before any held-out answer was downloaded, after the
