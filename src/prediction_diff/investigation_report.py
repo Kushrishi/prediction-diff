@@ -367,7 +367,7 @@ h1,h2{line-height:1.2}
 <p>Recomputed from saved predictions. Repair success does not identify a unique
 historical cause. Groups may overlap. Policy results compare observed values with the
 declared limits; the statistical evidence column uses simultaneous confidence intervals
-that treat cases as independent.</p>
+that treat cases as independent, so duplicated or correlated cases make them too narrow.</p>
 """
     interpretation = page[page.index("<p>Recomputed from saved predictions.") :]
     page = page[: page.index("<p>Recomputed from saved predictions.")]
