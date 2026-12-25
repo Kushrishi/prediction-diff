@@ -3,7 +3,7 @@
 ## Install and run the demo
 
 ```bash
-python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"
+python -m pip install prediction-diff
 prediction-diff demo
 ```
 

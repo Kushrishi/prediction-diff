@@ -11,5 +11,4 @@ The studies behind Prediction Diff are kept in the repository as dated records. 
 - [Medical device update example](https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-device-update.md) and [how to set limits for a change plan](https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-change-plans.md)
 - [Vendor updates on MedQA](https://github.com/Kushrishi/prediction-diff/blob/main/docs/vendor-updates-medqa.md) and [on medical MMLU](https://github.com/Kushrishi/prediction-diff/blob/main/docs/vendor-updates-medical.md)
 - [The earlier attribution study](https://github.com/Kushrishi/prediction-diff/blob/main/research/README.md), its [technical report](https://github.com/Kushrishi/prediction-diff/blob/main/research/M4_TECHNICAL_REPORT.md) and [how to reproduce it](https://github.com/Kushrishi/prediction-diff/blob/main/research/REPRODUCE_M4.md)
-- [Software paper draft](https://github.com/Kushrishi/prediction-diff/blob/main/paper/paper.md)
 - [All guides and results](https://github.com/Kushrishi/prediction-diff/tree/main/docs)
