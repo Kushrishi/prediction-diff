@@ -2,9 +2,10 @@
 
 Changes to the `prediction-diff` package and command line. Study records, protocols and
 results are kept in `experiments/`, `research/` and `docs/` and are not listed here.
-No version has been published to PyPI yet; install from the repository (see the README).
 
-## Unreleased
+## 0.1.0 (25 December 2026)
+
+The first published release.
 
 ### Added
 

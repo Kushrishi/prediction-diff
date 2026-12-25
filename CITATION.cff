@@ -10,4 +10,5 @@ repository-code: "https://github.com/Kushrishi/prediction-diff"
 url: "https://kushrishi.com"
 abstract: "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse."
 license: MIT
-version: "0.0.1"
+version: "0.1.0"
+date-released: "2026-12-25"

@@ -1,6 +1,6 @@
 [project]
 name = "prediction-diff"
-version = "0.0.1"
+version = "0.1.0"
 description = "Compare two releases of a classifier case by case from saved predictions, and gate CI on declared accuracy limits."
 readme = "README.md"
 license = "MIT"
