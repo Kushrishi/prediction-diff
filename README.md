@@ -16,29 +16,6 @@ A new model version can keep the same accuracy while individual answers change. 
 
 *Gemini 1.5 Flash update on 1,000 MedQA questions: accuracy moved 1.2 points; 226 answers changed.*
 
-## Main result
-
-Model vendors replace dated snapshots of their language models. Under plans fixed before any answer was downloaded, Prediction Diff compared five such updates on HELM's public answers to medical exam questions ([MedQA result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/vendor-updates-medqa.md), [medical MMLU result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/vendor-updates-medical.md)).
-
-- Gemini 1.5 Flash 001 to 002 moved MedQA accuracy from 65.6% to 64.4%, yet 226 of 1,000 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out.
-- On 1,011 medical MMLU questions the same update lost 9.7 points (95% interval 7.1 to 12.4), against a 1-point limit. This was published as 8.5 points on 1,089 questions, before 78 repeated questions were found ([correction, 24 December 2026](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/mmlu-repeats-correction.md)).
-- Six stored reruns with no update (GPT-4o, GPT-4o mini and Llama 3.3, on other medical questions) changed none of 6,000 answers. No Gemini model was rerun, so for the Gemini updates this is indirect evidence that the changes came from the update.
-- HELM's overall scores were public before the plans; the answer-by-answer comparison was not.
-
-## A smaller example
-
-A Banking77 intent classifier (77 customer-support intents) was quantized from 32-bit floats to 8-bit integers. On 1,969 test cases:
-
-- Accuracy was unchanged: 1,734 correct for both versions (88.07%).
-- 8 predictions changed: 3 fixed an error, 3 introduced an error, 2 moved between two wrong labels. The report lists all eight.
-- Negative flip rate 0.15% (3 of 1,969; exact 95% interval 0.03% to 0.44%): the share of cases the old version got right and the new one gets wrong, as defined by Yan et al. ([CVPR 2021](https://doi.org/10.1109/CVPR46437.2021.01407)). The report also gives backward trust and error compatibility (Srivastava et al., [KDD 2020](https://doi.org/10.1145/3394486.3403379)); see [metrics](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/metrics.md).
-- The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
-- None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
-
-That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/update-gate-comparison.md)). Against the same three gates, the `release` decision then ranked first of four, narrowly, on fresh simulated scenarios ([rematch](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/update-gate-rematch.md)); last of four on HELM medical half-samples, shipping 0.5% of harmless updates against NeMo's 21.1% ([real data](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/helm-gate-comparison.md)); second of four on 47 held-out MMLU subjects after moving to its stated 5% level, 10.5% against 13.9% ([plan](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/release-level-plan.md)); and first of four, narrowly, on HELM Lite, 22.1% against 18.8% with overlapping intervals and NeMo ahead on GPT-4o ([result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/helm-lite-gate-plan.md)). Only 2 of HELM Lite's 600 checks were harmful, so the real-data tests mostly measure harmless updates.
-
-Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/deployment-comparison.md#published-report-capture).
-
 ## Try it
 
 One command to install, on Python 3.12 to 3.14, and a demo that needs no files:
@@ -120,6 +97,29 @@ The repository is also an action. It writes the result to the job summary, uploa
 Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
 ![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](https://raw.githubusercontent.com/Kushrishi/prediction-diff/v0.1.0/docs/assets/report-banking77.png)
+
+## Main result
+
+Model vendors replace dated snapshots of their language models. Under plans fixed before any answer was downloaded, Prediction Diff compared five such updates on HELM's public answers to medical exam questions ([MedQA result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/vendor-updates-medqa.md), [medical MMLU result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/vendor-updates-medical.md)).
+
+- Gemini 1.5 Flash 001 to 002 moved MedQA accuracy from 65.6% to 64.4%, yet 226 of 1,000 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out.
+- On 1,011 medical MMLU questions the same update lost 9.7 points (95% interval 7.1 to 12.4), against a 1-point limit. This was published as 8.5 points on 1,089 questions, before 78 repeated questions were found ([correction, 24 December 2026](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/mmlu-repeats-correction.md)).
+- Six stored reruns with no update (GPT-4o, GPT-4o mini and Llama 3.3, on other medical questions) changed none of 6,000 answers. No Gemini model was rerun, so for the Gemini updates this is indirect evidence that the changes came from the update.
+- HELM's overall scores were public before the plans; the answer-by-answer comparison was not.
+
+## A smaller example
+
+A Banking77 intent classifier (77 customer-support intents) was quantized from 32-bit floats to 8-bit integers. On 1,969 test cases:
+
+- Accuracy was unchanged: 1,734 correct for both versions (88.07%).
+- 8 predictions changed: 3 fixed an error, 3 introduced an error, 2 moved between two wrong labels. The report lists all eight.
+- Negative flip rate 0.15% (3 of 1,969; exact 95% interval 0.03% to 0.44%): the share of cases the old version got right and the new one gets wrong, as defined by Yan et al. ([CVPR 2021](https://doi.org/10.1109/CVPR46437.2021.01407)). The report also gives backward trust and error compatibility (Srivastava et al., [KDD 2020](https://doi.org/10.1145/3394486.3403379)); see [metrics](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/metrics.md).
+- The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
+- None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
+
+That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/update-gate-comparison.md)). Against the same three gates, the `release` decision then ranked first of four, narrowly, on fresh simulated scenarios ([rematch](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/update-gate-rematch.md)); last of four on HELM medical half-samples, shipping 0.5% of harmless updates against NeMo's 21.1% ([real data](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/helm-gate-comparison.md)); second of four on 47 held-out MMLU subjects after moving to its stated 5% level, 10.5% against 13.9% ([plan](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/release-level-plan.md)); and first of four, narrowly, on HELM Lite, 22.1% against 18.8% with overlapping intervals and NeMo ahead on GPT-4o ([result](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/helm-lite-gate-plan.md)). Only 2 of HELM Lite's 600 checks were harmful, so the real-data tests mostly measure harmless updates.
+
+Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/deployment-comparison.md#published-report-capture).
 
 ## Medical example: a skin-lesion classifier update
 
