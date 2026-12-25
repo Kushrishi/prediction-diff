@@ -29,6 +29,11 @@ No version has been published to PyPI yet; install from the repository (see the 
 
 ### Changed
 
+- `prediction-diff demo` now shows its verdict under the `violation` gate, as the browser demo
+  and the GitHub Action do, so all three say "blocked" for the bundled example. The demo still
+  exits 0.
+- With no gate set, a limit shown violated now reads "limit violated (no gate set, so exit status
+  stays 0)" instead of "not blocked". Exit codes are unchanged.
 - The installed package now holds only the comparison tool. The study code from the
   earlier attribution experiments (`exp007` to `exp009`, training, inference and their
   data files) stays in the repository but is left out of the wheel; a test checks that no

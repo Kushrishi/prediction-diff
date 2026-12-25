@@ -44,7 +44,7 @@ def test_demo_prints_the_summary_and_the_next_step(tmp_path, monkeypatch, capsys
     assert demo.main([]) == 0
     out = capsys.readouterr().out
     assert out.startswith(demo.ABOUT + "\n")
-    assert "Prediction Diff: not blocked" in out
+    assert "Prediction Diff: blocked" in out
     assert str(Path("prediction-diff-demo") / "report" / "index.html") in out
     assert "prediction-diff slices " in out
 
@@ -54,7 +54,7 @@ def test_demo_json(tmp_path: Path, capsys) -> None:
     result = json.loads(capsys.readouterr().out)
     assert result["inputs"] == str(tmp_path / "out" / "inputs")
     assert result["paired_outcomes"]["case_count"] == 899
-    assert result["gate"] == {"fail_on": "never", "failed": False}
+    assert result["gate"] == {"fail_on": "violation", "failed": True}
 
 
 def test_demo_refuses_an_existing_folder_without_force(tmp_path: Path, capsys) -> None:
@@ -82,3 +82,16 @@ def test_demo_runs_from_the_command_line(tmp_path: Path) -> None:
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["limit_evidence"]["declared_limits"] == 1
+
+
+def test_demo_verdict_matches_the_browser_demo(tmp_path: Path) -> None:
+    """The terminal and browser demos apply the same gate, so they print the same verdict."""
+    import re
+
+    from prediction_diff.import_predictions import verdict
+
+    worker = (Path(__file__).resolve().parents[1] / "web" / "worker.js").read_text(encoding="utf-8")
+    browser_gate = re.search(r'^GATE = "([a-z]+)"$', worker, re.M).group(1)
+    assert browser_gate == demo.DEMO_GATE
+    report = demo.run_demo(tmp_path / "demo")
+    assert verdict(report["candidate"], browser_gate) == "blocked"
