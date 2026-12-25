@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/prediction-diff.svg)](https://pypi.org/project/prediction-diff/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621899.svg)](https://doi.org/10.5281/zenodo.25621899)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/pyproject.toml)
 
 **When a model update leaves accuracy unchanged, which answers changed anyway?**
@@ -179,6 +181,6 @@ uv run ruff check .
 uv run pytest
 ```
 
-Changes are listed in [CHANGELOG.md](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CHANGELOG.md). Cite with [CITATION.cff](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/LICENSE); datasets, model weights and other third-party materials keep their own licences.
+Changes are listed in [CHANGELOG.md](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CHANGELOG.md). Cite the archived release, DOI [10.5281/zenodo.25621899](https://doi.org/10.5281/zenodo.25621899) (all versions; 0.1.0 is [10.5281/zenodo.25621900](https://doi.org/10.5281/zenodo.25621900)), or use [CITATION.cff](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/LICENSE); datasets, model weights and other third-party materials keep their own licences.
 
 Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose).
