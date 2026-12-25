@@ -22,6 +22,8 @@ from prediction_diff.input_errors import report as report_error
 
 DATA_FILES = ("policy.json", "predictions.csv", "metadata.csv", "provenance.json", "README.md")
 DEFAULT_FOLDER = Path("prediction-diff-demo")
+# The browser demo and the GitHub Action default both apply this gate, so the verdict matches.
+DEMO_GATE = "violation"
 ABOUT = "Prediction Diff demo: a digits model retrained after faint images were dropped"
 
 
@@ -66,7 +68,9 @@ def summary(report: dict, folder: Path) -> str:
     return (
         f"{ABOUT}\n"
         f"Inputs written to {inputs}\n\n"
-        f"{terminal_summary(report, 'never', folder / 'report')}\n"
+        f"{terminal_summary(report, DEMO_GATE, folder / 'report')}\n"
+        f"The demo applies the {DEMO_GATE} gate, as the browser demo and the GitHub Action do,\n"
+        "but always exits 0; prediction-diff import has no gate unless you set one.\n\n"
         "Next, find which groups of digits got worse:\n"
         f"  prediction-diff slices {slices}\n"
     )
@@ -103,7 +107,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (OSError, ValueError) as error:
         return report_error("demo", error)
     if args.json:
-        result = json_result(report, "never", args.folder / "report")
+        result = json_result(report, DEMO_GATE, args.folder / "report")
         result = {"inputs": str(args.folder / "inputs"), **result}
         print(json.dumps(result, indent=2))
     else:

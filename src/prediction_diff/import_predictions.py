@@ -192,10 +192,18 @@ def gate_failed(candidate: dict, gate: str) -> bool:
 
 
 def verdict(candidate: dict, gate: str) -> str:
-    """blocked, passed or not blocked: the same words in the terminal, CI and browser."""
+    """blocked, passed, limit violated or not blocked: the same words in terminal, CI and browser.
+
+    With no gate set, a limit shown violated is named as such rather than "not blocked", so the
+    words never read as reassurance; the exit status still stays 0 without a gate.
+    """
     if gate_failed(candidate, gate):
         return "blocked"
-    return "passed" if candidate["passed"] else "not blocked"
+    if candidate["passed"]:
+        return "passed"
+    if gate == "never" and candidate["limit_evidence"]["not_met"]:
+        return "limit violated (no gate set, so exit status stays 0)"
+    return "not blocked"
 
 
 EVIDENCE_WORDS = {"met": "shown met", "not_met": "shown violated", "inconclusive": "inconclusive"}

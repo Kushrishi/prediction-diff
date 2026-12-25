@@ -32,7 +32,7 @@ def test_import_prints_short_summary_by_default(tmp_path, capsys):
     output = tmp_path / "report"
     assert run_import(SLICES / "policy.json", SLICES / "predictions.csv", output) == 0
     out = capsys.readouterr().out
-    assert out.startswith("Prediction Diff: not blocked\n")
+    assert out.startswith("Prediction Diff: limit violated (no gate set, so exit status stays 0)\n")
     assert "899" in out and "48 newly wrong, 10 fixed" in out
     assert str(output / "index.html") in out
     assert len(out.splitlines()) < 20

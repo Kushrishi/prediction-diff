@@ -11,19 +11,22 @@ prediction-diff demo
 Prediction Diff demo: a digits model retrained after faint images were dropped
 Inputs written to prediction-diff-demo/inputs
 
-Prediction Diff: not blocked
+Prediction Diff: blocked
 
   Cases            899
   Accuracy change  -4.23 points (95% interval -6.01 to -2.67)
   Changed answers  48 newly wrong, 10 fixed
   Limits           0 shown met, 1 shown violated, 0 inconclusive (of 1)
   Policy           a limit fails on observed accuracy
-  Gate             not set (add --fail-on-regression to fail CI on a violated limit)
+  Gate             violation, failed
   Report           prediction-diff-demo/report/index.html
 
 Shown violated: all
 
 Open the report in a browser. Add --json for the full result.
+
+The demo applies the violation gate, as the browser demo and the GitHub Action do,
+but always exits 0; prediction-diff import has no gate unless you set one.
 
 Next, find which groups of digits got worse:
   prediction-diff slices prediction-diff-demo/inputs/policy.json prediction-diff-demo/inputs/predictions.csv prediction-diff-demo/inputs/metadata.csv

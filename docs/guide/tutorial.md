@@ -12,19 +12,22 @@ prediction-diff demo
 Prediction Diff demo: a digits model retrained after faint images were dropped
 Inputs written to prediction-diff-demo/inputs
 
-Prediction Diff: not blocked
+Prediction Diff: blocked
 
   Cases            899
   Accuracy change  -4.23 points (95% interval -6.01 to -2.67)
   Changed answers  48 newly wrong, 10 fixed
   Limits           0 shown met, 1 shown violated, 0 inconclusive (of 1)
   Policy           a limit fails on observed accuracy
-  Gate             not set (add --fail-on-regression to fail CI on a violated limit)
+  Gate             violation, failed
   Report           prediction-diff-demo/report/index.html
 
 Shown violated: all
 
 Open the report in a browser. Add --json for the full result.
+
+The demo applies the violation gate, as the browser demo and the GitHub Action do,
+but always exits 0; prediction-diff import has no gate unless you set one.
 
 Next, find which groups of digits got worse:
   prediction-diff slices prediction-diff-demo/inputs/policy.json prediction-diff-demo/inputs/predictions.csv prediction-diff-demo/inputs/metadata.csv
@@ -37,7 +40,7 @@ How to read the summary:
 - Accuracy fell 4.23 points on 899 test images. The 95% interval, -6.01 to -2.67, rules out no change at all.
 - 48 right answers became wrong and 10 wrong ones were fixed; accuracy alone shows only the net. The report also lists 7 answers that moved from one wrong digit to another.
 - The policy declared one limit, named `all`: overall accuracy may drop at most 2 points. The limit is shown violated, because the whole interval lies below -2 points.
-- No gate was set, so the command exits 0 and says "not blocked". Step 3 turns this into a failing CI check.
+- The demo applies the `violation` gate, the default of the browser demo and the GitHub Action, so it says "blocked". It still exits 0. `prediction-diff import` sets no gate unless you add one; without a gate it names the violated limit and exits 0. Step 3 turns this into a failing CI check.
 
 ## 2. Open the report
 
