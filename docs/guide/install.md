@@ -1,9 +1,9 @@
 # Install
 
-Prediction Diff needs Python 3.12, 3.13 or 3.14 on Linux, macOS or Windows. It is not on PyPI yet, so install it from GitHub:
+Prediction Diff needs Python 3.12, 3.13 or 3.14 on Linux, macOS or Windows. Install it from PyPI:
 
 ```bash
-python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"
+python -m pip install prediction-diff
 prediction-diff --version
 ```
 

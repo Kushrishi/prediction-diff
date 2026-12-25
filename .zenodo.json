@@ -1,0 +1,27 @@
+{
+  "title": "Prediction Diff: case-by-case comparison of two classifier releases",
+  "version": "0.1.0",
+  "description": "<p>Prediction Diff compares two releases of a classifier case by case from saved predictions, in the browser, on the command line or in CI. It reports the accuracy change with its interval, which answers became wrong or were fixed, and whether each declared accuracy limit is shown met, shown violated or inconclusive, and can fail a CI job on a violated limit. It also finds the groups of cases that got worse.</p>",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Rishi, Kush",
+      "orcid": "0009-0005-5799-1268"
+    }
+  ],
+  "keywords": [
+    "machine learning",
+    "model evaluation",
+    "regression testing",
+    "classification",
+    "continuous integration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://kushrishi.com/research/prediction-diff",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
