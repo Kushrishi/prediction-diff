@@ -6,7 +6,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621899.svg)](https://doi.org/10.5281/zenodo.25621899)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/pyproject.toml)
 
-**When a model update leaves accuracy unchanged, which answers changed anyway?**
+**When an AI model is updated, which answers change?**
 
 A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
