@@ -12,7 +12,7 @@ A new model version can keep the same accuracy while individual answers change. 
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/trust/README.md)
 
-![A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/v0.1.0/docs/assets/overview.png)
+![A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 
 *Gemini 1.5 Flash update on 1,000 MedQA questions: accuracy moved 1.2 points; 226 answers changed.*
 
