@@ -2,7 +2,7 @@
 
 The studies behind Prediction Diff are kept in the repository as dated records. Plans were fixed before results were seen, and negative results are kept. This guide does not repeat their numbers; follow the links.
 
-- [Main results in the README](https://github.com/Kushrishi/prediction-diff#main-result): five vendor model updates on medical exam questions, a Banking77 quantization example and the skin-lesion classifier updates
+- [Main results](https://github.com/Kushrishi/prediction-diff/blob/main/docs/results.md): five vendor model updates on medical exam questions, a Banking77 quantization example and the skin-lesion classifier updates
 - [Trust report](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md): each claim, its evidence level and the file it rests on
 - [Metric definitions and references](https://github.com/Kushrishi/prediction-diff/blob/main/docs/metrics.md)
 - [How the tool compares with other validation tools](https://github.com/Kushrishi/prediction-diff/blob/main/docs/comparison.md)
