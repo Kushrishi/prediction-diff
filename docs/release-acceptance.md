@@ -1,7 +1,7 @@
 # Require a repair to preserve the release's useful behavior
 
 Restoring an old model can remove a regression while also removing a capability
-that the new release was intended to add. MRF can now check both requirements:
+that the new release was intended to add. Prediction Diff can now check both requirements:
 
 - A maximum accuracy drop relative to the baseline protects existing behavior.
 - An optional minimum accuracy requires an absolute level of behavior on a slice.

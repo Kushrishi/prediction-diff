@@ -1,6 +1,6 @@
 # External release-comparison task
 
-October 3, 2026. Engineering fixture, not a new MRF research result.
+October 3, 2026. Engineering fixture, not a new Prediction Diff research result.
 
 ## Task and result
 

@@ -1,7 +1,7 @@
 # Investigate your own classification release
 
 Use saved predictions from a baseline, a changed candidate, and proposed repairs.
-MRF checks whether each repair restores your declared behavior and produces a
+Prediction Diff checks whether each repair restores your declared behavior and produces a
 portable report with case filtering and ID export. It does not load a model,
 train anything, infer execution costs, or establish the historical cause.
 
@@ -151,7 +151,7 @@ mapping and prediction method in `declared_changes`, especially if they differ
 between releases. Changed predictions alone do not prove a training defect.
 
 Include a complete rollback as an ordinary comparator when it is feasible. A
-passing repair is evidence of restored measured behavior, not evidence that MRF
+passing repair is evidence of restored measured behavior, not evidence that Prediction Diff
 found a unique cause or outperformed rollback. Record how predictions were
 produced in `declared_changes`; those declarations are not independently verified.
 
@@ -206,7 +206,7 @@ the whole package and its hashes. To compare a new policy or revised predictions
 import into a new directory rather than editing retained evidence.
 
 This two-case synthetic example demonstrates the interface; it is not research
-evidence. From a checkout with MRF installed:
+evidence. From a checkout with Prediction Diff installed:
 
 ```sh
 prediction-diff import examples/initial_comparison/policy.json examples/initial_comparison/predictions.csv initial-review

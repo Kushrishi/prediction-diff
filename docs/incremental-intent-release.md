@@ -2,11 +2,11 @@
 
 This completed development experiment asks whether a classifier release can add
 30 intents while retaining the behavior of 120 existing intents. It exercises
-MRF's release comparison and repair reports using actual fitted models.
+Prediction Diff's release comparison and repair reports using actual fitted models.
 
 Fifteen CPU fits completed on 9 October 2026. Ordinary full-data retraining was
 the only repair that met the predefined policy in all three scenarios. This is
-a useful application result, not a new repair algorithm or evidence that MRF
+a useful application result, not a new repair algorithm or evidence that Prediction Diff
 outperforms ordinary engineering practice.
 
 ## What was compared
@@ -52,7 +52,7 @@ report generation. Optimizers stopped after 12–39 iterations, below the fixed
 [result record](../research/INCREMENTAL_INTENT_RESULT_2026_10_09.json).
 
 All 45,000 fitted-model predictions were independently reconstructed from saved
-numeric coefficients, vocabulary and IDF without fitting again. The three MRF
+numeric coefficients, vocabulary and IDF without fitting again. The three Prediction Diff
 reports were recomputed from raw execution records. Every class recall and raw
 prediction remains in the retained bundle; the public JSON provides a compact
 summary. Reused full-rollback/control predictions require no extra fitting, but
@@ -87,7 +87,7 @@ and declared training-data/regularization changes.
 ## Decision
 
 Keep full-data retraining as the reference for this release task. Do not spend
-more compute tuning these constructed failures to make MRF look advantageous.
+more compute tuning these constructed failures to make Prediction Diff look advantageous.
 The next product test is whether an independent engineer can bring their own
 saved predictions, understand the report and choose an appropriate intervention.
 A research superiority claim still requires independently sourced incidents and
