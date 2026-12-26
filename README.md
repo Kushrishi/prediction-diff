@@ -14,7 +14,7 @@ A new model version can keep the same accuracy while individual answers change. 
 
 ![An exam question about a child with wheezing. Before the update the model chose the correct answer, a muscarinic antagonist; after it, a histone deacetylase inhibitor, which is wrong.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 
-*One MedQA question (abridged, MIT): Gemini 1.5 Flash got it right, then wrong after one update. 88 of 1,000 did.*
+*One MedQA question (abridged, MIT) that a Gemini 1.5 Flash update turned wrong.*
 
 ## Try it
 
