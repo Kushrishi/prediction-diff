@@ -11,8 +11,7 @@ Never attach predictions or data you are not allowed to share.
 ## Support and who decides
 
 Kush Rishi maintains the project and decides which changes are merged.
-Issues normally get a first answer within a week. Only the latest `main` is supported
-until the first release; after that, the latest release is. Changes are recorded in
+Issues normally get a first answer within a week. Only the latest release is supported. Changes are recorded in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Software changes

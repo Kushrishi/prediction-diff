@@ -44,6 +44,6 @@ Original project software is available under the [MIT License](../LICENSE). Data
 
 ## Maintenance
 
-Maintain supported workflows. A concrete new user requirement can justify additional development. Reopen comparative research only with a suitable task, outcome evidence and fair baselines, as described in the [roadmap](ROADMAP.md#maintenance-decision). A passing engineering policy is not a significance test or proof of causation.
+Maintain supported workflows. A concrete new user requirement can justify additional development. Reopen comparative research only with a suitable task, outcome evidence and fair baselines, as described in the [last full roadmap](https://github.com/Kushrishi/prediction-diff/blob/5c278de/research/ROADMAP.md#maintenance-decision). A passing engineering policy is not a significance test or proof of causation.
 
 The [previous detailed status](https://github.com/Kushrishi/prediction-diff/blob/5c6f05beb7c110ab178b5beb3a369f1e3c880261/research/STATE.md) remains in repository history. This summary changes presentation only; protocols, code and recorded results are unchanged.

@@ -1,6 +1,6 @@
 # Software architecture
 
-MRF has two distinct uses: investigate supplied classification predictions and
+Prediction Diff has two distinct uses: investigate supplied classification predictions and
 reproduce historical research experiments. The application does not depend on
 running the historical training pipelines.
 

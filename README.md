@@ -10,7 +10,7 @@
 
 A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/trust/README.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/trust/README.md)
 
 ![An exam question about a child with wheezing. Before the update the model chose the correct answer, a muscarinic antagonist; after it, a histone deacetylase inhibitor, which is wrong.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 

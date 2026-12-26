@@ -28,7 +28,7 @@ the baseline.
 
 The two repairs remove the permutation or apply its inverse. Their agreement is
 intentional. This is a disclosed input-processing fault for application
-integration, not evidence that MRF discovered a hidden cause or beats another tool.
+integration, not evidence that Prediction Diff discovered a hidden cause or beats another tool.
 The evaluation set has 540 cases; it is not a fresh research confirmation set.
 
 A retained run is in `examples/investigations/digits`. Its baseline accuracy was

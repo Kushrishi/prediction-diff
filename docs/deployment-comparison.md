@@ -2,7 +2,7 @@
 
 This example contains actual saved predictions from float32 and dynamic INT8
 versions of a retained linear Banking77 classifier. It needs no model download,
-training, ONNX installation or network access after installing MRF.
+training, ONNX installation or network access after installing Prediction Diff.
 
 The practical question is whether a smaller classifier preserves the declared
 behavior. Overall accuracy alone can hide errors moving between classes.
@@ -65,7 +65,7 @@ and timing both used batch one because dynamic activation scaling is batch-depen
 
 The first worker saved all scores and models, then stopped because the ordinary
 diff harness subtracted floating accuracy ratios at an exact threshold. For
-example, 16/20 minus 15/20 became 0.050000000000000044. MRF's integer-count
+example, 16/20 minus 15/20 became 0.050000000000000044. Prediction Diff's integer-count
 difference correctly gives 1/20. The harness was corrected without changing
 thresholds, labels or predictions. A separate continuation reused the hashed
 models/scores and finished reports and latency; no export, quantization or full
@@ -84,7 +84,7 @@ SHA-256 `48b9ff62432964d67157e870953330740b90484eadf145597caafc3ab450860e`.
 Independent execution of that producer has not been demonstrated.
 
 An ordinary complete prediction diff with the same cases and policy reached the
-same conclusions as MRF. No diagnostic advantage, independent-user benefit,
+same conclusions as Prediction Diff. No diagnostic advantage, independent-user benefit,
 causal identification or paper-worthy discovery follows from this example.
 Float32 is the conservative label-preserving export; INT8 offers a measured
 size/latency tradeoff with explicit case errors. Use by independent engineers has not been evaluated.
@@ -107,8 +107,8 @@ execution, a new independent incident or evidence of engineer benefit.
 
 ## Compare the release-decision paths
 
-The installed module runs the same saved records through MRF and a separate
-ordinary count-based diff. The latter does not call MRF's slice comparator or
+The installed module runs the same saved records through Prediction Diff and a separate
+ordinary count-based diff. The latter does not call Prediction Diff's slice comparator or
 repair assessor:
 
 ```bash
@@ -126,14 +126,14 @@ Complete rollback is assessed by reusing supplied baseline predictions against
 the full policy. This can fail a new-capability floor; it is not an executed model
 rollback. Supplied repairs are assessed explicitly. Missing retraining predictions,
 execution costs and participant observations remain unknown. An agreeing report
-establishes decision consistency for these inputs, not MRF superiority, causal
+establishes decision consistency for these inputs, not Prediction Diff superiority, causal
 diagnosis or independent user benefit. Disagreement exits nonzero and is retained
 for investigation rather than choosing the preferred conclusion.
 
 ### Workflow scope and evaluation limits
 
 A competent ordinary diff and policy script can reproduce these numerical
-release decisions. MRF's current distinction is the packaged investigation:
+release decisions. Prediction Diff's current distinction is the packaged investigation:
 portable case inspection, source hashes, recomputation when reopening retained
 records, explicit supplied-repair evidence, and visible unknowns when evidence
 is missing. Those are engineering affordances, not demonstrated decision gains.
@@ -169,7 +169,7 @@ interface behavior, not user decision gains or producer execution provenance.
 
 The Banking77 attribution below also applies to the text visible in the image.
 The screenshot was preserved without image editing; dataset presentation changes
-are case selection, predictions and grouping. MRF implements the importer,
+are case selection, predictions and grouping. Prediction Diff implements the importer,
 policy checks and report; PolyAI supplied the dataset, not this application.
 
 Banking77: Casanueva et al. (2020), *Efficient Intent Detection with Dual Sentence
