@@ -122,7 +122,10 @@ const pct = (x) => (x * 100).toFixed(1) + "%";
 const pts = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(2);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const buttons = ["run", "example", "search-example"];
-const setBusy = (busy) => buttons.forEach((id) => { $(id).disabled = busy; });
+const inputs = ["policy", "predictions", "outcomes", "metadata"];
+// The files stay fixed while a comparison runs, so its result always belongs to the files shown.
+const setBusy = (busy) => [...buttons, ...inputs].forEach((id) => { $(id).disabled = busy; });
+const clearFiles = () => { inputs.forEach((id) => { $(id).value = ""; }); updateModeNote(); };
 
 // Python runs in a worker so the page stays responsive while it loads and computes.
 const worker = new Worker(new URL("worker.js", HERE), { type: "module" });
@@ -135,10 +138,11 @@ worker.onmessage = ({ data }) => {
   } else if (data.type === "ready") {
     $("load-progress").hidden = true;
     setBusy(false);
-    status("Ready. Choose your files or try an example.");
+    if (inputs.some((id) => $(id).files.length)) filesChanged();
+    else status("Ready. Choose your files or try an example.");
   } else if (data.type === "boot-error") {
     $("load-progress").hidden = true;
-    status("Python could not load in this browser: " + data.message, true);
+    status("Python could not load. Check your connection, then reload the page. (" + data.message + ")", true);
   } else if (data.type === "result") {
     pending.get(data.id)(data.result);
     pending.delete(data.id);
@@ -180,6 +184,12 @@ function show(r) {
   $("verdict").textContent = word;
   $("verdict").className = "verdict " + tone;
   $("verdict-reason").innerHTML = reason;  // fixed text from VERDICTS above
+  const open = l.inconclusive.length;
+  if (r.verdict === "passed" && open) {
+    $("verdict").className = "verdict warn";
+    $("verdict-reason").append(` But ${open} of ${l.declared_limits} limit${l.declared_limits === 1 ? "" : "s"} ` +
+      `${open === 1 ? "has" : "have"} too few cases to decide, so this does not show the update is safe there.`);
+  }
   const [lo, hi] = p.accuracy_change_interval;
   const cards = [
     [p.case_count.toLocaleString(), "test cases"],
@@ -218,10 +228,23 @@ function updateModeNote() {
     ? `An outcomes file is chosen, so the ${ignored.join(" and ")} file${ignored.length > 1 ? "s are" : " is"} ignored. Clear the outcomes file to use ${ignored.length > 1 ? "them" : "it"}.`
     : "";
 }
-["policy", "predictions", "outcomes"].forEach((id) => $(id).addEventListener("change", updateModeNote));
+// A new file: whatever is on screen belongs to the old ones, so take it away.
+function filesChanged() {
+  updateModeNote();
+  $("results").hidden = true;
+  const f = chosen();
+  if (!$("load-progress").hidden) return;  // the loading message stays until Python is ready
+  if (f.outcomes || (f.policy && f.predictions)) status("Ready. Press Compare.");
+  else if (f.policy) status("Now choose the predictions file.");
+  else if (f.predictions) status("Now choose the policy file.");
+  else status("Choose your files or try an example.");
+}
+inputs.forEach((id) => $(id).addEventListener("change", filesChanged));
 
 $("run").addEventListener("click", async () => {
   const f = chosen();
+  if (!f.outcomes && !(f.policy && f.predictions)) { status("Choose a policy and a predictions file, or one outcomes file.", true); return; }
+  setBusy(true);  // compare() turns the form back on
   const metadata = f.metadata ? await bytesOf(f.metadata) : null;
   const names = f.metadata ? { "metadata.csv": f.metadata.name } : {};
   if (f.outcomes) {
@@ -230,20 +253,42 @@ $("run").addEventListener("click", async () => {
     await compare({ outcomes: await bytesOf(f.outcomes), metadata }, names);
     return;
   }
-  if (!f.policy || !f.predictions) { status("Choose a policy and a predictions file, or one outcomes file.", true); return; }
   Object.assign(names, { "policy.json": f.policy.name, "predictions.csv": f.predictions.name });
   await compare({ policy: await bytesOf(f.policy), predictions: await bytesOf(f.predictions), metadata }, names);
 });
 
-const fetchBytes = async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer());
+async function fetchBytes(path) {
+  const response = await fetch(new URL(path, HERE));
+  if (!response.ok) throw new Error(path);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+// An example replaces any chosen files, so the form never shows files the result did not use.
+async function fetchExample(paths) {
+  clearFiles();
+  $("results").hidden = true;
+  setBusy(true);
+  status("Fetching the example...");
+  try {
+    return await Promise.all(paths.map(fetchBytes));
+  } catch {
+    setBusy(false);
+    status("The example could not be downloaded. Check your connection and try again.", true);
+    return null;
+  }
+}
 
 $("example").addEventListener("click", async () => {
-  const [policy, predictions, metadata] = await Promise.all(EXAMPLE.map(fetchBytes));
+  const files = await fetchExample(EXAMPLE);
+  if (!files) return;
+  const [policy, predictions, metadata] = files;
   await compare({ policy, predictions, metadata }, { "policy.json": "policy.json", "predictions.csv": "predictions.csv", "metadata.csv": "metadata.csv" });
 });
 
 $("search-example").addEventListener("click", async () => {
-  const [outcomes, metadata] = await Promise.all(SEARCH_EXAMPLE.map(fetchBytes));
+  const files = await fetchExample(SEARCH_EXAMPLE);
+  if (!files) return;
+  const [outcomes, metadata] = files;
   await compare({ outcomes, metadata }, { "outcomes.csv": "search-outcomes.csv", "metadata.csv": "search-metadata.csv" });
 });
 </script>

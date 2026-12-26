@@ -72,6 +72,18 @@ const server = http.createServer((req, res) => {
   await page.waitForFunction(() => document.getElementById("status").textContent.includes("c.csv"), null, { timeout: 30000 }).catch(() => {});
   const badStatus = await page.textContent("#status");
   check(badStatus.startsWith("Could not compare: c.csv:") && badStatus.includes("found a,b"), `bad input not reported: ${badStatus}`);
+
+  // A new file takes the old result away, and the files cannot change during a run.
+  await page.click("#example");
+  await page.waitForSelector("#results:not([hidden])", { timeout: 60000 });
+  check(await page.evaluate(() => !document.getElementById("policy").files.length), "an example leaves unused files in the form");
+  await page.setInputFiles("#outcomes", { name: "one.csv", mimeType: "text/csv", buffer: Buffer.from("case_id,baseline,candidate\nq1,pass,pass\n") });
+  check(!(await page.isVisible("#results")), "old results stay on screen beside a new file");
+  check((await page.textContent("#status")) === "Ready. Press Compare.", `status after a new file: ${await page.textContent("#status")}`);
+  const locked = await page.evaluate(() => { document.getElementById("run").click(); return document.getElementById("outcomes").disabled; });
+  check(locked, "the file can be changed during a comparison");
+  await page.waitForSelector("#results:not([hidden])", { timeout: 60000 });
+  check((await page.textContent("#verdict-reason")).includes("too few cases to decide"), "one test case passes without a warning");
   check(outside.length === 0, `non-GET requests left the page: ${outside}`);
   await page.screenshot({ path: path.join(dist, "..", "web-app.png"), fullPage: false });
   await browser.close();
