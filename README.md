@@ -35,9 +35,11 @@ The [user guide](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/g
 
 ### From the command line
 
-Python 3.12 or later, from a checkout:
+Python 3.12 or later. The examples below use files from the repository:
 
 ```bash
+git clone https://github.com/Kushrishi/prediction-diff
+cd prediction-diff
 python -m pip install .
 prediction-diff import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
