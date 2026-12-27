@@ -61,6 +61,5 @@ independent-use requirements are recorded in [current status](STATE.md).
 
 ## Current direction
 
-Follow the [roadmap](ROADMAP.md) for application delivery and any prospective
-comparative research. The historical [continuation decision](M4_CONTINUATION_GATE.md)
+The study is finished and the tool is maintained; see [current status](STATE.md). The historical [continuation decision](M4_CONTINUATION_GATE.md)
 explains why further certification did not follow automatically from localization.
