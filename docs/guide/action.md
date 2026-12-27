@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Kushrishi/prediction-diff@32b969a79d2f23f728c12627cbe20d9849ad6300  # a fixed commit, not a branch
+      - uses: Kushrishi/prediction-diff@b3d8096213115936b570e8c09c5d8d40c43d23a0  # v0.1.0, as a fixed commit
         id: diff
         with:
           policy: eval/policy.json

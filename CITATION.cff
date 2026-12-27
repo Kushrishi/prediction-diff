@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or its research records, cite this repository and the exact commit."
+message: "If you use this software or its research records, cite the archived release you used."
 type: software
 title: "Prediction Diff"
 authors:

@@ -12,9 +12,9 @@ A new model version can keep the same accuracy while individual answers change. 
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md)
 
-![An answer sheet seen at an angle. Most marks are black; eight are orange, where the updated model gave a different answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
+![An answer sheet seen at an angle. Most marks are black; eight are orange, where the newer model gave a different answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 
-*The first 27 MedQA questions in HELM's set. Orange: a Gemini 1.5 Flash update changed the answer.*
+*The first 27 MedQA questions in HELM's set. Orange: Gemini 1.5 Flash 002 answered differently from 001.*
 
 ## Try it
 
@@ -86,7 +86,7 @@ prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/po
 The repository is also an action. It writes the result to the job summary, uploads the HTML report as a workflow artifact (`upload-report: false` turns this off), and fails the job when the gate fails:
 
 ```yaml
-- uses: Kushrishi/prediction-diff@32b969a79d2f23f728c12627cbe20d9849ad6300  # a fixed commit, not a branch
+- uses: Kushrishi/prediction-diff@b3d8096213115936b570e8c09c5d8d40c43d23a0  # v0.1.0, as a fixed commit
   with:
     policy: eval/policy.json
     predictions: eval/predictions.csv
@@ -104,7 +104,7 @@ Retraining the same model with a different random seed already changes some pred
 
 | Question | Data | Result |
 | --- | --- | --- |
-| Can accuracy hold while answers change? | Gemini 1.5 Flash 001 to 002, 1,000 MedQA questions | Accuracy 65.6% to 64.4%; 226 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out |
+| Can many answers change while accuracy barely moves? | Gemini 1.5 Flash 001 to 002, 1,000 MedQA questions | Accuracy 65.6% to 64.4%; 226 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out |
 | Same update, other questions? | 1,011 medical MMLU questions | Lost 9.7 points (95% interval 7.1 to 12.4), against a 1-point limit ([corrected](https://github.com/Kushrishi/prediction-diff/blob/main/docs/mmlu-repeats-correction.md) from 8.5) |
 | Does the release gate beat others? | Four tests of the `release` decision against NeMo Evaluator, rift-eval and a point-estimate threshold | Mixed: first, last, second, then first of four. An earlier gate ranked behind NeMo Evaluator. The real-data tests mostly measure harmless updates |
 | Does it work on a medical image model? | A skin-lesion classifier update, 1,493 test lesions | More accurate (+1.5 points), but 9 of 21 group limits could not be settled. Both versions miss most melanomas from other hospitals |
@@ -137,6 +137,8 @@ Definitions and references for every metric: [docs/metrics.md](https://github.co
 I set the question for each project, for most results fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement. I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
 
 ## Cite and license
+
+To set up a development copy and run the checks:
 
 ```bash
 uv sync --extra dev
