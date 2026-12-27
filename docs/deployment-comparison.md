@@ -9,7 +9,7 @@ behavior. Overall accuracy alone can hide errors moving between classes.
 
 ## Rebuild the report
 
-From the repository root, with Python 3.12 or later:
+From the repository root, with Python 3.12 to 3.14:
 
 ```bash
 python -m pip install .

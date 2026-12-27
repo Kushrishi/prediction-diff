@@ -7,7 +7,7 @@ train anything, infer execution costs, or establish the historical cause.
 
 ## Install and run
 
-Python 3.12 or later, from a checkout of this repository:
+Python 3.12 to 3.14, from a checkout of this repository:
 
 ```bash
 python -m pip install .

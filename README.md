@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/prediction-diff.svg)](https://pypi.org/project/prediction-diff/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621899.svg)](https://doi.org/10.5281/zenodo.25621899)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/main/pyproject.toml)
+[![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12_to_3.14-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/main/pyproject.toml)
 
 **When an AI model is updated, which answers change?**
 
@@ -35,7 +35,7 @@ The [user guide](https://github.com/Kushrishi/prediction-diff/blob/main/docs/gui
 
 ### From the command line
 
-Python 3.12 or later. The examples below use files from the repository:
+The examples below use files from the repository:
 
 ```bash
 git clone https://github.com/Kushrishi/prediction-diff
