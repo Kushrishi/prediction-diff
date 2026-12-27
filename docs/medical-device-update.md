@@ -322,4 +322,4 @@ python examples/skin_lesion_summary.py OUT examples/skin_lesion_update/result.js
 ```
 
 The version 2 file (`OUT/candidate.onnx`, SHA-256 `5a90d5aa...05a1`) is also
-the model in Navigation & Replay's dermoscopy check.
+the model in FrameParity's dermoscopy check.
