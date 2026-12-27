@@ -1,20 +1,20 @@
 # Prediction Diff
 
 [![CI](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/prediction-diff.svg)](https://pypi.org/project/prediction-diff/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621899.svg)](https://doi.org/10.5281/zenodo.25621899)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/pyproject.toml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/Kushrishi/prediction-diff/blob/main/pyproject.toml)
 
 **When an AI model is updated, which answers change?**
 
 A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/trust/README.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md)
 
-![An exam question about a child with wheezing. Before the update the model chose the correct answer, a muscarinic antagonist; after it, a histone deacetylase inhibitor, which is wrong.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
+![An answer sheet seen at an angle. Most marks are black; eight are orange, where the updated model gave a different answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 
-*One MedQA question (abridged, MIT) that a Gemini 1.5 Flash update turned wrong.*
+*The first 27 MedQA questions in HELM's set. Orange: a Gemini 1.5 Flash update changed the answer.*
 
 ## Try it
 
@@ -27,11 +27,11 @@ prediction-diff demo
 
 The demo compares two releases of a digits classifier: a cleaning step before retraining dropped the faint training images. It prints the accuracy change with its interval, how many answers became wrong or were fixed and the declared limit that was violated, and writes the report to `prediction-diff-demo/report/index.html`. Running `prediction-diff slices` on the files it wrote, as it suggests, points at the digit 1 and the faint images.
 
-The [user guide](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/guide/index.md) has a tutorial whose commands and output are tested, every command and option, and the GitHub Action's inputs and outputs. `mkdocs serve` shows it as a site.
+The [user guide](https://github.com/Kushrishi/prediction-diff/blob/main/docs/guide/index.md) has a tutorial whose commands and output are tested, every command and option, and the GitHub Action's inputs and outputs. `mkdocs serve` shows it as a site.
 
 ### In the browser, nothing to install
 
-[Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/web/).
+[Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](https://github.com/Kushrishi/prediction-diff/blob/main/web/).
 
 ### From the command line
 
@@ -54,11 +54,11 @@ Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` su
 | `policy` | any limit fails on observed accuracy |
 | `violation` (the default for a bare `--fail-on-regression`) | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
-| `release` | the release is not shown to meet every limit, with each limit judged by the lower end of its own 90% interval, a one-sided 5% test (the chance of shipping a release that breaks a limit stays at 5%; [why 90%](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/release-level-plan.md)) |
+| `release` | the release is not shown to meet every limit, with each limit judged by the lower end of its own 90% interval, a one-sided 5% test (the chance of shipping a release that breaks a limit stays at 5%; [why 90%](https://github.com/Kushrishi/prediction-diff/blob/main/docs/release-level-plan.md)) |
 
 ### Find which groups got worse
 
-Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/find-regressed-groups.md)).
+Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](https://github.com/Kushrishi/prediction-diff/blob/main/docs/find-regressed-groups.md)).
 
 ```bash
 prediction-diff slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
@@ -66,7 +66,7 @@ prediction-diff slices examples/slice_finder/policy.json examples/slice_finder/p
 
 ### No metadata? Search groups of similar inputs
 
-`prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/find-groups-without-metadata.md)). Against Domino (ICLR 2022) and k-means on the same benchmark, it ranked first among methods that stay quiet when nothing got worse. Domino found more groups when allowed to name one in every run, including every run where nothing had changed ([head-to-head](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/group-search-comparison.md)).
+`prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](https://github.com/Kushrishi/prediction-diff/blob/main/docs/find-groups-without-metadata.md)). Against Domino (ICLR 2022) and k-means on the same benchmark, it ranked first among methods that stay quiet when nothing got worse. Domino found more groups when allowed to name one in every run, including every run where nothing had changed ([head-to-head](https://github.com/Kushrishi/prediction-diff/blob/main/docs/group-search-comparison.md)).
 
 ```bash
 pip install '.[discover]'
@@ -75,7 +75,7 @@ prediction-diff discover examples/deployment_comparison/policy.json examples/dep
 
 ### Not a classifier? Use pass or fail outcomes
 
-Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `prediction-diff outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/pass-fail-outcomes.md)).
+Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `prediction-diff outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md)).
 
 ```bash
 prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/policy.json inputs/predictions.csv report
@@ -96,22 +96,22 @@ The repository is also an action. It writes the result to the job summary, uploa
 
 ### Compare against retraining noise
 
-Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
+Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](https://github.com/Kushrishi/prediction-diff/blob/main/examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
-![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](https://raw.githubusercontent.com/Kushrishi/prediction-diff/v0.1.0/docs/assets/report-banking77.png)
+![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/report-banking77.png)
 
 ## Results
 
 | Question | Data | Result |
 | --- | --- | --- |
 | Can accuracy hold while answers change? | Gemini 1.5 Flash 001 to 002, 1,000 MedQA questions | Accuracy 65.6% to 64.4%; 226 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out |
-| Same update, other questions? | 1,011 medical MMLU questions | Lost 9.7 points (95% interval 7.1 to 12.4), against a 1-point limit ([corrected](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/mmlu-repeats-correction.md) from 8.5) |
+| Same update, other questions? | 1,011 medical MMLU questions | Lost 9.7 points (95% interval 7.1 to 12.4), against a 1-point limit ([corrected](https://github.com/Kushrishi/prediction-diff/blob/main/docs/mmlu-repeats-correction.md) from 8.5) |
 | Does the release gate beat others? | Four tests of the `release` decision against NeMo Evaluator, rift-eval and a point-estimate threshold | Mixed: first, last, second, then first of four. An earlier gate ranked behind NeMo Evaluator. The real-data tests mostly measure harmless updates |
 | Does it work on a medical image model? | A skin-lesion classifier update, 1,493 test lesions | More accurate (+1.5 points), but 9 of 21 group limits could not be settled. Both versions miss most melanomas from other hospitals |
 
 The HELM comparisons were planned before any answer was downloaded; HELM's overall scores were already public. No Gemini model was rerun, so the evidence that the update caused the changes is indirect.
 
-Every result, with the tests that failed: [docs/results.md](https://github.com/Kushrishi/prediction-diff/blob/main/docs/results.md). Limits of each claim: [trust report](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/trust/README.md).
+Every result, with the tests that failed: [docs/results.md](https://github.com/Kushrishi/prediction-diff/blob/main/docs/results.md). Limits of each claim: [trust report](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md).
 
 ## How it works
 
@@ -120,7 +120,7 @@ Every result, with the tests that failed: [docs/results.md](https://github.com/K
 3. Check each declared limit twice: against observed accuracy, and against a confidence interval that holds jointly across all limits. Each limit is reported as shown met, shown violated or inconclusive.
 4. Write the report, keeping the source files' hashes so the result can be traced.
 
-Definitions and references for every metric: [docs/metrics.md](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/docs/metrics.md). Intervals assume independent cases; duplicated or correlated cases make them too narrow. The tool does not measure drift, calibration or non-classification metrics.
+Definitions and references for every metric: [docs/metrics.md](https://github.com/Kushrishi/prediction-diff/blob/main/docs/metrics.md). Intervals assume independent cases; duplicated or correlated cases make them too narrow. The tool does not measure drift, calibration or non-classification metrics.
 
 ## Repository layout
 
@@ -144,6 +144,6 @@ uv run ruff check .
 uv run pytest
 ```
 
-Changes are listed in [CHANGELOG.md](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CHANGELOG.md). Cite the archived release, DOI [10.5281/zenodo.25621899](https://doi.org/10.5281/zenodo.25621899) (all versions; 0.1.0 is [10.5281/zenodo.25621900](https://doi.org/10.5281/zenodo.25621900)), or use [CITATION.cff](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](https://github.com/Kushrishi/prediction-diff/blob/v0.1.0/LICENSE); datasets, model weights and other third-party materials keep their own licences.
+Changes are listed in [CHANGELOG.md](https://github.com/Kushrishi/prediction-diff/blob/main/CHANGELOG.md). Cite the archived release, DOI [10.5281/zenodo.25621899](https://doi.org/10.5281/zenodo.25621899) (all versions; the page lists the DOI of each), or use [CITATION.cff](https://github.com/Kushrishi/prediction-diff/blob/main/CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](https://github.com/Kushrishi/prediction-diff/blob/main/LICENSE); datasets, model weights and other third-party materials keep their own licences.
 
 Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose).
