@@ -3,6 +3,19 @@
 Changes to the `prediction-diff` package and command line. Study records, protocols and
 results are kept in `experiments/`, `research/` and `docs/` and are not listed here.
 
+## 0.1.1 (27 December 2026)
+
+A documentation release. The installed code is the same as in 0.1.0, so every command,
+number and exit code stays the same.
+
+### Changed
+
+- The package page has the current README: a shorter introduction, a new first picture and
+  the results as one table. The full results are in `docs/results.md`.
+- README links and pictures point at the main branch instead of a release tag.
+- The browser version clears an old result when a new file is chosen, locks the files while a
+  comparison runs, and says so when a pass still has limits with too few cases to decide.
+
 ## 0.1.0 (25 December 2026)
 
 The first published release.
