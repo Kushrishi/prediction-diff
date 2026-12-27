@@ -1,6 +1,6 @@
 # Research evidence guide
 
-The [technical report](M4_TECHNICAL_REPORT.md) compares localization methods on two constructed Banking77 benchmarks. Start with the [reproduction guide](REPRODUCE_M4.md) to replay the saved results. For the comparison software, see [importing saved predictions](../docs/import-predictions.md) and the [architecture](../docs/architecture.md). The [current status](STATE.md) and [roadmap](ROADMAP.md) cover remaining questions.
+The [technical report](M4_TECHNICAL_REPORT.md) compares localization methods on two constructed Banking77 benchmarks. Start with the [reproduction guide](REPRODUCE_M4.md) to replay the saved results. For the comparison software, see [importing saved predictions](../docs/import-predictions.md) and the [architecture](../docs/architecture.md). The [current status](STATE.md) covers the remaining limits. The code is in [scripts/](../scripts/README.md) and the early experiments are in [experiments/](../experiments/README.md).
 
 | Record group | What it establishes |
 | --- | --- |

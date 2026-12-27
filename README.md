@@ -127,10 +127,10 @@ Definitions and references for every metric: [docs/metrics.md](https://github.co
 | Folder | Contents |
 | --- | --- |
 | `src/prediction_diff/` | Import, comparison, statistics and report code |
-| `examples/` | Runnable examples (deployment comparison, seed reference, repairs) |
-| `docs/` | Method guides, metric definitions and the tool comparison; the user guide is in `docs/guide/` |
+| `examples/` | Runnable examples and study scripts ([list](https://github.com/Kushrishi/prediction-diff/blob/main/examples/README.md)) |
+| `docs/` | Methods, results and tool comparisons ([list](https://github.com/Kushrishi/prediction-diff/blob/main/docs/README.md)); the user guide is in `docs/guide/` |
 | `tests/` | Unit and report tests |
-| `research/`, `experiments/`, `configs/`, `scripts/` | The completed attribution study and its earlier experiments |
+| `research/`, `experiments/`, `configs/`, `scripts/` | The finished attribution study and its earlier experiments ([guide](https://github.com/Kushrishi/prediction-diff/blob/main/experiments/README.md)) |
 
 ## How I work
 

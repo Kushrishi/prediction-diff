@@ -27,21 +27,14 @@ Preserve frozen protocols and result records; present a new experiment as a new
 design rather than rewriting old evidence. Original software contributions are
 covered by the [MIT License](LICENSE); preserve third-party notices and terms.
 
-## Reproducible regression cases
+## Send a real case
 
-Public, licensed evidence is welcome through the issue template. Please provide:
+An update that broke something is the most useful thing you can send. Open an
+[issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose) with:
 
-- immutable known-good and regressed release identities;
-- a measurable behavioral regression and its evaluation definition;
-- the complete engineer-visible candidate changes and their categories;
-- environment/dependency identities and reproduction commands;
-- whether changes can be reverted or intervened on, and approximate compute cost;
-- training randomness/repeats and any protected behavior;
-- source/data licenses and permission to publish reproduction artifacts;
-- whether a fix is known, with fix provenance clearly separate from diagnostic evidence.
+- the two versions compared, and what got worse;
+- how it is measured, and the predictions or the command that makes them;
+- how much the answers change on a rerun with no update, if you know;
+- the licence of the data and permission to publish the example.
 
-Do not submit private, proprietary, patient, credential-bearing or unlicensed data.
-A crash alone or a single obvious diff may be useful software evidence but may not
-qualify for the proposed research question. Submission does not promise
-collaboration, publication or acceptance into a benchmark. A submitted case must satisfy the prospective study design before it can
-support a new comparative claim.
+Do not send private, patient or unlicensed data.
