@@ -8,7 +8,7 @@
 
 **When an AI model is updated, which answers change?**
 
-An updated AI model can score the same yet answer differently. Prediction Diff shows which answers changed. It compares two versions from their saved predictions, offline, says which changes fixed or caused an error, and finds groups that got worse.
+An updated AI model can get the same test score with different answers. Prediction Diff shows which answers changed. It compares two versions from their saved predictions, offline, says which changes fixed or caused an error, and finds groups that got worse.
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md)
 
