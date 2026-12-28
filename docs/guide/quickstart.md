@@ -45,7 +45,7 @@ prediction-diff import policy.json predictions.csv report --fail-on-regression
 In GitHub Actions the repository is also an action, which adds the summary to the job page and uploads the report:
 
 ```yaml
-- uses: Kushrishi/prediction-diff@b3d8096213115936b570e8c09c5d8d40c43d23a0  # v0.1.0, as a fixed commit
+- uses: Kushrishi/prediction-diff@8bc3dc8ef3a96a43a8780ffee43dd0edbceec170  # v0.1.2, as a fixed commit
   with:
     policy: eval/policy.json
     predictions: eval/predictions.csv
