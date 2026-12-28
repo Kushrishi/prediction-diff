@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 
 import pytest
 
+from prediction_diff.import_predictions import import_predictions
 from prediction_diff.investigation import run_investigation
 from prediction_diff.investigation_report import render, reopen
 from prediction_diff.release_compare import Case, Prediction, Slice
@@ -169,3 +170,92 @@ def test_case_values_preserve_exact_strings_without_literal_html_controls(tmp_pa
     assert "<script>alert(1)</script>" not in page
     assert "<th>restore_exact</th>" in page
     assert "restore_exact: group results" in page
+
+
+def summary_of(tmp_path, before, after, limits=None):
+    """The plain summary for expected answer "yes" and the given pairs of answers."""
+    ids = tuple(str(i) for i in range(len(before)))
+    run_investigation(
+        tmp_path / "run",
+        cases=tuple(Case(case_id=key, expected="yes") for key in ids),
+        slices=limits or (Slice(name="all", case_ids=ids),),
+        baseline=lambda: tuple(
+            Prediction(case_id=key, observed=value) for key, value in zip(ids, before, strict=True)
+        ),
+        candidate=lambda: tuple(
+            Prediction(case_id=key, observed=value) for key, value in zip(ids, after, strict=True)
+        ),
+        repairs={"restore": lambda: tuple(Prediction(case_id=key, observed="yes") for key in ids)},
+        changes={},
+    )
+    render(tmp_path / "run", tmp_path / "report.html")
+    page = (tmp_path / "report.html").read_text(encoding="utf-8")
+    assert page.index('class="short"') < page.index('id="decision-overview"')
+    return page.split('<section class="short">')[1].split("</section>")[0]
+
+
+def test_summary_names_a_broken_limit(tmp_path):
+    text = summary_of(tmp_path, ["yes"] * 100, ["yes"] * 60 + ["no"] * 40)
+    assert "Accuracy fell by 40.00 points overall. The limit set for this comparison is" in text
+    assert "broken, by more than chance is likely to explain." in text
+    assert "40 answers that were right are now wrong, and 0 answers that were wrong" in text
+    assert "out of 100 cases." in text
+    assert "too few cases" not in text
+
+
+def test_summary_says_when_a_miss_rests_on_too_few_cases(tmp_path):
+    text = summary_of(tmp_path, ["yes"] * 3, ["yes", "yes", "no"])
+    assert "was missed on these cases. There are too few cases to be sure." in text
+    assert "1 answer that was right is now wrong" in text
+
+
+def test_summary_of_a_pass_counts_groups_not_limits(tmp_path):
+    # The second group has a floor as well: three limits, but two groups.
+    policy = {
+        "cases": [{"case_id": key, "expected": "yes"} for key in "abc"],
+        "slices": [
+            {"name": "all", "case_ids": ["a", "b", "c"], "maximum_accuracy_drop": 0.1},
+            {
+                "name": "pair",
+                "case_ids": ["a", "b"],
+                "maximum_accuracy_drop": 0.1,
+                "minimum_accuracy": 0.5,
+            },
+        ],
+        "declared_changes": {},
+    }
+    (tmp_path / "policy.json").write_text(json.dumps(policy), encoding="utf-8")
+    rows = zip("abc", ("yes", "no", "no"), ("no", "yes", "maybe"), strict=True)
+    lines = ["release_id,case_id,observed"]
+    for key, before, after in rows:
+        lines += [f"baseline,{key},{before}", f"candidate,{key},{after}"]
+    (tmp_path / "predictions.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    import_predictions(tmp_path / "policy.json", tmp_path / "predictions.csv", tmp_path / "out")
+    page = (tmp_path / "out/index.html").read_text(encoding="utf-8")
+    assert "Accuracy did not change overall. Every limit was met on these cases." in page
+    assert "For 2 of 2 groups there are too few cases to be sure." in page
+    assert "1 more changed from one wrong answer to another." in page
+
+
+def test_summary_counts_limits(tmp_path):
+    ids = tuple(str(i) for i in range(100))
+    limits = (
+        Slice(name="first", case_ids=ids[:98]),
+        Slice(name="last", case_ids=ids[98:]),
+    )
+    text = summary_of(tmp_path, ["yes"] * 100, ["no"] * 50 + ["yes"] * 50, limits)
+    assert "1 of 2 groups broke a limit" in text
+    assert "For 1 of 2 groups there are too few cases to be sure." in text
+
+
+def test_report_is_self_contained_and_folds_the_statistics(tmp_path):
+    attempt(tmp_path / "run")
+    render(tmp_path / "run", tmp_path / "report.html")
+    page = (tmp_path / "report.html").read_text(encoding="utf-8")
+    style = page.split("<style>")[1].split("</style>")[0]
+    assert "url(" not in style and "@import" not in style and "http" not in style
+    assert "prefers-color-scheme:dark" in style
+    assert ' src="http' not in page and "<link" not in page
+    folded = page.split("<details><summary>Statistics</summary>")[1].split("</details>")[0]
+    assert "Negative flip rate" in folded and 'id="limit-evidence"' in folded
+    assert "Historical cause" not in folded

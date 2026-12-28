@@ -3,6 +3,22 @@
 Changes to the `prediction-diff` package and command line. Study records, protocols and
 results are kept in `experiments/`, `research/` and `docs/` and are not listed here.
 
+## 0.1.2 (28 December 2026)
+
+The HTML report has a new look. The comparison is the same as in 0.1.1: every number, limit
+result, JSON field and exit code stays the same.
+
+### Changed
+
+- The report opens with a short summary in plain words: how accuracy moved, whether the limits
+  were met, how many answers became wrong or were fixed, and when there are too few cases to
+  be sure.
+- The detailed statistics are folded under a "Statistics" heading. None is removed.
+- The report uses the same type and colours as the sample on the website, follows the reader's
+  light or dark setting and fits a phone. It still needs no network and loads no outside files.
+- New errors are coloured in the candidate column of the case table.
+- The package description and the README opening are in plainer words.
+
 ## 0.1.1 (27 December 2026)
 
 A documentation release. The installed code is the same as in 0.1.0, so every command,
