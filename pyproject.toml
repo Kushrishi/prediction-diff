@@ -1,7 +1,7 @@
 [project]
 name = "prediction-diff"
-version = "0.1.1"
-description = "Compare two releases of a classifier case by case from saved predictions, and gate CI on declared accuracy limits."
+version = "0.1.2"
+description = "Shows which answers changed between two versions of a classifier, case by case, and can gate CI on accuracy limits you set."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

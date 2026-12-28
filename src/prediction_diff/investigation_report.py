@@ -12,6 +12,65 @@ from prediction_diff.prediction_assessment import assess_predictions, assess_ref
 from prediction_diff.prediction_sources import verify_imported_sources
 from prediction_diff.release_compare import Comparison, Release
 
+# One look for every report: system fonts, light and dark, no outside files.
+_STYLE = """\
+:root{color-scheme:light dark;--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--tile:#f5f5f7;
+--line:#d2d2d7;--or:#c4410c;--soft:#e8e8ed}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--bg:#000;
+--tile:#1c1c1e;--line:#38383c;--or:#ff8a4c;--soft:#38383c}}
+*{box-sizing:border-box}
+body{font:400 16px/1.55 Inter,-apple-system,system-ui,sans-serif;
+-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--bg);
+max-width:1120px;margin:0 auto;padding:56px 24px 72px}
+h1,h2{font-family:"Inter Display",Inter,-apple-system,system-ui,sans-serif;
+font-weight:600;line-height:1.1;letter-spacing:-.026em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px);margin:0 0 40px}
+h2{font-size:32px;margin:72px 0 16px}
+p{max-width:720px;margin:0 0 14px;color:var(--mut)}
+p strong{color:var(--ink);font-weight:500}
+h2+p{color:var(--ink);font-size:21px;line-height:1.4}
+.short{background:var(--tile);border-radius:24px;padding:28px;margin:0 0 48px}
+.short h2{margin-top:0}
+.short p{font-size:19px;color:var(--ink)}
+.short p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;margin:24px 0;display:block;overflow:auto;
+font-size:15px}
+th,td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:left;
+vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:19px;padding:18px 0;list-style:none;
+display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--mut)}
+details[open]>summary:after{content:"\u2013"}
+details+p{margin-top:20px}
+label{display:inline-flex;flex-direction:column;gap:6px;margin:12px 12px 12px 0;
+font-size:14px;color:var(--mut)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);
+border:0;border-radius:12px;min-height:44px;padding:10px 14px}
+button{border-radius:999px;font-weight:500;padding:10px 20px;cursor:pointer}
+label,#export-cases{vertical-align:bottom}
+#export-cases{margin:12px 0}
+:focus-visible,.case-scroll:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+tr[hidden]{display:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tile);border-radius:16px;
+padding:18px;font-size:14px}
+.case-scroll{overflow:auto}
+.scroll-hint{font-size:14px}
+@media(min-width:1120px){.scroll-hint{display:none}}
+#cases{display:table;table-layout:fixed;width:100%;min-width:1000px;font-size:14px}
+#cases th:first-child{width:18%}
+#cases th:nth-child(2){width:12%}
+#cases td,#cases th{overflow-wrap:anywhere}
+.exact-value{white-space:pre-wrap;font-family:ui-monospace,monospace}
+.case-id{display:block;white-space:pre;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+/* Input, case, expected, baseline, then the candidate. */
+tr[data-state=regressed] td:nth-child(5) .exact-value{color:var(--or)}
+@media print{:root{color-scheme:light}body{padding:0}}
+@media(max-width:600px){body,td,th{overflow-wrap:anywhere}}
+"""
+
 
 def reopen(directory: Path) -> tuple[dict, dict, list[dict]]:
     """Read indexed execution files; never trust saved assessment conclusions."""
@@ -130,7 +189,60 @@ def _limits_checked(evidence: dict) -> str:
     )
 
 
-def _evidence_overview(candidate: dict, esc) -> str:
+def _in_short(candidate: dict, switched: int) -> str:
+    """The result in plain words, from the same numbers as the sections below it."""
+    flips = candidate["paired_outcomes"]
+    evidence = candidate["limit_evidence"]
+    violated, undecided = len(evidence["not_met"]), len(evidence["inconclusive"])
+    # A group can carry two limits (a largest drop and an accuracy floor); count groups.
+    groups = len(evidence["met"]) + violated + undecided
+    name = "The limit" if evidence["declared_limits"] == 1 else "A limit"
+    points = f"{abs(flips['accuracy_change']) * 100:.2f}"
+    if flips["negative_flips"] == flips["positive_flips"]:
+        first = "Accuracy did not change overall."
+    elif points == "0.00":
+        first = "Accuracy changed by less than 0.01 points overall."
+    else:
+        moved = "fell" if flips["accuracy_change"] < 0 else "rose"
+        first = f"Accuracy {moved} by {points} points overall."
+    if violated:
+        second = (
+            f"{name} set for this comparison is broken"
+            if groups == 1
+            else f"{violated} of {groups} groups broke a limit"
+        ) + ", by more than chance is likely to explain."
+    elif candidate["passed"]:
+        second = (
+            "The limit set for this comparison was met on these cases."
+            if evidence["declared_limits"] == 1
+            else "Every limit was met on these cases."
+        )
+    else:
+        second = f"{name} set for this comparison was missed on these cases."
+    if undecided:
+        second += (
+            " There are too few cases to be sure."
+            if groups == 1
+            else f" For {undecided} of {groups} groups there are too few cases to be sure."
+        )
+
+    def answers(count: int, was: str, now: str) -> str:
+        verb, now_verb = ("answer that was", "is") if count == 1 else ("answers that were", "are")
+        return f"{count:,} {verb} {was} {now_verb} now {now}"
+
+    changed = (
+        f"{answers(flips['negative_flips'], 'right', 'wrong')}, and "
+        f"{answers(flips['positive_flips'], 'wrong', 'right')}, "
+        f"out of {flips['case_count']:,} cases."
+    )
+    if switched:
+        changed += f" {switched:,} more changed from one wrong answer to another."
+    return (
+        f'<section class="short"><h2>In short</h2><p>{first} {second}</p><p>{changed}</p></section>'
+    )
+
+
+def _evidence_statistics(candidate: dict, esc) -> str:
     """Interval evidence and compatibility scores; older records without them show nothing."""
     flips = candidate["paired_outcomes"]
     evidence = candidate.get("limit_evidence")
@@ -171,6 +283,13 @@ def _evidence_overview(candidate: dict, esc) -> str:
             "observed values. For each inconclusive limit the group table estimates how "
             "many cases would settle it if the observed rates held.</p>"
         )
+    return text
+
+
+def _evidence_review(candidate: dict, esc) -> str:
+    """Notes on the declared plan, and where the new errors went."""
+    text = ""
+    flips = candidate["paired_outcomes"]
     review = candidate.get("plan_review")
     if review and review["notes"]:
         weak = review["groups_below_threshold_without_minimum"]
@@ -329,46 +448,22 @@ def render(directory: Path, output: Path) -> None:
         }
         for r in records
     ]
-    page = """<!doctype html><html lang="en"><meta charset="utf-8">
+    page = (
+        """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prediction Diff report</title>
 <meta name="description"
  content="Case-by-case comparison of two model releases, recomputed from saved predictions.">
-<style>body{font:16px system-ui;max-width:1400px;margin:40px auto;padding:0 24px;
-color:#17212b}
-table{border-collapse:collapse;width:100%;margin:20px 0;display:block;
-overflow:auto}
-th,td{padding:10px;border:1px solid #ccd3da;text-align:left;
-vertical-align:top}
-th{background:#edf2f6}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}
-
-input,select,button{font:inherit;padding:8px;margin:4px}
-tr[hidden]{display:none}
-
-details{margin:12px 0}
-label{display:inline-flex;flex-direction:column;margin-right:12px}
-
-.case-scroll{overflow:auto}
-.case-scroll:focus-visible{outline:2px solid #2457a7;outline-offset:2px}
-.scroll-hint{font-size:14px}
-@media(min-width:1400px){.scroll-hint{display:none}}
-#cases{display:table;table-layout:fixed;width:100%;min-width:1280px;font-size:14px}
-#cases th:first-child{width:24%}
-#cases th:nth-child(2){width:9%}
-#cases td,#cases th{overflow-wrap:anywhere}
-.exact-value{white-space:pre-wrap;font-family:ui-monospace,monospace}
-.case-id{display:block;white-space:pre;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-summary{cursor:pointer;font-weight:600}
-h1,h2{line-height:1.2}
-</style>
-<main>
+"""
+        + f"<style>\n{_STYLE}</style>\n"
+        + """<main>
 <h1>Prediction Diff report</h1>
 <p>Recomputed from saved predictions. Repair success does not identify a unique
 historical cause. Groups may overlap. Policy results compare observed values with the
 declared limits; the statistical evidence column uses simultaneous confidence intervals
 that treat cases as independent, so duplicated or correlated cases make them too narrow.</p>
 """
+    )
     interpretation = page[page.index("<p>Recomputed from saved predictions.") :]
     page = page[: page.index("<p>Recomputed from saved predictions.")]
     assessment = report["assessment"]
@@ -412,6 +507,7 @@ that treat cases as independent, so duplicated or correlated cases make them too
         f"{outcomes['improved']} corrections (incorrect → correct), "
         f"{outcomes['changed']} changes between incorrect labels. "
         f"{outcomes['unchanged']} predictions unchanged.</p>"
+        "<details><summary>Statistics</summary>"
         f"<p>Negative flip rate: {flips['negative_flips']}/{flips['case_count']} "
         f"({flips['negative_flip_rate']:.2%}{_interval(flips, 'negative')}); "
         f"positive flip rate: {flips['positive_flips']}/{flips['case_count']} "
@@ -424,7 +520,9 @@ that treat cases as independent, so duplicated or correlated cases make them too
         f"({correct[0] / len(expected):.2%}); candidate {correct[1]}/{len(expected)} "
         f"({correct[1] / len(expected):.2%}). These counts include every case once. "
         "A policy pass does not mean identical predictions.</p>"
-        + _evidence_overview(candidate, esc)
+        + _evidence_statistics(candidate, esc)
+        + "</details>"
+        + _evidence_review(candidate, esc)
         + _reference_overview(report.get("reference"), esc)
         + "<p>Historical cause: not identified. Supplied predictions and declared "
         "changes do not establish why behavior changed.</p>"
@@ -454,7 +552,8 @@ that treat cases as independent, so duplicated or correlated cases make them too
     overview += "</section>"
     # Put conclusions before the full table and optional evidence details.
     page = page.replace(
-        "<h1>Prediction Diff report</h1>", "<h1>Prediction Diff report</h1>" + overview
+        "<h1>Prediction Diff report</h1>",
+        "<h1>Prediction Diff report</h1>" + _in_short(candidate, outcomes["changed"]) + overview,
     )
     page += (
         '<section id="case-inspection"><h2>Inspect cases</h2>'

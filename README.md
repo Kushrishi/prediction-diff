@@ -8,7 +8,7 @@
 
 **When an AI model is updated, which answers change?**
 
-A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
+An updated AI model can score the same yet answer differently. Prediction Diff shows which answers changed. It compares two versions from their saved predictions, offline, says which changes fixed or caused an error, and finds groups that got worse.
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md)
 
@@ -98,7 +98,7 @@ The repository is also an action. It writes the result to the job summary, uploa
 
 Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](https://github.com/Kushrishi/prediction-diff/blob/main/examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
-![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/report-banking77.png)
+![Banking77 report: a plain summary, then the policy decision and the count of changed predictions](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/report-banking77.png)
 
 ## Results
 
