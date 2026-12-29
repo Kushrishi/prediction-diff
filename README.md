@@ -8,9 +8,9 @@
 
 **When an AI model is updated, which answers change?**
 
-An updated AI model can get the same test score with different answers. Prediction Diff shows which answers changed. It compares two versions from their saved predictions, offline, says which changes fixed or caused an error, and finds groups that got worse.
+An updated AI model can get the same test score with different answers. Prediction Diff shows which answers changed. It compares two versions from their saved predictions and finds groups that got worse.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md)
+[Try it](https://kushrishi.com/examples/prediction-diff/) · [Write-up](https://kushrishi.com/research/prediction-diff) · [How far to trust this](https://github.com/Kushrishi/prediction-diff/blob/main/trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](https://github.com/Kushrishi/prediction-diff/blob/main/docs/deployment-comparison.md)
 
 ![An answer sheet seen at an angle. Most marks are black; eight are orange, where the newer model gave a different answer.](https://raw.githubusercontent.com/Kushrishi/prediction-diff/main/docs/assets/overview.png)
 
@@ -29,7 +29,7 @@ The demo compares two releases of a digits classifier: a cleaning step before re
 
 The [user guide](https://github.com/Kushrishi/prediction-diff/blob/main/docs/guide/index.md) has a tutorial whose commands and output are tested, every command and option, and the GitHub Action's inputs and outputs. `mkdocs serve` shows it as a site.
 
-### In the browser, nothing to install
+### In your browser, nothing to install
 
 [Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](https://github.com/Kushrishi/prediction-diff/blob/main/web/).
 

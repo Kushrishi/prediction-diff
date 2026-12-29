@@ -88,7 +88,7 @@ async function boot(wheelUrl) {
   const loader = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   const { loadPyodide } = await import(loader);
   URL.revokeObjectURL(loader);
-  progress(15, "Downloading the Python runtime (about 15 MB the first time)...");
+  progress(15, "Loading Python in your browser (about 15 MB the first time)...");
   pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
   progress(55, "Loading Python packages...");
   await pyodide.loadPackage(["micropip", "pydantic"]);
