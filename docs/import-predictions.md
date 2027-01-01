@@ -5,6 +5,10 @@ Prediction Diff checks whether each repair restores your declared behavior and p
 portable report with case filtering and ID export. It does not load a model,
 train anything, infer execution costs, or establish the historical cause.
 
+If you have one table with the right label and both versions' answers, start with
+[`prediction-diff outcomes`](pass-fail-outcomes.md#if-you-do-have-labels). It writes
+the two files described here.
+
 ## Install and run
 
 Python 3.12 to 3.14, from a checkout of this repository:

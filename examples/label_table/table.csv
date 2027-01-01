@@ -1,0 +1,9 @@
+id,expected,old,new
+m1,refund,refund,refund
+m2,refund,refund,card_lost
+m3,card_lost,card_lost,card_lost
+m4,card_lost,refund,card_lost
+m5,top_up,top_up,top_up
+m6,top_up,top_up,refund
+m7,transfer,transfer,transfer
+m8,transfer,refund,refund

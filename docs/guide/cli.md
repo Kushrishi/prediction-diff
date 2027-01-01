@@ -11,7 +11,7 @@ prediction-diff [-h] [-V] COMMAND [ARGS...]
 | `import` | Compare a candidate release with the baseline on saved predictions and write the HTML report |
 | `slices` | Find groups of cases, named by metadata, where the candidate lost accuracy |
 | `discover` | Find groups of similar inputs where the candidate lost accuracy, without metadata |
-| `outcomes` | Turn per-case pass or fail outcomes into the policy and predictions files |
+| `outcomes` | Turn one table, a row per case, into the policy and predictions files |
 | `demo` | Run `import` on a bundled example; needs no files |
 
 | Option | Effect |
@@ -94,12 +94,12 @@ Groups the test inputs by similarity and runs the same test on every group. Need
 prediction-diff outcomes OUTCOMES OUTPUT [options]
 ```
 
-`OUTCOMES` is a CSV with `case_id`, `baseline`, `candidate` and optionally more release columns, each holding pass or fail (or a numeric grade with `--pass-at`). Writes `policy.json` and `predictions.csv` into the new folder `OUTPUT`, ready for the commands above, with accuracy read as pass rate. [Guide and example](https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md).
+`OUTCOMES` is a CSV with one row per case. With labels, its columns are `id`, `expected`, `old` and `new`. Without labels, it has `case_id`, `baseline`, `candidate` and optionally more release columns, each holding pass or fail (or a numeric grade with `--pass-at`). Writes `policy.json` and `predictions.csv` into the new folder `OUTPUT`, ready for the commands above, with accuracy read as pass rate when there is no `expected` column. `id`, `old` and `new` are short for `case_id`, `baseline` and `candidate`. [Guide and example](https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md).
 
 | Option | Effect |
 |---|---|
 | `--pass-at X` | Numeric grades: a case passes when its value is at least `X` |
-| `--max-drop X` | Largest acceptable pass-rate drop over all cases, as a fraction (default 0) |
+| `--max-drop X` | Largest acceptable drop in accuracy or pass rate over all cases, as a fraction (default 0) |
 | `--reference COLUMN` | A column that is a rerun of the baseline, used as the noise reference |
 | `--describe TEXT` | One line describing the change, kept in the policy |
 | `--force` | Write into `OUTPUT` even if it exists, replacing the two files |

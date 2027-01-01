@@ -38,6 +38,21 @@ default is 0). An extra column that is a rerun of the baseline, for systems that
 are not deterministic, is named with `--reference` and gives the run-to-run
 flip rate to compare against.
 
+## If you do have labels
+
+Add an `expected` column with the right label, and the same command reads the other
+columns as labels:
+
+```csv
+id,expected,old,new
+m1,refund,refund,refund
+m2,refund,refund,card_lost
+```
+
+`id`, `old` and `new` are short for `case_id`, `baseline` and `candidate`, in either kind
+of table. Labels must match exactly, so `1` and `1.0` are different. "Accuracy" keeps its
+usual meaning. Example: [`examples/label_table/`](../examples/label_table/table.csv).
+
 ## Worked example: two changes to a search engine
 
 [`examples/search_outcomes.py`](../examples/search_outcomes.py) builds a small

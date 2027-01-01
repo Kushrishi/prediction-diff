@@ -3,6 +3,19 @@
 Changes to the `prediction-diff` package and command line. Study records, protocols and
 results are kept in `experiments/`, `research/` and `docs/` and are not listed here.
 
+## Unreleased
+
+### Added
+
+- `prediction-diff outcomes` reads a plain table of labels with the columns `id`, `expected`,
+  `old` and `new`, so a first comparison no longer needs a hand-written policy file. `id`, `old`
+  and `new` also work as short names in a pass or fail table.
+
+### Changed
+
+- A column named `expected` now always holds the right label. Before, `outcomes` read it as one
+  more release.
+
 ## 0.1.2 (28 December 2026)
 
 The HTML report has a new look. The comparison is the same as in 0.1.1: every number, limit

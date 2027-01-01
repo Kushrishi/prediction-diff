@@ -64,7 +64,7 @@ a{color:var(--accent)}
 <div class="files">
 <div><label for="policy">Policy <small>(JSON: cases, expected labels, limits)</small></label><input id="policy" type="file" accept=".json,application/json"></div>
 <div><label for="predictions">Predictions <small>(CSV: release_id, case_id, observed)</small></label><input id="predictions" type="file" accept=".csv,text/csv"></div>
-<div><label for="outcomes">Or pass or fail outcomes <small>(CSV: case_id, baseline, candidate; instead of the two files above)</small></label><input id="outcomes" type="file" accept=".csv,text/csv"></div>
+<div><label for="outcomes">Or one table <small>(CSV: id, expected, old, new; instead of the two files above)</small></label><input id="outcomes" type="file" accept=".csv,text/csv"></div>
 <div><label for="metadata">Metadata <small>(optional CSV: case_id plus any columns)</small></label><input id="metadata" type="file" accept=".csv,text/csv"></div>
 </div>
 <div class="actions">
@@ -84,7 +84,10 @@ a{color:var(--accent)}
 <pre>release_id,case_id,observed
 baseline,m1,refund
 candidate,m1,card_lost</pre>
-<p>For a system without labels, give one outcomes file instead of the policy and predictions, with one row per case and pass or fail for each version (1/0, true/false, yes/no and hit/miss also work). Accuracy then reads as pass rate:</p>
+<p>Or give one table instead of the policy and predictions, with the right label and each version's answer:</p>
+<pre>id,expected,old,new
+m1,refund,refund,card_lost</pre>
+<p>For a system without labels, leave out the expected column. That is one outcomes file instead of the policy and predictions, with one row per case and pass or fail for each version (1/0, true/false, yes/no and hit/miss also work). Accuracy then reads as pass rate:</p>
 <pre>case_id,baseline,candidate
 q1,pass,pass
 q2,pass,fail</pre>
