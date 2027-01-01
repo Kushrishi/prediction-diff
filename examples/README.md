@@ -11,6 +11,7 @@ prediction-diff import examples/slice_finder/policy.json examples/slice_finder/p
 | File | What it shows | Page |
 | --- | --- | --- |
 | `slice_finder/`, `slice_finder.py` | A group that got worse behind steady accuracy | [Find groups](../docs/find-regressed-groups.md) |
+| `label_table/` | One plain table: id, expected, old, new | [With labels](../docs/pass-fail-outcomes.md#if-you-do-have-labels) |
 | `initial_comparison/` | A first comparison, before any repair | [Import predictions](../docs/import-predictions.md) |
 | `deployment_comparison/` | A classifier before and after 8-bit conversion | [Deployment comparison](../docs/deployment-comparison.md) |
 | `release_acceptance/` | A minimum accuracy inside a policy | [Release acceptance](../docs/release-acceptance.md) |

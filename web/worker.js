@@ -12,7 +12,7 @@ from pathlib import Path
 from prediction_diff.input_errors import InputError, describe, sample, within
 from prediction_diff.import_predictions import import_predictions, gate_failed, verdict
 from prediction_diff.slice_finder import find_regressed_slices, parse_metadata_csv
-from prediction_diff.outcomes import parse_outcomes_csv, to_inputs
+from prediction_diff.outcomes import parse_table, to_inputs
 
 WORK = Path("/work")
 GATE = "violation"
@@ -26,8 +26,8 @@ def _error(error, names):
 def convert_outcomes(name):
     path = WORK / "outcomes.csv"
     try:
-        outcomes = within(name, parse_outcomes_csv, path.read_bytes())
-        policy, predictions = to_inputs(outcomes)
+        outcomes, expected = within(name, parse_table, path.read_bytes())
+        policy, predictions = to_inputs(outcomes, expected=expected)
     except ValueError as error:
         return _error(error, {})
     (WORK / "policy.json").write_text(json.dumps(policy))

@@ -12,7 +12,10 @@ COMMANDS = {
     "import": ("prediction_diff.import_predictions", "Compare two releases and write the report"),
     "slices": ("prediction_diff.slice_finder", "Find groups named by metadata that got worse"),
     "discover": ("prediction_diff.discover", "Find groups of similar inputs that got worse"),
-    "outcomes": ("prediction_diff.outcomes", "Turn pass or fail outcomes into the inputs above"),
+    "outcomes": (
+        "prediction_diff.outcomes",
+        "Turn one table, a row per case, into the inputs above",
+    ),
     "demo": ("prediction_diff.demo", "Run the comparison on a bundled example, no files needed"),
 }
 

@@ -56,6 +56,23 @@ Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` su
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 | `release` | the release is not shown to meet every limit, with each limit judged by the lower end of its own 90% interval, a one-sided 5% test (the chance of shipping a release that breaks a limit stays at 5%; [why 90%](https://github.com/Kushrishi/prediction-diff/blob/main/docs/release-level-plan.md)) |
 
+### Start from one table
+
+If you have the right answer and both versions' answers for each case, that is enough. Put them in one CSV:
+
+```csv
+id,expected,old,new
+m1,refund,refund,refund
+m2,refund,refund,card_lost
+```
+
+```bash
+prediction-diff outcomes examples/label_table/table.csv inputs
+prediction-diff import inputs/policy.json inputs/predictions.csv table-report
+```
+
+The first command writes the two files the other tools read. This is newer than release 0.1.2, so install from the repository as above. By default any drop in accuracy breaks the limit; `--max-drop 0.01` allows one point. Labels must match exactly.
+
 ### Find which groups got worse
 
 Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](https://github.com/Kushrishi/prediction-diff/blob/main/docs/find-regressed-groups.md)).
